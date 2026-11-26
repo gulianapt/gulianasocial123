@@ -6,21 +6,22 @@
   <title>Guliana Social</title>
   
   <meta property="og:title" content="Guliana Social">
-  <meta property="og:description" content="Tu comunidad exclusiva de entretenimiento y entradas a los mejores eventos.">
+  <meta property="og:description" content="Tu comunidad exclusiva de entretenimiento, casino y entradas a los mejores eventos.">
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
   
-  <!-- Importamos la librería oficial de Supabase -->
+  <!-- Librería oficial de Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
       --bg-dark: #14151a;
-      --bg-card: rgba(24, 26, 33, 0.92);
+      --bg-card: rgba(24, 26, 33, 0.94);
       --neon-cyan: #00f3ff;
       --neon-pink: #ff007f;
       --neon-purple: #bc13fe;
+      --neon-gold: #ffd700;
       --text-white: #ffffff;
     }
 
@@ -50,12 +51,14 @@
 
     /* HEADER ESTILO NIGHT CLUB */
     header {
-      background: rgba(16, 17, 22, 0.95);
+      background: rgba(16, 17, 22, 0.96);
       border-bottom: 2px solid var(--neon-cyan);
-      padding: 0.9rem 2rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
       position: sticky;
       top: 0;
       z-index: 1000;
@@ -64,7 +67,7 @@
     }
 
     .logo {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 900;
       color: #ffffff;
       text-transform: uppercase;
@@ -78,7 +81,7 @@
     }
 
     .logo-fire {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       animation: flame 1.2s ease-in-out infinite alternate;
     }
 
@@ -89,16 +92,17 @@
 
     nav {
       display: flex;
-      gap: 0.8rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .nav-btn {
       background: rgba(255, 255, 255, 0.05);
       color: #ffffff;
       border: 1.5px solid var(--neon-cyan);
-      padding: 0.55rem 1.25rem;
-      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.82rem;
       font-weight: 700;
       border-radius: 25px;
       cursor: pointer;
@@ -114,9 +118,30 @@
       box-shadow: 0 0 18px var(--neon-pink), 0 0 30px rgba(188, 19, 254, 0.6);
     }
 
-    .poker-nav-btn {
+    .casino-nav-btn {
       border-color: var(--neon-pink) !important;
-      background: rgba(255, 0, 127, 0.18) !important;
+      background: rgba(255, 0, 127, 0.22) !important;
+    }
+
+    .admin-nav-btn {
+      border-color: #ffd700 !important;
+      background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+      color: #000000 !important;
+      font-weight: 900 !important;
+    }
+
+    .user-wallet-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 215, 0, 0.14);
+      border: 1.5px solid #ffd700;
+      padding: 0.4rem 0.9rem;
+      border-radius: 25px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #ffd700;
+      cursor: pointer;
     }
 
     main {
@@ -124,18 +149,24 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 2rem 1rem;
+      padding: 1.5rem 1rem;
     }
 
     .section {
       display: none;
       width: 100%;
-      max-width: 1120px;
-      animation: fadeIn 0.4s ease;
+      max-width: 1180px;
+      animation: fadeIn 0.35s ease;
     }
 
     .section.active {
       display: block;
+    }
+
+    /* PANTALLA CASI COMPLETA PARA JUEGOS */
+    .section.fullscreen-game {
+      max-width: 98vw;
+      width: 98vw;
     }
 
     @keyframes fadeIn {
@@ -148,13 +179,13 @@
       background: var(--bg-card);
       border: 2px solid var(--neon-purple);
       border-radius: 24px;
-      padding: 2.8rem 1.8rem;
+      padding: 2.5rem 1.6rem;
       box-shadow: 0 0 35px rgba(188, 19, 254, 0.3), inset 0 0 20px rgba(0, 243, 255, 0.1);
       text-align: center;
     }
 
     .hero-title-main {
-      font-size: 3rem;
+      font-size: 2.8rem;
       font-weight: 900;
       color: #ffffff;
       text-shadow: 0 0 12px var(--neon-cyan), 0 0 28px var(--neon-pink), 0 0 45px var(--neon-purple);
@@ -165,25 +196,25 @@
     }
 
     .hero-subtitle {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: #ffffff;
-      margin-bottom: 2.2rem;
+      margin-bottom: 2rem;
       font-weight: 400;
     }
 
     .hero-nav-buttons {
       display: flex;
       justify-content: center;
-      gap: 1.2rem;
-      margin-bottom: 3rem;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
       flex-wrap: wrap;
     }
 
     .btn-pill {
       background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
       color: #ffffff;
-      padding: 0.85rem 2.2rem;
-      font-size: 1rem;
+      padding: 0.8rem 1.9rem;
+      font-size: 0.95rem;
       font-weight: 800;
       border: 1.5px solid rgba(255, 255, 255, 0.4);
       border-radius: 30px;
@@ -194,25 +225,25 @@
       letter-spacing: 1px;
     }
 
-    .btn-pill:hover {
+    .btn-pill:hover:not(:disabled) {
       transform: translateY(-3px);
       box-shadow: 0 0 28px var(--neon-cyan), 0 0 40px var(--neon-pink);
       border-color: var(--neon-cyan);
     }
 
     .btn-pill:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
       transform: none;
     }
 
     .expert-title {
-      font-size: 1.7rem;
+      font-size: 1.6rem;
       font-weight: 900;
       color: #ffffff;
       text-transform: uppercase;
       letter-spacing: 2px;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.6rem;
       text-shadow: 0 0 14px var(--neon-cyan);
     }
 
@@ -240,7 +271,7 @@
 
     .transformation-card img {
       width: 100%;
-      height: 380px;
+      height: 360px;
       object-fit: cover;
       display: block;
     }
@@ -265,7 +296,7 @@
     .card {
       background: var(--bg-card);
       border-radius: 22px;
-      padding: 2.2rem;
+      padding: 2rem;
       border: 2px solid var(--neon-cyan);
       box-shadow: 0 0 28px rgba(0, 243, 255, 0.2);
       margin-bottom: 2rem;
@@ -275,9 +306,9 @@
     .card h2 {
       color: #ffffff;
       text-shadow: 0 0 12px var(--neon-pink), 0 0 24px var(--neon-purple);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.3rem;
       text-align: center;
-      font-size: 1.9rem;
+      font-size: 1.8rem;
       text-transform: uppercase;
     }
 
@@ -344,7 +375,7 @@
       font-size: 1rem;
     }
 
-    /* TIENDA / CATÁLOGO (FONDO BLANCO) */
+    /* TIENDA / CATÁLOGO (FONDO BLANCO + PRECIO AMARILLO EN MONEDAS) */
     #lenceria {
       background: #ffffff;
       color: #222222;
@@ -367,7 +398,7 @@
     }
     .lingerie-catalog {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 1.5rem;
       margin-top: 1.5rem;
     }
@@ -389,7 +420,7 @@
     }
     .lingerie-item img {
       width: 100%;
-      height: 280px;
+      height: 270px;
       object-fit: cover;
     }
     .lingerie-info {
@@ -406,16 +437,47 @@
       margin-bottom: 0.3rem;
     }
     .lingerie-desc {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #555555;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.6rem;
     }
     .lingerie-price {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 900;
       color: #b31e39;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.25rem;
     }
+    .coin-price-tag {
+      background: #181a24;
+      color: #ffd700;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 10px;
+      border: 1.5px solid #f59e0b;
+      margin-bottom: 0.7rem;
+      display: inline-block;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+    }
+    .btn-buy-coins {
+      width: 100%;
+      font-size: 0.8rem;
+      padding: 0.55rem;
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      color: #000000;
+      font-weight: 900;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 0.45rem;
+      text-transform: uppercase;
+      transition: transform 0.2s;
+    }
+    .btn-buy-coins:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
     #lenceria .marketplace-panel {
       background: #fafafa;
       border: 1.5px solid #e0e0e0;
@@ -453,12 +515,64 @@
       border-left-color: #c51f40;
     }
 
-    /* CASINO Y PÓKER */
-    .poker-wrap { max-width: 1120px; margin: 0 auto; }
-    .poker-title { text-align: center; font-size: clamp(2.1rem, 4.5vw, 2.9rem); margin: .2rem 0; font-family: 'Cinzel', serif; color: var(--neon-cyan); text-shadow: 0 0 15px rgba(0,243,255,0.65); }
-    .poker-lead { text-align: center; color: #e5d3e8; margin-bottom: 1.3rem; font-size: 0.95rem; }
-    .poker-layout { display: grid; grid-template-columns: 330px 1fr; gap: 1.4rem; align-items: start; }
-    @media(max-width: 920px) { .poker-layout { grid-template-columns: 1fr; } }
+    /* HUB DE CASINO (3 BOTONES + REGISTRO UNIFICADO) */
+    .casino-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .casino-game-card {
+      background: linear-gradient(145deg, #1b1d29, #12131a);
+      border: 2px solid var(--neon-cyan);
+      border-radius: 22px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 25px rgba(0, 243, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .casino-game-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 35px rgba(255, 0, 127, 0.65);
+    }
+    .casino-game-icon {
+      font-size: 4.2rem;
+      margin-bottom: 0.8rem;
+      filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.6));
+    }
+    .casino-game-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      color: #ffd700;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+    .casino-game-card p {
+      font-size: 0.9rem;
+      color: #d6d6e6;
+      margin-bottom: 1.3rem;
+    }
+
+    .game-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      background: #151722;
+      border: 1.5px solid var(--neon-purple);
+      padding: 0.8rem 1.3rem;
+      border-radius: 16px;
+      margin-bottom: 1rem;
+    }
+
+    /* ESTILOS COMUNES DE JUEGOS */
     .poker-panel { background: #181a24; border: 1.5px solid var(--neon-purple); border-radius: 18px; padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 0 22px rgba(188,19,254,0.22); }
     .poker-row { display: flex; gap: .65rem; flex-wrap: wrap; align-items: center; justify-content: center; }
     .poker-input { width: min(100%, 280px); padding: .75rem 1rem; border-radius: 12px; border: 1.5px solid var(--neon-cyan); background: #101116; color: white; margin: .3rem; font-size: 0.95rem; }
@@ -467,12 +581,18 @@
     .poker-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
     .poker-btn.secondary { background: rgba(0, 243, 255, 0.14); border-color: var(--neon-cyan); }
     .poker-btn.danger { background: rgba(255, 50, 80, 0.2); border-color: #ff4d6d; }
-    .poker-btn.admin { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #fcd34d; color: #000; }
-    
-    .poker-table { background: radial-gradient(ellipse at center, #146341 0%, #093b25 65%, #042114 100%); border: 10px solid #281938; outline: 2px solid var(--neon-cyan); border-radius: 36px; min-height: 390px; padding: 1.3rem 1rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; box-shadow: inset 0 0 50px rgba(0,0,0,0.85), 0 0 30px rgba(0, 243, 255, 0.25); position: relative; }
+    .poker-btn.gold { background: linear-gradient(135deg, #ffd700, #d97706); border-color: #fff3b0; color: #000000; }
+    .poker-status { text-align: center; color: #ffe8b5; min-height: 3.1rem; margin: .75rem 0; font-weight: 700; font-size: 0.98rem; line-height: 1.4; background: rgba(255,255,255,0.05); padding: 0.7rem 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
+    .poker-muted { font-size: .85rem; color: #cbb9ce; text-align: center; line-height: 1.5; }
+    .poker-hidden { display: none !important; }
+    .poker-chip { font-weight: 900; color: #ffd700; font-size: 1.15rem; }
+
+    /* PÓKER */
+    .poker-layout { display: grid; grid-template-columns: 320px 1fr; gap: 1.4rem; align-items: start; }
+    @media(max-width: 920px) { .poker-layout { grid-template-columns: 1fr; } }
+    .poker-table { background: radial-gradient(ellipse at center, #146341 0%, #093b25 65%, #042114 100%); border: 10px solid #281938; outline: 2px solid var(--neon-cyan); border-radius: 36px; min-height: 440px; padding: 1.4rem 1rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; box-shadow: inset 0 0 50px rgba(0,0,0,0.85), 0 0 30px rgba(0, 243, 255, 0.25); position: relative; }
     .poker-cards { display: flex; gap: .55rem; justify-content: center; flex-wrap: wrap; margin: .4rem 0; min-height: 86px; align-items: center; }
-    
-    .poker-card { background: linear-gradient(145deg, #ffffff 0%, #f2f4f8 100%); color: #15161c; border-radius: 10px; width: 60px; height: 86px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 4px 6px; font-weight: 900; box-shadow: 0 6px 16px rgba(0,0,0,0.55); position: relative; border: 1.5px solid #d0d5dd; animation: dealFlipCard 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; user-select: none; }
+    .poker-card { background: linear-gradient(145deg, #ffffff 0%, #f2f4f8 100%); color: #15161c; border-radius: 10px; width: 62px; height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 4px 6px; font-weight: 900; box-shadow: 0 6px 16px rgba(0,0,0,0.55); position: relative; border: 1.5px solid #d0d5dd; animation: dealFlipCard 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; user-select: none; }
     @keyframes dealFlipCard { 0% { transform: translateY(-45px) rotateY(90deg) scale(0.4); opacity: 0; } 100% { transform: translateY(0) rotateY(0deg) scale(1); opacity: 1; } }
     .poker-card.back { background: repeating-linear-gradient(45deg, #ff007f, #ff007f 6px, #6a00f4 6px, #6a00f4 12px); border: 2.5px solid #ffffff; box-shadow: 0 0 14px rgba(255, 0, 127, 0.6); justify-content: center; }
     .poker-card.back::after { content: '🔥'; font-size: 1.3rem; background: rgba(16, 17, 22, 0.85); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--neon-cyan); }
@@ -482,7 +602,6 @@
     .card-corner-bottom { align-self: flex-end; font-size: 0.78rem; line-height: 1; transform: rotate(180deg); }
     .poker-card.winner-glow { box-shadow: 0 0 22px #ffd700, 0 0 42px #00f3ff !important; border: 3px solid #ffd700; transform: translateY(-6px) scale(1.1); z-index: 10; animation: winnerPulse 0.9s infinite alternate; }
     @keyframes winnerPulse { 0% { box-shadow: 0 0 16px #ffd700, 0 0 28px #ff007f; } 100% { box-shadow: 0 0 28px #ffd700, 0 0 50px #00f3ff; } }
-
     .pot-area { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 4px 0; }
     .table-chips { display: flex; gap: 6px; align-items: center; background: rgba(10, 12, 16, 0.75); padding: 6px 14px; border-radius: 22px; border: 1.5px solid #ffd700; font-size: 0.85rem; color: #ffd700; box-shadow: 0 0 14px rgba(255,215,0,0.35); }
     .chips-visual-stack { display: flex; align-items: center; gap: 3px; }
@@ -490,15 +609,9 @@
     .chip-token.pink { background: radial-gradient(circle, #ff4da6 35%, #b30059 100%); }
     .chip-token.cyan { background: radial-gradient(circle, #66f9ff 35%, #008899 100%); }
     .phase-badge { background: rgba(0, 243, 255, 0.16); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); font-size: 0.72rem; font-weight: 800; padding: 2px 10px; border-radius: 12px; text-transform: uppercase; letter-spacing: 1px; }
-
-    .poker-status { text-align: center; color: #ffe8b5; min-height: 3.1rem; margin: .75rem 0; font-weight: 700; font-size: 0.98rem; line-height: 1.4; background: rgba(255,255,255,0.04); padding: 0.6rem 0.9rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
-    .poker-muted { font-size: .85rem; color: #cbb9ce; text-align: center; line-height: 1.5; }
-    .poker-hidden { display: none !important; }
-    .poker-chip { font-weight: 900; color: #ffd700; font-size: 1.15rem; }
-
     .hands-ranking-panel { background: #121319; border: 1.5px solid var(--neon-cyan); border-radius: 18px; padding: 1rem; box-shadow: 0 0 22px rgba(0,243,255,0.18); }
     .hands-ranking-panel h4 { color: var(--neon-cyan); text-align: center; margin-bottom: 0.75rem; font-size: 0.92rem; text-transform: uppercase; }
-    .hand-rank-item { display: flex; flex-direction: column; gap: 4px; padding: 0.45rem 0; border-bottom: 1px dashed rgba(255,255,255,0.14); }
+    .hand-rank-item { display: flex; flex-direction: column; gap: 4px; padding: 0.42rem 0; border-bottom: 1px dashed rgba(255,255,255,0.14); }
     .hand-rank-item:last-child { border-bottom: none; }
     .hand-rank-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
     .hand-rank-header strong { color: #ffffff; }
@@ -508,9 +621,228 @@
     .mini-card-graphic.red { color: #e60023; }
     .mini-card-graphic.dim { opacity: 0.45; }
 
+    /* RULETA CASINO BONITA */
+    .roulette-arena {
+      background: radial-gradient(circle at center, #1f1235 0%, #0d0e15 80%);
+      border: 3px solid #ffd700;
+      border-radius: 28px;
+      padding: 1.8rem 1.2rem;
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.25), inset 0 0 40px rgba(188, 19, 254, 0.25);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+      min-height: 74vh;
+    }
+    @media(max-width: 960px) { .roulette-arena { grid-template-columns: 1fr; } }
+    .wheel-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-top: 34px solid #ffd700;
+      filter: drop-shadow(0 0 10px #ff007f);
+      z-index: 20;
+    }
+    #rouletteCanvas {
+      width: min(440px, 84vw);
+      height: min(440px, 84vw);
+      border-radius: 50%;
+      border: 10px solid #2b1d0e;
+      outline: 4px solid #ffd700;
+      box-shadow: 0 0 45px rgba(255, 215, 0, 0.45), 0 0 70px rgba(255, 0, 127, 0.35);
+      background: #111;
+    }
+    .roulette-sector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin: 0.9rem 0;
+    }
+    .sector-choice-btn {
+      background: #1a1d2b;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 0.7rem 0.6rem;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .sector-choice-btn.selected {
+      border-color: #ffd700;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.28), rgba(255, 0, 127, 0.28));
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.55);
+      transform: scale(1.03);
+    }
+
+    /* JUEGO DE DADO (14 CUADROS: 7 IZQ + CENTRO GANADOR + 7 DER) */
+    .dice-arena {
+      background: radial-gradient(ellipse at center, #0f3d2e 0%, #091b18 75%, #070b12 100%);
+      border: 3px solid var(--neon-cyan);
+      border-radius: 28px;
+      padding: 1.8rem 1.2rem;
+      box-shadow: 0 0 40px rgba(0, 243, 255, 0.25), inset 0 0 45px rgba(0, 0, 0, 0.8);
+      min-height: 74vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dice-track-wrapper {
+      background: rgba(10, 12, 18, 0.8);
+      border: 2px solid #ffd700;
+      border-radius: 20px;
+      padding: 1.3rem 0.8rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+    .dice-board-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-width: 860px;
+    }
+    .track-start-zone {
+      background: rgba(255, 0, 127, 0.18);
+      border: 2px dashed var(--neon-pink);
+      border-radius: 14px;
+      padding: 0.5rem 0.45rem;
+      min-width: 78px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #ffb3d9;
+      text-align: center;
+    }
+    .track-cell {
+      width: 48px;
+      height: 76px;
+      background: #1b2030;
+      border: 2px solid rgba(0, 243, 255, 0.45);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #9beeff;
+      position: relative;
+      transition: all 0.25s;
+    }
+    .track-cell.right-side {
+      border-color: rgba(188, 19, 254, 0.55);
+      color: #e5b3ff;
+    }
+    .track-cell.active-step {
+      background: rgba(255, 215, 0, 0.25);
+      border-color: #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+      transform: translateY(-4px);
+    }
+    .center-winner-btn {
+      width: 96px;
+      height: 88px;
+      background: linear-gradient(145deg, #ffd700, #ff8c00);
+      border: 3px solid #ffffff;
+      border-radius: 18px;
+      color: #000000;
+      font-weight: 900;
+      font-size: 0.76rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 0 28px rgba(255, 215, 0, 0.85);
+      padding: 4px;
+      position: relative;
+    }
+    .token-badge-group {
+      display: flex;
+      gap: 2px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .player-token-p1 {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #00f3ff, #0066ff);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 10px #00f3ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      color: #000;
+      font-weight: 900;
+    }
+    .player-token-cpu {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff007f, #99004d);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 10px #ff007f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.58rem;
+      color: #fff;
+      font-weight: 900;
+    }
+    .dice-cube-display {
+      width: 74px;
+      height: 74px;
+      background: linear-gradient(145deg, #ffffff, #e2e8f0);
+      color: #111827;
+      border-radius: 16px;
+      border: 3px solid #ffd700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      font-weight: 900;
+      box-shadow: 0 0 24px rgba(255, 215, 0, 0.6);
+      margin: 0 auto;
+    }
+    .dice-rolling {
+      animation: diceShake 0.45s ease-in-out;
+    }
+    @keyframes diceShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-18deg) scale(1.15); }
+      50% { transform: rotate(18deg) scale(1.15); }
+      75% { transform: rotate(-10deg) scale(1.08); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
     /* TABLA DE JUGADORES Y PANEL ADMIN */
     .leaderboard-panel { background: #121319; border: 1.5px solid var(--neon-purple); border-radius: 18px; padding: 1.2rem; margin-top: 1.2rem; }
-    .leaderboard-panel h3 { color: var(--neon-cyan); text-align: center; font-size: 1.15rem; margin-bottom: 0.8rem; text-transform: uppercase; }
+    .leaderboard-panel h3 { color: var(--neon-cyan); text-align: center; font-size: 1.1rem; margin-bottom: 0.8rem; text-transform: uppercase; }
     .player-list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; }
     .player-card-item { background: #1c1f2b; border: 1px solid rgba(0, 243, 255, 0.3); border-radius: 12px; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; }
     .player-card-item.zero-chips { border-color: #ff4d6d; background: rgba(255, 77, 109, 0.1); }
@@ -527,28 +859,110 @@
     .media-item video { width: 100%; height: 300px; object-fit: cover; display: block; }
     .media-item p { padding: 0.85rem; font-size: 0.95rem; color: #ffffff; text-align: center; font-weight: 600; }
 
-    /* EVENTOS */
+    /* EVENTOS + GALERÍA DE BEBIDAS AL COSTADO */
+    .eventos-split-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+    @media(max-width: 920px) {
+      .eventos-split-layout { grid-template-columns: 1fr; }
+    }
+    .drinks-sidebar-card {
+      background: rgba(20, 22, 32, 0.96);
+      border: 2px solid #ffd700;
+      border-radius: 22px;
+      padding: 1.4rem;
+      box-shadow: 0 0 28px rgba(255, 215, 0, 0.22);
+    }
+    .drinks-sidebar-card h3 {
+      color: #ffd700;
+      text-align: center;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+    .drinks-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+    .drink-mini-card {
+      background: #1b1e2b;
+      border: 1.5px solid rgba(0, 243, 255, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s;
+    }
+    .drink-mini-card:hover {
+      transform: translateY(-4px);
+      border-color: #ffd700;
+    }
+    .drink-mini-card img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      background: #ffffff;
+    }
+    .drink-mini-body {
+      padding: 0.65rem 0.5rem;
+    }
+    .drink-mini-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+    .drink-mini-coins {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #ffd700;
+      margin-bottom: 0.45rem;
+    }
+    .drink-redeem-btn {
+      width: 100%;
+      padding: 0.4rem 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #ffd700, #f59e0b);
+      color: #000000;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .drink-redeem-btn:hover {
+      filter: brightness(1.1);
+    }
+
     .custom-form { display: flex; flex-direction: column; gap: 1.2rem; }
     .input-group { display: flex; flex-direction: column; gap: 0.5rem; }
     .input-group label { color: #ffffff; font-weight: 700; font-size: 1rem; }
     .input-group input, .input-group select { background: #1a1c24; border: 1.5px solid var(--neon-cyan); color: #ffffff; padding: 0.9rem 1.2rem; border-radius: 12px; outline: none; font-size: 1rem; }
-    .tickets-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 0.5rem; }
-    .ticket-option { background: #1b1d26; border: 2px solid rgba(0, 243, 255, 0.35); border-radius: 16px; padding: 1.3rem; text-align: center; cursor: pointer; transition: all 0.3s ease; }
+    .tickets-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.1rem; margin-top: 0.5rem; }
+    .ticket-option { background: #1b1d26; border: 2px solid rgba(0, 243, 255, 0.35); border-radius: 16px; padding: 1.2rem; text-align: center; cursor: pointer; transition: all 0.3s ease; }
     .ticket-option.selected { border-color: var(--neon-pink); background: rgba(255, 0, 127, 0.18); box-shadow: 0 0 22px rgba(255, 0, 127, 0.6); }
     .ticket-option input[type="radio"] { display: none; }
-    .ticket-title { font-size: 1.15rem; font-weight: 800; color: #ffffff; text-transform: uppercase; margin-bottom: 0.4rem; }
-    .ticket-price { font-size: 1.45rem; font-weight: 900; color: var(--neon-cyan); }
-    .yape-box { background: rgba(188, 19, 254, 0.2); border: 2px solid var(--neon-purple); border-radius: 16px; padding: 1.2rem; text-align: center; margin-top: 1rem; }
-    .attendees-box { background: rgba(0, 243, 255, 0.08); border: 1.5px solid var(--neon-cyan); border-radius: 16px; padding: 1.3rem; margin-top: 1.5rem; }
-    .attendees-title { font-size: 1.15rem; font-weight: 800; color: #ffffff; text-transform: uppercase; margin-bottom: 0.8rem; text-align: center; }
-    .attendee-item { background: #1b1d26; border-left: 4px solid #00ff88; padding: 0.85rem 1rem; border-radius: 8px; margin-bottom: 0.6rem; font-size: 1rem; color: #ffffff; display: flex; align-items: center; gap: 0.5rem; }
+    .ticket-title { font-size: 1.1rem; font-weight: 800; color: #ffffff; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .ticket-price { font-size: 1.35rem; font-weight: 900; color: var(--neon-cyan); }
+    .yape-box { background: rgba(188, 19, 254, 0.2); border: 2px solid var(--neon-purple); border-radius: 16px; padding: 1.1rem; text-align: center; margin-top: 0.8rem; }
+    .attendees-box { background: rgba(0, 243, 255, 0.08); border: 1.5px solid var(--neon-cyan); border-radius: 16px; padding: 1.2rem; margin-top: 1.3rem; }
+    .attendees-title { font-size: 1.1rem; font-weight: 800; color: #ffffff; text-transform: uppercase; margin-bottom: 0.8rem; text-align: center; }
+    .attendee-item { background: #1b1d26; border-left: 4px solid #00ff88; padding: 0.8rem 1rem; border-radius: 8px; margin-bottom: 0.5rem; font-size: 0.95rem; color: #ffffff; display: flex; align-items: center; gap: 0.5rem; }
 
     /* MODALES */
-    .fullscreen-success, .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(10, 11, 15, 0.9); z-index: 5000; justify-content: center; align-items: center; text-align: center; padding: 1.5rem; backdrop-filter: blur(6px); }
-    .fullscreen-success-box, .modal-box { background: #1a1c24; border: 2px solid var(--neon-cyan); box-shadow: 0 0 35px rgba(0, 243, 255, 0.5); border-radius: 22px; padding: 2rem; width: 90%; max-width: 450px; max-height: 85vh; overflow-y: auto; }
-    .modal-box input { width: 100%; padding: 0.8rem; border-radius: 10px; border: 1.5px solid var(--neon-pink); background: #111217; color: #ffffff; font-size: 1.2rem; text-align: center; margin: 1rem 0; letter-spacing: 3px; }
+    .fullscreen-success, .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(10, 11, 15, 0.92); z-index: 5000; justify-content: center; align-items: center; text-align: center; padding: 1.5rem; backdrop-filter: blur(6px); }
+    .fullscreen-success-box, .modal-box { background: #1a1c24; border: 2px solid var(--neon-cyan); box-shadow: 0 0 35px rgba(0, 243, 255, 0.5); border-radius: 22px; padding: 2rem; width: 92%; max-width: 480px; max-height: 88vh; overflow-y: auto; }
+    .modal-box input { width: 100%; padding: 0.8rem; border-radius: 10px; border: 1.5px solid var(--neon-pink); background: #111217; color: #ffffff; font-size: 1.1rem; text-align: center; margin: 0.8rem 0; }
     .error-msg { color: #ff4d6d; font-size: 0.9rem; margin-bottom: 1rem; display: none; }
-    .modal-actions { display: flex; gap: 0.8rem; justify-content: center; }
+    .modal-actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -562,7 +976,11 @@
       <button class="nav-btn" id="btn-lenceria" onclick="showSection('lenceria')">Tienda / Catálogo</button>
       <button class="nav-btn" id="btn-entretenimiento" onclick="showSection('entretenimiento')">Entretenimiento</button>
       <button class="nav-btn" id="btn-eventos" onclick="showSection('eventos')">Eventos</button>
-      <button class="nav-btn poker-nav-btn" id="btn-poker" onclick="showSection('poker')">🂡 CASINO PÓKER</button>
+      <button class="nav-btn casino-nav-btn" id="btn-casino" onclick="showSection('casino')">🎰 CASINO</button>
+      <button class="nav-btn admin-nav-btn" onclick="openAdminModal()">⚙️ ADMIN</button>
+      <div class="user-wallet-pill" onclick="showSection('casino')" title="Ver mi cuenta y monedas">
+        🪙 <span id="headerUserLabel">Invitado</span>: <span id="headerCoinBalance">0</span>
+      </div>
     </nav>
   </header>
 
@@ -571,14 +989,15 @@
     <section id="home" class="section active">
       <div class="hero-container">
         <h1 class="hero-title-main">GULIANA 🔥 SOCIAL</h1>
-        <p class="hero-subtitle">Tu comunidad exclusiva de entretenimiento, noche neón y entradas a los mejores eventos.</p>
+        <p class="hero-subtitle">Tu comunidad exclusiva de entretenimiento, casino en vivo y entradas a los mejores eventos.</p>
         
         <div class="hero-nav-buttons">
           <button class="btn-pill" onclick="showSection('transformacion')">TRANSFORMACIÓN</button>
           <button class="btn-pill" onclick="showSection('lenceria')">TIENDA / CATÁLOGO</button>
           <button class="btn-pill" onclick="showSection('entretenimiento')">ENTRETENIMIENTO</button>
           <button class="btn-pill" onclick="showSection('eventos')">EVENTOS</button>
-          <button class="btn-pill" onclick="showSection('poker')" style="background: linear-gradient(90deg, #ff007f, #00f3ff); color: #0b0c10;">🂡 CASINO PÓKER</button>
+          <button class="btn-pill" onclick="showSection('casino')" style="background: linear-gradient(90deg, #ff007f, #00f3ff); color: #0b0c10;">🎰 ENTRAR AL CASINO</button>
+          <button class="btn-pill" onclick="openAdminModal()" style="background: linear-gradient(90deg, #ffd700, #d97706); color: #000000;">⚙️ ADMINISTRADOR</button>
         </div>
 
         <h2 class="expert-title">NUESTROS SERVICIOS DESTACADOS</h2>
@@ -635,12 +1054,12 @@
       </div>
     </section>
 
-    <!-- TIENDA / CATÁLOGO EXCLUSIVO -->
+    <!-- TIENDA / CATÁLOGO EXCLUSIVO (10 SOLES = 100 MONEDAS) -->
     <section id="lenceria" class="section">
       <div class="card">
         <h2 style="text-align: center;">🔥 CATÁLOGO EXCLUSIVO DE LENCERÍA Y PRENDAS 🔥</h2>
-        <p style="text-align: center; margin-bottom: 1.5rem;">
-          Explora nuestros productos disponibles. Escríbenos directamente por WhatsApp para realizar tu pedido con envío discreto.
+        <p style="text-align: center; margin-bottom: 0.6rem;">
+          Pide por WhatsApp o canjea directamente con tus <b>Monedas Virtuales</b> (Equivalencia: <b>S/ 10.00 = 100 monedas</b>).
         </p>
 
         <div style="text-align: center; margin-bottom: 1.5rem;">
@@ -658,9 +1077,11 @@
               <div class="lingerie-title">Mallas Sensuales</div>
               <div class="lingerie-desc">Diseño calado y atrevido, ideal para un estilo seductor.</div>
               <div class="lingerie-price">S/ 15.00</div>
+              <div><span class="coin-price-tag">🪙 150 monedas</span></div>
               <a href="https://wa.me/51930841255?text=Hola,%20deseo%20comprar:%20Mallas%20Sensuales%20(S/%2015.00)" target="_blank" style="text-decoration: none;">
-                <button class="btn-pill" style="width: 100%; font-size: 0.85rem; padding: 0.55rem; background: #25d366;">Pedir por WhatsApp</button>
+                <button class="btn-pill" style="width: 100%; font-size: 0.8rem; padding: 0.5rem; background: #25d366;">Pedir por WhatsApp</button>
               </a>
+              <button class="btn-buy-coins" onclick="redeemProductWithCoins('Mallas Sensuales', 150)">🪙 Canjear por 150 monedas</button>
             </div>
           </div>
 
@@ -670,9 +1091,11 @@
               <div class="lingerie-title">Pantimedias Abertura Centro</div>
               <div class="lingerie-desc">Diseño sexy con abertura frontal para máxima comodidad.</div>
               <div class="lingerie-price">S/ 10.00</div>
+              <div><span class="coin-price-tag">🪙 100 monedas</span></div>
               <a href="https://wa.me/51930841255?text=Hola,%20deseo%20comprar:%20Pantimedias%20Abertura%20Centro%20(S/%2010.00)" target="_blank" style="text-decoration: none;">
-                <button class="btn-pill" style="width: 100%; font-size: 0.85rem; padding: 0.55rem; background: #25d366;">Pedir por WhatsApp</button>
+                <button class="btn-pill" style="width: 100%; font-size: 0.8rem; padding: 0.5rem; background: #25d366;">Pedir por WhatsApp</button>
               </a>
+              <button class="btn-buy-coins" onclick="redeemProductWithCoins('Pantimedias Abertura Centro', 100)">🪙 Canjear por 100 monedas</button>
             </div>
           </div>
 
@@ -682,9 +1105,11 @@
               <div class="lingerie-title">Lencería Enteriza</div>
               <div class="lingerie-desc">Lencería completa ajustada que resalta tus curvas.</div>
               <div class="lingerie-price">S/ 12.00</div>
+              <div><span class="coin-price-tag">🪙 120 monedas</span></div>
               <a href="https://wa.me/51930841255?text=Hola,%20deseo%20comprar:%20Lencer%C3%ADa%20Enteriza%20(S/%2012.00)" target="_blank" style="text-decoration: none;">
-                <button class="btn-pill" style="width: 100%; font-size: 0.85rem; padding: 0.55rem; background: #25d366;">Pedir por WhatsApp</button>
+                <button class="btn-pill" style="width: 100%; font-size: 0.8rem; padding: 0.5rem; background: #25d366;">Pedir por WhatsApp</button>
               </a>
+              <button class="btn-buy-coins" onclick="redeemProductWithCoins('Lencería Enteriza', 120)">🪙 Canjear por 120 monedas</button>
             </div>
           </div>
 
@@ -694,9 +1119,11 @@
               <div class="lingerie-title">Malla Enteriza Atrevida</div>
               <div class="lingerie-desc">Estilo enterizo en red fina para un look impactante.</div>
               <div class="lingerie-price">S/ 12.00</div>
+              <div><span class="coin-price-tag">🪙 120 monedas</span></div>
               <a href="https://wa.me/51930841255?text=Hola,%20deseo%20comprar:%20Malla%20Enteriza%20(S/%2012.00)" target="_blank" style="text-decoration: none;">
-                <button class="btn-pill" style="width: 100%; font-size: 0.85rem; padding: 0.55rem; background: #25d366;">Pedir por WhatsApp</button>
+                <button class="btn-pill" style="width: 100%; font-size: 0.8rem; padding: 0.5rem; background: #25d366;">Pedir por WhatsApp</button>
               </a>
+              <button class="btn-buy-coins" onclick="redeemProductWithCoins('Malla Enteriza Atrevida', 120)">🪙 Canjear por 120 monedas</button>
             </div>
           </div>
 
@@ -706,9 +1133,11 @@
               <div class="lingerie-title">Mallas Finas Clásicas</div>
               <div class="lingerie-desc">Prenda delicada y femenina para cualquier ocasión.</div>
               <div class="lingerie-price">S/ 10.00</div>
+              <div><span class="coin-price-tag">🪙 100 monedas</span></div>
               <a href="https://wa.me/51930841255?text=Hola,%20deseo%20comprar:%20Mallas%20Finas%20Cl%C3%A1sicas%20(S/%2010.00)" target="_blank" style="text-decoration: none;">
-                <button class="btn-pill" style="width: 100%; font-size: 0.85rem; padding: 0.55rem; background: #25d366;">Pedir por WhatsApp</button>
+                <button class="btn-pill" style="width: 100%; font-size: 0.8rem; padding: 0.5rem; background: #25d366;">Pedir por WhatsApp</button>
               </a>
+              <button class="btn-buy-coins" onclick="redeemProductWithCoins('Mallas Finas Clásicas', 100)">🪙 Canjear por 100 monedas</button>
             </div>
           </div>
 
@@ -718,9 +1147,11 @@
               <div class="lingerie-title">Malla Fina</div>
               <div class="lingerie-desc">Diseño delicado y cómodo.</div>
               <div class="lingerie-price">S/ 6.00</div>
+              <div><span class="coin-price-tag">🪙 60 monedas</span></div>
               <a href="https://wa.me/51930841255?text=Hola,%20deseo%20comprar:%20Malla%20Fina%20(S/%206.00)" target="_blank" style="text-decoration: none;">
-                <button class="btn-pill" style="width: 100%; font-size: 0.85rem; padding: 0.55rem; background: #25d366;">Pedir por WhatsApp</button>
+                <button class="btn-pill" style="width: 100%; font-size: 0.8rem; padding: 0.5rem; background: #25d366;">Pedir por WhatsApp</button>
               </a>
+              <button class="btn-buy-coins" onclick="redeemProductWithCoins('Malla Fina', 60)">🪙 Canjear por 60 monedas</button>
             </div>
           </div>
 
@@ -730,9 +1161,11 @@
               <div class="lingerie-title">Malla Lencería Extra Fina</div>
               <div class="lingerie-desc">Acabado suave y ajustado.</div>
               <div class="lingerie-price">S/ 6.00</div>
+              <div><span class="coin-price-tag">🪙 60 monedas</span></div>
               <a href="https://wa.me/51930841255?text=Hola,%20deseo%20comprar:%20Malla%20Lencer%C3%ADa%20Extra%20Fina%20(S/%206.00)" target="_blank" style="text-decoration: none;">
-                <button class="btn-pill" style="width: 100%; font-size: 0.85rem; padding: 0.55rem; background: #25d366;">Pedir por WhatsApp</button>
+                <button class="btn-pill" style="width: 100%; font-size: 0.8rem; padding: 0.5rem; background: #25d366;">Pedir por WhatsApp</button>
               </a>
+              <button class="btn-buy-coins" onclick="redeemProductWithCoins('Malla Lencería Extra Fina', 60)">🪙 Canjear por 60 monedas</button>
             </div>
           </div>
 
@@ -742,9 +1175,11 @@
               <div class="lingerie-title">Cabellera Negro Castaño</div>
               <div class="lingerie-desc">Cabellera de dama en tono negro castaño natural.</div>
               <div class="lingerie-price">S/ 25.00</div>
+              <div><span class="coin-price-tag">🪙 250 monedas</span></div>
               <a href="https://wa.me/51930841255?text=Hola,%20deseo%20comprar:%20Cabellera%20Negro%20Casta%C3%B1o%20(S/%2025.00)" target="_blank" style="text-decoration: none;">
-                <button class="btn-pill" style="width: 100%; font-size: 0.85rem; padding: 0.55rem; background: #25d366;">Pedir por WhatsApp</button>
+                <button class="btn-pill" style="width: 100%; font-size: 0.8rem; padding: 0.5rem; background: #25d366;">Pedir por WhatsApp</button>
               </a>
+              <button class="btn-buy-coins" onclick="redeemProductWithCoins('Cabellera Negro Castaño', 250)">🪙 Canjear por 250 monedas</button>
             </div>
           </div>
 
@@ -754,9 +1189,11 @@
               <div class="lingerie-title">Cabellera Rubio Plateado</div>
               <div class="lingerie-desc">Cabellera de dama fina en tono rubio platinado.</div>
               <div class="lingerie-price">S/ 30.00</div>
+              <div><span class="coin-price-tag">🪙 300 monedas</span></div>
               <a href="https://wa.me/51930841255?text=Hola,%20deseo%20comprar:%20Cabellera%20Rubio%20Plateado%20(S/%2030.00)" target="_blank" style="text-decoration: none;">
-                <button class="btn-pill" style="width: 100%; font-size: 0.85rem; padding: 0.55rem; background: #25d366;">Pedir por WhatsApp</button>
+                <button class="btn-pill" style="width: 100%; font-size: 0.8rem; padding: 0.5rem; background: #25d366;">Pedir por WhatsApp</button>
               </a>
+              <button class="btn-buy-coins" onclick="redeemProductWithCoins('Cabellera Rubio Plateado', 300)">🪙 Canjear por 300 monedas</button>
             </div>
           </div>
 
@@ -766,9 +1203,11 @@
               <div class="lingerie-title">Cabellera Rubia</div>
               <div class="lingerie-desc">Cabellera rubia radiante para cambio de look.</div>
               <div class="lingerie-price">S/ 20.00</div>
+              <div><span class="coin-price-tag">🪙 200 monedas</span></div>
               <a href="https://wa.me/51930841255?text=Hola,%20deseo%20comprar:%20Cabellera%20Rubia%20(S/%2020.00)" target="_blank" style="text-decoration: none;">
-                <button class="btn-pill" style="width: 100%; font-size: 0.85rem; padding: 0.55rem; background: #25d366;">Pedir por WhatsApp</button>
+                <button class="btn-pill" style="width: 100%; font-size: 0.8rem; padding: 0.5rem; background: #25d366;">Pedir por WhatsApp</button>
               </a>
+              <button class="btn-buy-coins" onclick="redeemProductWithCoins('Cabellera Rubia', 200)">🪙 Canjear por 200 monedas</button>
             </div>
           </div>
         </div>
@@ -827,8 +1266,8 @@
 
         <div class="ent-layout">
           <div class="ent-buttons-container">
-            <button class="profile-btn" id="btn-profile-guliana" onclick="requestAccess('guliana')">GULIANA 🔥</button>
-            <button class="profile-btn" id="btn-profile-estefany" onclick="requestAccess('estefany')">ESTEFANY ✨</button>
+            <button class="profile-btn" id="btn-profile-guliana" onclick="requestAccess('guliana')">GULIANA 🔥 <span style="display:block; font-size:0.88rem; color:#ffd700; margin-top:0.25rem;">🪙 Acceso: 100 monedas</span></button>
+            <button class="profile-btn" id="btn-profile-estefany" onclick="requestAccess('estefany')">ESTEFANY ✨ <span style="display:block; font-size:0.88rem; color:#ffd700; margin-top:0.25rem;">🪙 Acceso: 100 monedas</span></button>
           </div>
 
           <img src="https://i.xgroovy.com/contents/videos_screenshots/301000/301867/preview_gif.mp4.jpg" alt="Preview Entretenimiento" class="ent-banner-img">
@@ -874,112 +1313,72 @@
       </div>
     </section>
 
-    <!-- CASINO PÓKER TEXAS HOLD'EM PRO -->
-    <section id="poker" class="section">
-      <div class="poker-wrap">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
-          <h2 class="poker-title" style="margin:0;">♠ Guliana Casino Póker ♣</h2>
-          <button class="poker-btn admin" onclick="openAdminModal()">⚙️ ADMIN: RECARGAR FICHAS</button>
+    <!-- HUB DE CASINO: REGISTRO Y 3 BOTONES (PÓKER, RULETA, DADOS) -->
+    <section id="casino" class="section">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:1rem;">
+          <h2 style="margin:0;">🎰 GULIANA CASINO VIP 🎰</h2>
+          <button class="poker-btn gold" onclick="openAdminModal()">⚙️ ADMINISTRADOR (RECARGAS)</button>
         </div>
-        <p class="poker-lead">Texas Hold'em Real · Registro en la nube · Tabla de jugadores y control de fichas</p>
-        
-        <div id="pokerRegister" class="poker-panel">
+        <p style="text-align:center; color:#e5d3e8; margin-bottom:1.2rem;">
+          Usa tus <b>Monedas Virtuales</b> en Póker, Ruleta o el Dado de 14 Casillas, y canjéalas en la Tienda o Eventos.
+        </p>
+
+        <!-- REGISTRO / LOGIN UNIFICADO (SIN CORREO) -->
+        <div id="casinoAuthBox" class="poker-panel" style="max-width:650px; margin: 0 auto 1.5rem auto;">
           <h3 style="text-align:center; color:#00f3ff; margin-bottom:0.4rem;">Regístrate o Inicia Sesión</h3>
-          <p class="poker-muted">Si eres nuevo recibes <b>50 fichas</b>. Si ya tienes cuenta, ingresa tu mismo nombre y contraseña para cargar tus fichas guardadas.</p>
+          <p class="poker-muted">Crea tu usuario con <b>Nombre y Contraseña</b>. Los nuevos reciben <b>10 monedas</b> de bienvenida y <b>cada nombre solo se puede registrar una vez</b>. Si el nombre ya existe, solo podrás iniciar sesión con su contraseña.</p>
           <div class="poker-row" style="margin-top:0.8rem;">
             <input id="pokerName" class="poker-input" maxlength="20" placeholder="Tu nombre o apodo">
-            <input id="pokerPin" class="poker-input" type="password" maxlength="24" placeholder="Contraseña (mín. 4 dígitos)">
+            <input id="pokerPin" class="poker-input" type="password" maxlength="24" placeholder="Tu contraseña (mín. 4)">
           </div>
           <div class="poker-row" style="margin-top:0.5rem;">
-            <button id="btnPokerAuth" class="poker-btn" onclick="pokerRegisterOrLogin()">♠ ENTRAR A LA MESA</button>
+            <button id="btnPokerAuth" class="poker-btn" onclick="pokerRegisterOrLogin()">🔓 INGRESAR AL CASINO</button>
           </div>
-          <p id="pokerRegisterMsg" class="poker-status" role="status"></p>
+          <p id="pokerRegisterMsg" class="poker-status" role="status">Ingresa tu nombre y contraseña para jugar.</p>
         </div>
 
-        <div id="pokerLobby" class="poker-panel poker-hidden">
-          <div class="poker-row" style="justify-content: space-between; padding: 0 0.5rem;">
-            <span style="color:#f3d5ff">Jugador: <b id="pokerPlayerName" style="color:#00f3ff;"></b></span>
-            <span class="poker-chip">🪙 Saldo: <span id="pokerBalance">50</span> fichas</span>
+        <!-- BARRA DE USUARIO ACTIVO -->
+        <div id="casinoUserBar" class="poker-panel poker-hidden" style="max-width:850px; margin: 0 auto 1.5rem auto; border-color:#ffd700;">
+          <div class="poker-row" style="justify-content: space-between;">
+            <span style="color:#f3d5ff; font-size:1rem;">Jugador: <b id="hubPlayerName" style="color:#00f3ff;"></b></span>
+            <span class="poker-chip">🪙 Saldo: <span id="hubBalance">0</span> monedas</span>
             <div>
-              <button class="poker-btn secondary" style="padding: 0.4rem 0.9rem; font-size: 0.75rem;" onclick="syncMyBalanceFromDB()">🔄 Actualizar Saldo</button>
-              <button class="poker-btn secondary" style="padding: 0.4rem 0.9rem; font-size: 0.75rem;" onclick="pokerLogout()">Salir</button>
-            </div>
-          </div>
-          
-          <div class="poker-layout" style="margin-top:1rem;">
-            <!-- RANKING DE MANOS -->
-            <div class="hands-ranking-panel">
-              <h4>🏆 Jerarquía de Manos (Mín → Máx)</h4>
-              <div class="hand-rank-item"><div class="hand-rank-header"><strong>1. Carta Alta</strong><span>Mínima</span></div><div class="mini-cards-row"><span class="mini-card-graphic red">K♥</span><span class="mini-card-graphic dim">9♠</span><span class="mini-card-graphic dim">7♦</span></div></div>
-              <div class="hand-rank-item"><div class="hand-rank-header"><strong>2. Un Par</strong><span>2 iguales</span></div><div class="mini-cards-row"><span class="mini-card-graphic red">10♥</span><span class="mini-card-graphic red">10♦</span><span class="mini-card-graphic dim">K♠</span></div></div>
-              <div class="hand-rank-item"><div class="hand-rank-header"><strong>3. Doble Par</strong><span>2 pares</span></div><div class="mini-cards-row"><span class="mini-card-graphic">8♠</span><span class="mini-card-graphic">8♣</span><span class="mini-card-graphic red">5♥</span></div></div>
-              <div class="hand-rank-item"><div class="hand-rank-header"><strong>4. Trío</strong><span>3 iguales</span></div><div class="mini-cards-row"><span class="mini-card-graphic red">7♥</span><span class="mini-card-graphic red">7♦</span><span class="mini-card-graphic">7♣</span></div></div>
-              <div class="hand-rank-item"><div class="hand-rank-header"><strong>5. Escalera</strong><span>5 seguidas</span></div><div class="mini-cards-row"><span class="mini-card-graphic">5♠</span><span class="mini-card-graphic red">6♥</span><span class="mini-card-graphic red">7♦</span></div></div>
-              <div class="hand-rank-item"><div class="hand-rank-header"><strong>6. Color</strong><span>Mismo palo</span></div><div class="mini-cards-row"><span class="mini-card-graphic red">2♥</span><span class="mini-card-graphic red">5♥</span><span class="mini-card-graphic red">J♥</span></div></div>
-              <div class="hand-rank-item"><div class="hand-rank-header"><strong>7. Full House</strong><span>Trío + Par</span></div><div class="mini-cards-row"><span class="mini-card-graphic">Q♠</span><span class="mini-card-graphic">Q♣</span><span class="mini-card-graphic red">4♦</span></div></div>
-              <div class="hand-rank-item"><div class="hand-rank-header"><strong>8. Póker</strong><span>4 iguales</span></div><div class="mini-cards-row"><span class="mini-card-graphic red">A♥</span><span class="mini-card-graphic red">A♦</span><span class="mini-card-graphic">A♣</span></div></div>
-              <div class="hand-rank-item"><div class="hand-rank-header"><strong>9. Escalera Color</strong><span>Color seguido</span></div><div class="mini-cards-row"><span class="mini-card-graphic">5♠</span><span class="mini-card-graphic">6♠</span><span class="mini-card-graphic">7♠</span></div></div>
-              <div class="hand-rank-item"><div class="hand-rank-header"><strong>10. Escalera Real</strong><span>Máxima 👑</span></div><div class="mini-cards-row"><span class="mini-card-graphic red">10♥</span><span class="mini-card-graphic red">J♥</span><span class="mini-card-graphic red">Q♥</span></div></div>
-            </div>
-
-            <!-- MESA DE PÓKER -->
-            <div>
-              <div class="poker-table">
-                <div>
-                  <div style="color:#ffffff; font-weight:800; font-size:0.85rem; text-align:center; letter-spacing:1px;">🤖 RIVAL (CRUPIER PC)</div>
-                  <div id="pokerCpuCards" class="poker-cards">
-                    <div class="poker-card back"></div>
-                    <div class="poker-card back"></div>
-                  </div>
-                </div>
-                
-                <div class="pot-area">
-                  <span class="phase-badge" id="pokerPhaseBadge">MESA LISTA</span>
-                  <div style="color:#ffe9ae; font-size:0.95rem;">Pozo acumulado: <b id="pokerPot" style="color:#ffd700; font-size:1.15rem;">0</b> fichas</div>
-                  <div class="table-chips" id="tableChipsContainer" style="display:none;">
-                    <div class="chips-visual-stack" id="chipsVisualStack"></div>
-                    <span id="tableChipsText">0 fichas en mesa</span>
-                  </div>
-                  <div id="pokerCommunity" class="poker-cards" style="min-height:88px; margin-top:6px;"></div>
-                </div>
-
-                <div>
-                  <div id="pokerMyCards" class="poker-cards">
-                    <div class="poker-card back"></div>
-                    <div class="poker-card back"></div>
-                  </div>
-                  <div style="color:#ffffff; font-weight:800; font-size:0.85rem; text-align:center; letter-spacing:1px;">
-                    👤 TU MANO (Apostado: <span id="pokerInHand" style="color:#00f3ff;">0</span> fichas)
-                  </div>
-                </div>
-              </div>
-
-              <p id="pokerStatus" class="poker-status" role="status">Presiona <b>REPARTIR CARTAS (-5 fichas)</b> para iniciar la partida.</p>
-              
-              <div class="poker-row" id="pokerControls">
-                <button class="poker-btn" id="pokerDeal" onclick="pokerStartHand()">🃏 REPARTIR CARTAS (-5 fichas)</button>
-                <button class="poker-btn secondary poker-hidden" id="pokerCheckCallBtn" onclick="pokerCheckOrCall()">PASAR / IGUALAR 🤝</button>
-                <button class="poker-btn poker-hidden" id="pokerRaise5Btn" onclick="pokerBetMore(5)">APOSTAR / SUBIR +5 🪙</button>
-                <button class="poker-btn poker-hidden" id="pokerAllinBtn" onclick="pokerAllIn()">ALL-IN (TODO) 🚀</button>
-                <button class="poker-btn danger poker-hidden" id="pokerFoldBtn" onclick="pokerFold()">RETIRARSE ❌</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- AVISO CUANDO SE ACABAN LAS FICHAS -->
-          <div id="pokerRefill" class="poker-panel poker-hidden" style="margin-top:1rem; background:#2b1226; border-color:#ff007f;">
-            <h3 style="color:#00f3ff; text-align:center">⚠️ ¡Te quedaste sin fichas!</h3>
-            <p class="poker-muted">Solicita tu recarga al administrador por WhatsApp. Una vez recargado, pulsa <b>"Actualizar Saldo"</b> arriba.</p>
-            <div class="poker-row" style="margin-top:0.6rem;">
-              <a id="pokerWhatsApp" class="poker-btn" href="https://wa.me/51930841255" target="_blank" rel="noopener" style="background:#25d366; border-color:#25d366; text-decoration:none;">💬 PEDIR RECARGA AL ADMIN POR WHATSAPP</a>
+              <button class="poker-btn secondary" style="padding:0.4rem 0.8rem; font-size:0.75rem;" onclick="syncMyBalanceFromDB()">🔄 Actualizar Saldo</button>
+              <a id="hubWhatsappRecarga" class="poker-btn" href="https://wa.me/51930841255" target="_blank" style="padding:0.4rem 0.8rem; font-size:0.75rem; background:#25d366; border-color:#25d366; text-decoration:none;">💬 Pedir Recarga</a>
+              <button class="poker-btn danger" style="padding:0.4rem 0.8rem; font-size:0.75rem;" onclick="pokerLogout()">Salir</button>
             </div>
           </div>
         </div>
 
-        <!-- LISTA PÚBLICA DE TODOS LOS JUGADORES Y SUS FICHAS -->
+        <!-- 3 BOTONES PRINCIPALES DEL CASINO -->
+        <div class="casino-hub-grid">
+          <div class="casino-game-card" onclick="openCasinoGame('poker')">
+            <div class="casino-game-icon">🃏</div>
+            <h3>1. PÓKER TEXAS</h3>
+            <p>Mesa clásica Texas Hold'em contra el crupier. Apuesta tus monedas y gana el pozo completo.</p>
+            <button class="btn-pill" style="width:100%;">JUGAR PÓKER ♠</button>
+          </div>
+
+          <div class="casino-game-card" onclick="openCasinoGame('ruleta')">
+            <div class="casino-game-icon">🎡</div>
+            <h3>2. RULETA CASINO</h3>
+            <p>Elige tu sección favorita en la rueda de la fortuna: duplica tu apuesta, cae en "Se Repite" o gana premios x3 y x5.</p>
+            <button class="btn-pill" style="width:100%; background: linear-gradient(90deg, #ffd700, #ff007f); color:#000;">JUGAR RULETA 🎯</button>
+          </div>
+
+          <div class="casino-game-card" onclick="openCasinoGame('dados')">
+            <div class="casino-game-icon">🎲</div>
+            <h3>3. DADO 14 CASILLAS</h3>
+            <p>7 cuadros a la izquierda, 7 a la derecha y el botón GANADOR al centro. ¡Avanza exacto o rebota hasta caer en el centro!</p>
+            <button class="btn-pill" style="width:100%; background: linear-gradient(90deg, #00f3ff, #bc13fe); color:#000;">JUGAR DADOS 🎲</button>
+          </div>
+        </div>
+
+        <!-- LISTA PÚBLICA DE JUGADORES Y MONEDAS -->
         <div class="leaderboard-panel">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
-            <h3 style="margin:0;">🏅 Jugadores Registrados y Fichas</h3>
+            <h3 style="margin:0;">🏅 Jugadores Registrados y Monedas</h3>
             <button class="poker-btn secondary" style="padding:0.35rem 0.8rem; font-size:0.75rem;" onclick="loadPokerLeaderboard()">🔄 Refrescar Lista</button>
           </div>
           <div id="pokerLeaderboardList" class="player-list-grid">
@@ -989,50 +1388,286 @@
       </div>
     </section>
 
-    <!-- EVENTOS -->
-    <section id="eventos" class="section">
-      <div class="card">
-        <h2>Entradas y Eventos</h2>
-        <p style="text-align: center; color: #ffffff; margin-bottom: 1.5rem;">
-          Ingresa tu Nombre / Nickname para registrar tu entrada.
-        </p>
+    <!-- JUEGO 1: PÓKER (PANTALLA CASI COMPLETA) -->
+    <section id="poker" class="section fullscreen-game">
+      <div class="game-topbar">
+        <button class="poker-btn secondary" onclick="showSection('casino')">⬅ VOLVER A CASINO</button>
+        <h2 style="font-family:'Cinzel', serif; color:#00f3ff; margin:0; font-size:1.4rem;">♠ MESA DE PÓKER TEXAS HOLD'EM ♣</h2>
+        <div style="display:flex; align-items:center; gap:0.6rem;">
+          <span class="poker-chip">🪙 <span id="pokerBalance">0</span> monedas</span>
+          <button class="poker-btn gold" style="padding:0.4rem 0.8rem; font-size:0.75rem;" onclick="openAdminModal()">⚙️ ADMIN</button>
+        </div>
+      </div>
 
-        <div class="yape-box">
-          <h3>📱 PAGO CON YAPE</h3>
-          <p>Realiza tu pago por Yape antes de confirmar tu registro.</p>
+      <div class="poker-layout">
+        <!-- RANKING DE MANOS -->
+        <div class="hands-ranking-panel">
+          <h4>🏆 Jerarquía de Manos (Mín → Máx)</h4>
+          <div class="hand-rank-item"><div class="hand-rank-header"><strong>1. Carta Alta</strong><span>Mínima</span></div><div class="mini-cards-row"><span class="mini-card-graphic red">K♥</span><span class="mini-card-graphic dim">9♠</span><span class="mini-card-graphic dim">7♦</span></div></div>
+          <div class="hand-rank-item"><div class="hand-rank-header"><strong>2. Un Par</strong><span>2 iguales</span></div><div class="mini-cards-row"><span class="mini-card-graphic red">10♥</span><span class="mini-card-graphic red">10♦</span><span class="mini-card-graphic dim">K♠</span></div></div>
+          <div class="hand-rank-item"><div class="hand-rank-header"><strong>3. Doble Par</strong><span>2 pares</span></div><div class="mini-cards-row"><span class="mini-card-graphic">8♠</span><span class="mini-card-graphic">8♣</span><span class="mini-card-graphic red">5♥</span></div></div>
+          <div class="hand-rank-item"><div class="hand-rank-header"><strong>4. Trío</strong><span>3 iguales</span></div><div class="mini-cards-row"><span class="mini-card-graphic red">7♥</span><span class="mini-card-graphic red">7♦</span><span class="mini-card-graphic">7♣</span></div></div>
+          <div class="hand-rank-item"><div class="hand-rank-header"><strong>5. Escalera</strong><span>5 seguidas</span></div><div class="mini-cards-row"><span class="mini-card-graphic">5♠</span><span class="mini-card-graphic red">6♥</span><span class="mini-card-graphic red">7♦</span></div></div>
+          <div class="hand-rank-item"><div class="hand-rank-header"><strong>6. Color</strong><span>Mismo palo</span></div><div class="mini-cards-row"><span class="mini-card-graphic red">2♥</span><span class="mini-card-graphic red">5♥</span><span class="mini-card-graphic red">J♥</span></div></div>
+          <div class="hand-rank-item"><div class="hand-rank-header"><strong>7. Full House</strong><span>Trío + Par</span></div><div class="mini-cards-row"><span class="mini-card-graphic">Q♠</span><span class="mini-card-graphic">Q♣</span><span class="mini-card-graphic red">4♦</span></div></div>
+          <div class="hand-rank-item"><div class="hand-rank-header"><strong>8. Póker</strong><span>4 iguales</span></div><div class="mini-cards-row"><span class="mini-card-graphic red">A♥</span><span class="mini-card-graphic red">A♦</span><span class="mini-card-graphic">A♣</span></div></div>
+          <div class="hand-rank-item"><div class="hand-rank-header"><strong>9. Escalera Color</strong><span>Color seguido</span></div><div class="mini-cards-row"><span class="mini-card-graphic">5♠</span><span class="mini-card-graphic">6♠</span><span class="mini-card-graphic">7♠</span></div></div>
+          <div class="hand-rank-item"><div class="hand-rank-header"><strong>10. Escalera Real</strong><span>Máxima 👑</span></div><div class="mini-cards-row"><span class="mini-card-graphic red">10♥</span><span class="mini-card-graphic red">J♥</span><span class="mini-card-graphic red">Q♥</span></div></div>
         </div>
 
-        <div id="formSection">
-          <form onsubmit="submitCustomForm(event)" class="custom-form" style="margin-top: 1.5rem;">
-            <div class="input-group">
-              <label for="nicknameUsuario">Nombre / Nickname:</label>
-              <input type="text" id="nicknameUsuario" placeholder="Ingresa tu nombre..." required>
+        <!-- MESA DE PÓKER -->
+        <div>
+          <div class="poker-table">
+            <div>
+              <div style="color:#ffffff; font-weight:800; font-size:0.85rem; text-align:center; letter-spacing:1px;">🤖 RIVAL (CRUPIER PC)</div>
+              <div id="pokerCpuCards" class="poker-cards">
+                <div class="poker-card back"></div>
+                <div class="poker-card back"></div>
+              </div>
+            </div>
+            
+            <div class="pot-area">
+              <span class="phase-badge" id="pokerPhaseBadge">MESA LISTA</span>
+              <div style="color:#ffe9ae; font-size:0.95rem;">Pozo acumulado: <b id="pokerPot" style="color:#ffd700; font-size:1.15rem;">0</b> monedas</div>
+              <div class="table-chips" id="tableChipsContainer" style="display:none;">
+                <div class="chips-visual-stack" id="chipsVisualStack"></div>
+                <span id="tableChipsText">0 monedas en mesa</span>
+              </div>
+              <div id="pokerCommunity" class="poker-cards" style="min-height:88px; margin-top:6px;"></div>
             </div>
 
-            <div class="input-group">
-              <label>Selecciona tu Entrada:</label>
-              <div class="tickets-container">
-                <label class="ticket-option selected" id="opt-general" onclick="selectTicket('opt-general')">
-                  <input type="radio" name="ticketType" value="Entrada General - 10 Soles" checked>
-                  <div class="ticket-title">Entrada General</div>
-                  <div class="ticket-price">S/ 10.00</div>
-                </label>
+            <div>
+              <div id="pokerMyCards" class="poker-cards">
+                <div class="poker-card back"></div>
+                <div class="poker-card back"></div>
+              </div>
+              <div style="color:#ffffff; font-weight:800; font-size:0.85rem; text-align:center; letter-spacing:1px;">
+                👤 TU MANO (Apostado: <span id="pokerInHand" style="color:#00f3ff;">0</span> monedas)
+              </div>
+            </div>
+          </div>
 
-                <label class="ticket-option" id="opt-vip" onclick="selectTicket('opt-vip')">
-                  <input type="radio" name="ticketType" value="Entrada VIP">
-                  <div class="ticket-title">Entrada VIP</div>
-                  <div class="ticket-price">VIP ⚡</div>
-                </label>
+          <p id="pokerStatus" class="poker-status" role="status">Presiona <b>REPARTIR CARTAS (-5 monedas)</b> para iniciar la partida.</p>
+          
+          <div class="poker-row" id="pokerControls">
+            <button class="poker-btn" id="pokerDeal" onclick="pokerStartHand()">🃏 REPARTIR CARTAS (-5 monedas)</button>
+            <button class="poker-btn secondary poker-hidden" id="pokerCheckCallBtn" onclick="pokerCheckOrCall()">PASAR / IGUALAR 🤝</button>
+            <button class="poker-btn poker-hidden" id="pokerRaise5Btn" onclick="pokerBetMore(5)">APOSTAR / SUBIR +5 🪙</button>
+            <button class="poker-btn poker-hidden" id="pokerAllinBtn" onclick="pokerAllIn()">ALL-IN (TODO) 🚀</button>
+            <button class="poker-btn danger poker-hidden" id="pokerFoldBtn" onclick="pokerFold()">RETIRARSE ❌</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JUEGO 2: RULETA CASINO (PANTALLA CASI COMPLETA) -->
+    <section id="ruleta" class="section fullscreen-game">
+      <div class="game-topbar">
+        <button class="poker-btn secondary" onclick="showSection('casino')">⬅ VOLVER A CASINO</button>
+        <h2 style="font-family:'Cinzel', serif; color:#ffd700; margin:0; font-size:1.4rem;">🎡 RULETA ROYAL CASINO 🎡</h2>
+        <div style="display:flex; align-items:center; gap:0.6rem;">
+          <span class="poker-chip">🪙 <span id="rouletteBalance">0</span> monedas</span>
+          <button class="poker-btn gold" style="padding:0.4rem 0.8rem; font-size:0.75rem;" onclick="openAdminModal()">⚙️ ADMIN</button>
+        </div>
+      </div>
+
+      <div class="roulette-arena">
+        <div class="wheel-stage">
+          <div class="wheel-pointer"></div>
+          <canvas id="rouletteCanvas" width="460" height="460"></canvas>
+        </div>
+
+        <div class="poker-panel" style="margin:0; border-color:#ffd700;">
+          <h3 style="color:#ffd700; text-align:center; margin-bottom:0.4rem;">1. Elige tu Sección en la Ruleta</h3>
+          <p class="poker-muted" style="margin-bottom:0.6rem;">Si cae en la sección que elegiste, <b>¡SE DUPLICA TU DINERO (x2)!</b> Si cae en <b>"SE REPITE"</b>, gira gratis otra vez.</p>
+
+          <div class="roulette-sector-grid" id="rouletteChoicesGrid"></div>
+
+          <h3 style="color:#00f3ff; text-align:center; margin:0.8rem 0 0.4rem;">2. Elige tu Apuesta (Monedas)</h3>
+          <div class="poker-row">
+            <button class="poker-btn secondary bet-chip-btn" onclick="setRouletteBet(5)">5 🪙</button>
+            <button class="poker-btn secondary bet-chip-btn" onclick="setRouletteBet(10)">10 🪙</button>
+            <button class="poker-btn secondary bet-chip-btn" onclick="setRouletteBet(20)">20 🪙</button>
+            <button class="poker-btn secondary bet-chip-btn" onclick="setRouletteBet(50)">50 🪙</button>
+          </div>
+          <p style="text-align:center; margin-top:0.5rem; color:#ffd700; font-weight:800;">
+            Sección elegida: <span id="selectedSectorLabel" style="color:#00f3ff;">ROJO 🔥</span> | Apuesta: <span id="rouletteBetDisplay">10</span> monedas
+          </p>
+
+          <p id="rouletteStatus" class="poker-status">Elige tu sección, ajusta tu apuesta y presiona <b>GIRAR RULETA</b>.</p>
+
+          <button id="btnSpinRoulette" class="btn-pill" style="width:100%; font-size:1.1rem; background: linear-gradient(90deg, #ffd700, #ff007f); color:#000;" onclick="spinRoulette()">
+            🎡 GIRAR RULETA AHORA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- JUEGO 3: DADO DE 14 CUADROS (7 IZQ + CENTRO GANADOR + 7 DER) -->
+    <section id="dados" class="section fullscreen-game">
+      <div class="game-topbar">
+        <button class="poker-btn secondary" onclick="showSection('casino')">⬅ VOLVER A CASINO</button>
+        <h2 style="font-family:'Cinzel', serif; color:#00f3ff; margin:0; font-size:1.4rem;">🎲 DADO EXACTO: 14 CUADROS AL CENTRO 🎲</h2>
+        <div style="display:flex; align-items:center; gap:0.6rem;">
+          <span class="poker-chip">🪙 <span id="diceBalance">0</span> monedas</span>
+          <button class="poker-btn gold" style="padding:0.4rem 0.8rem; font-size:0.75rem;" onclick="openAdminModal()">⚙️ ADMIN</button>
+        </div>
+      </div>
+
+      <div class="dice-arena">
+        <div style="text-align:center;">
+          <h3 style="color:#ffd700; font-size:1.25rem; margin-bottom:0.3rem;">REGLAS DEL TABLERO DE 14 CUADROS</h3>
+          <p class="poker-muted">
+            Tus fichas empiezan <b>fuera del cuadro</b> (Izquierda) y las de la Casa (Derecha). Hay <b>7 cuadros a cada lado</b> y en el centro el botón <b>GANADOR 🏆</b>.<br>
+            Al lanzar el dado avanzas los pasos; <b>si sacas más de lo que falta para el centro, rebotas hacia atrás</b> en los cuadros hasta caer con número exacto en <b>GANADOR</b>.
+          </p>
+        </div>
+
+        <!-- TABLERO VISUAL DE 14 CUADROS + BOTÓN GANADOR EN EL CENTRO -->
+        <div class="dice-track-wrapper">
+          <div class="dice-board-row" id="diceBoardRow">
+            <!-- Se dibuja dinámicamente por JS -->
+          </div>
+        </div>
+
+        <!-- ZONA DE DADO Y CONTROLES -->
+        <div class="poker-panel" style="max-width:760px; width:100%; margin:0 auto; border-color:#00f3ff;">
+          <div style="display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <div style="text-align:center;">
+              <div style="font-size:0.8rem; color:#00f3ff; font-weight:800; margin-bottom:0.3rem;">TÚ (FICHA AZUL)</div>
+              <div style="font-size:1rem; font-weight:900; color:#fff;" id="dicePlayerPosText">Fuera del tablero (Faltan 8 pasos)</div>
+            </div>
+
+            <div style="text-align:center;">
+              <div id="diceCubeVisual" class="dice-cube-display">🎲</div>
+              <div style="font-size:0.75rem; color:#ffd700; margin-top:0.3rem; font-weight:800;" id="diceLastRollText">Listo para lanzar</div>
+            </div>
+
+            <div style="text-align:center;">
+              <div style="font-size:0.8rem; color:#ff007f; font-weight:800; margin-bottom:0.3rem;">CASA PC (FICHA ROSA)</div>
+              <div style="font-size:1rem; font-weight:900; color:#fff;" id="diceCpuPosText">Fuera del tablero (Faltan 8 pasos)</div>
+            </div>
+          </div>
+
+          <p id="diceStatus" class="poker-status" style="margin-top:0.9rem;">
+            Elige tu apuesta para iniciar la carrera hacia el botón central <b>GANADOR</b> (Premio x2).
+          </p>
+
+          <div class="poker-row" id="diceStartControls">
+            <button class="poker-btn gold" onclick="startDiceMatch(10)">🎲 JUGAR POR 10 MONEDAS (Ganas 20)</button>
+            <button class="poker-btn" onclick="startDiceMatch(25)">🎲 JUGAR POR 25 MONEDAS (Ganas 50)</button>
+            <button class="poker-btn secondary" onclick="startDiceMatch(50)">🎲 JUGAR POR 50 MONEDAS (Ganas 100)</button>
+          </div>
+
+          <div class="poker-row poker-hidden" id="diceRollControls">
+            <button id="btnRollDice" class="btn-pill" style="font-size:1.1rem; background: linear-gradient(90deg, #00f3ff, #ffd700); color:#000;" onclick="rollDiceTurn()">
+              🎲 LANZAR DADO
+            </button>
+            <button class="poker-btn danger" onclick="abandonDiceMatch()">Abandonar Partida</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTOS + GALERÍA DE BEBIDAS EN MONEDAS VIRTUALES AL COSTADO -->
+    <section id="eventos" class="section">
+      <div class="eventos-split-layout">
+        <!-- COLUMNA IZQUIERDA: ENTRADAS Y REGISTRO -->
+        <div class="card" style="margin-bottom:0;">
+          <h2>Entradas y Eventos</h2>
+          <p style="text-align: center; color: #ffffff; margin-bottom: 1.2rem;">
+            Ingresa tu Nombre / Nickname para registrar tu entrada.
+          </p>
+
+          <div class="yape-box">
+            <h3>📱 PAGO CON YAPE O MONEDAS</h3>
+            <p>Realiza tu pago por Yape antes de confirmar tu registro o canjea bebidas al costado con tus monedas.</p>
+          </div>
+
+          <div id="formSection">
+            <form onsubmit="submitCustomForm(event)" class="custom-form" style="margin-top: 1.3rem;">
+              <div class="input-group">
+                <label for="nicknameUsuario">Nombre / Nickname:</label>
+                <input type="text" id="nicknameUsuario" placeholder="Ingresa tu nombre..." required>
+              </div>
+
+              <div class="input-group">
+                <label>Selecciona tu Entrada:</label>
+                <div class="tickets-container">
+                  <label class="ticket-option selected" id="opt-general" onclick="selectTicket('opt-general')">
+                    <input type="radio" name="ticketType" value="Entrada General - 10 Soles" checked>
+                    <div class="ticket-title">Entrada General</div>
+                    <div class="ticket-price">S/ 10.00 <span style="color:#ffd700; font-size:0.9rem;">(100 🪙)</span></div>
+                  </label>
+
+                  <label class="ticket-option" id="opt-vip" onclick="selectTicket('opt-vip')">
+                    <input type="radio" name="ticketType" value="Entrada VIP">
+                    <div class="ticket-title">Entrada VIP</div>
+                    <div class="ticket-price">VIP ⚡</div>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" id="btnSubmitForm" class="btn-pill" style="width: 100%; margin-top: 0.8rem;">Confirmar y Enviar Registro</button>
+            </form>
+          </div>
+
+          <div class="attendees-box">
+            <div class="attendees-title">🎉 ASISTENTES CONFIRMADOS AL EVENTO 🎉</div>
+            <div id="attendeesList"></div>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: GALERÍA DE BEBIDAS EN MONEDAS VIRTUALES -->
+        <div class="drinks-sidebar-card">
+          <h3>🍻 BEBIDAS EN MONEDAS VIRTUALES</h3>
+          <p style="text-align:center; font-size:0.82rem; color:#d8d8e8;">
+            Canjea tus bebidas en el evento usando tus monedas del casino:
+          </p>
+
+          <div class="drinks-mini-grid">
+            <!-- 1. LATA DE MIKE'S: 50 MONEDAS -->
+            <div class="drink-mini-card">
+              <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80" alt="Lata de Mike's">
+              <div class="drink-mini-body">
+                <div class="drink-mini-title">Lata de Mike's</div>
+                <div class="drink-mini-coins">🪙 50 monedas</div>
+                <button class="drink-redeem-btn" onclick="redeemDrinkWithCoins(&quot;Lata de Mike's&quot;, 50)">Canjear 🪙</button>
               </div>
             </div>
 
-            <button type="submit" id="btnSubmitForm" class="btn-pill" style="width: 100%; margin-top: 1rem;">Confirmar y Enviar Registro</button>
-          </form>
-        </div>
+            <!-- 2. AGUA MINERAL: 10 MONEDAS -->
+            <div class="drink-mini-card">
+              <img src="https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&w=400&q=80" alt="Agua Mineral">
+              <div class="drink-mini-body">
+                <div class="drink-mini-title">Agua Mineral</div>
+                <div class="drink-mini-coins">🪙 10 monedas</div>
+                <button class="drink-redeem-btn" onclick="redeemDrinkWithCoins('Agua Mineral', 10)">Canjear 🪙</button>
+              </div>
+            </div>
 
-        <div class="attendees-box">
-          <div class="attendees-title">🎉 ASISTENTES CONFIRMADOS AL EVENTO 🎉</div>
-          <div id="attendeesList"></div>
+            <!-- 3. CERVEZA EN LATA: 50 MONEDAS -->
+            <div class="drink-mini-card">
+              <img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=400&q=80" alt="Cerveza en Lata">
+              <div class="drink-mini-body">
+                <div class="drink-mini-title">Cerveza en Lata</div>
+                <div class="drink-mini-coins">🪙 50 monedas</div>
+                <button class="drink-redeem-btn" onclick="redeemDrinkWithCoins('Cerveza en Lata', 50)">Canjear 🪙</button>
+              </div>
+            </div>
+
+            <!-- 4. JARRAS: 80 MONEDAS -->
+            <div class="drink-mini-card">
+              <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80" alt="Jarras">
+              <div class="drink-mini-body">
+                <div class="drink-mini-title">Jarras</div>
+                <div class="drink-mini-coins">🪙 80 monedas</div>
+                <button class="drink-redeem-btn" onclick="redeemDrinkWithCoins('Jarra Especial', 80)">Canjear 🪙</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="drinkOrdersLog" style="margin-top:1rem; font-size:0.78rem; color:#00ff88; text-align:center;"></div>
         </div>
       </div>
     </section>
@@ -1060,23 +1695,29 @@
     </div>
   </div>
 
-  <!-- MODAL PANEL DE ADMINISTRADOR (RECARGAR FICHAS) -->
+  <!-- MODAL PANEL DE ADMINISTRADOR (RECARGAR MONEDAS Y VER USUARIOS) -->
   <div class="modal-overlay" id="adminModal">
-    <div class="modal-box" style="max-width: 550px;">
-      <h3 style="color:#ffd700;">⚙️ Panel de Recarga de Fichas</h3>
+    <div class="modal-box" style="max-width: 600px;">
+      <h3 style="color:#ffd700;">⚙️ Panel de Administrador - Recarga de Monedas</h3>
       
       <div id="adminLoginBox">
-        <p style="font-size:0.9rem; color:#ccc; margin-top:0.5rem;">Ingresa tu clave de administrador para gestionar fichas:</p>
-        <input type="password" id="adminPassInput" placeholder="Clave Admin" maxlength="15">
-        <div class="error-msg" id="adminPassError">Clave incorrecta.</div>
+        <p style="font-size:0.9rem; color:#ccc; margin-top:0.5rem;">Ingresa tu contraseña de administrador:</p>
+        <input type="password" id="adminPassInput" placeholder="Contraseña Admin" maxlength="30">
+        <div class="error-msg" id="adminPassError">Contraseña incorrecta.</div>
         <div class="modal-actions">
-          <button class="btn-pill" onclick="verifyAdminPass()">Entrar</button>
+          <button class="btn-pill" onclick="verifyAdminPass()">Entrar al Panel</button>
           <button class="btn-pill" style="background: #444;" onclick="closeAdminModal()">Cerrar</button>
         </div>
       </div>
 
       <div id="adminDashboardBox" style="display:none; text-align:left; margin-top:1rem;">
-        <p style="font-size:0.85rem; color:#00f3ff; margin-bottom:0.8rem;">Selecciona un jugador para sumarle fichas:</p>
+        <p style="font-size:0.85rem; color:#00f3ff; margin-bottom:0.8rem;">
+          Busca el nombre del usuario registrado y recarga sus monedas (S/ 10 = 100 monedas):
+        </p>
+        <div style="display:flex; gap:0.5rem; margin-bottom:0.8rem;">
+          <input type="text" id="adminSearchPlayer" placeholder="Buscar nombre de usuario..." oninput="filterAdminPlayers()" style="margin:0; font-size:0.9rem; text-align:left; padding:0.6rem 0.9rem;">
+          <button class="poker-btn secondary" onclick="renderAdminPlayersList()">🔄</button>
+        </div>
         <div id="adminPlayersList">Cargando jugadores...</div>
         <div style="text-align:center; margin-top:1rem;">
           <button class="btn-pill" style="background: #444;" onclick="closeAdminModal()">Cerrar Panel</button>
@@ -1089,7 +1730,7 @@
   <script>
     const SUPABASE_URL = 'https://ddrrcmcjdqdjqlpczytz.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_pBLkSv6CJcOMWijsCfsZ3Q_9W3s4DRL';
-    const ADMIN_PASS = '1999'; // Clave para entrar a recargar fichas
+    const ADMIN_PASS = 'teamocarolay456+';
 
     let supabaseClient = null;
     try {
@@ -1108,6 +1749,8 @@
       loadCloudVideos();
       pokerLoadSession();
       loadPokerLeaderboard();
+      initRouletteWheel();
+      renderDiceBoard();
     });
 
     function showSection(sectionId) {
@@ -1117,25 +1760,62 @@
       const targetSection = document.getElementById(sectionId);
       if (targetSection) targetSection.classList.add('active');
 
-      const activeBtn = document.getElementById('btn-' + sectionId);
+      const btnKey = (sectionId === 'poker' || sectionId === 'ruleta' || sectionId === 'dados') ? 'casino' : sectionId;
+      const activeBtn = document.getElementById('btn-' + btnKey);
       if (activeBtn) activeBtn.classList.add('active');
       
-      if (sectionId === 'poker') loadPokerLeaderboard();
+      if (sectionId === 'casino') loadPokerLeaderboard();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- GALERÍA PRIVADA Y VIDEOS ---
-    function requestAccess(profile) {
-      if (unlockedProfiles[profile]) {
-        toggleProfile(profile);
-      } else {
-        currentTargetProfile = profile;
-        document.getElementById('modalTitle').innerText = 'Contraseña para ' + profile.toUpperCase();
-        document.getElementById('passInput').value = '';
-        document.getElementById('passError').style.display = 'none';
-        document.getElementById('passwordModal').style.display = 'flex';
-        document.getElementById('passInput').focus();
+    function openCasinoGame(gameSectionId) {
+      if (!pokerProfile) {
+        alert('Primero regístrate o inicia sesión con tu nombre y contraseña arriba para jugar con tus monedas.');
+        document.getElementById('pokerName').focus();
+        return;
       }
+      showSection(gameSectionId);
+    }
+
+    // --- GALERÍA PRIVADA Y VIDEOS (100 MONEDAS PARA GULIANA Y ESTEFANY) ---
+    const GALLERY_COIN_COST = 100;
+
+    function getUnlockedStorageKey(profile) {
+      const userKey = pokerProfile ? pokerProfile.nombre.toLowerCase() : 'invitado';
+      return `guliana_gallery_paid_${userKey}_${profile}`;
+    }
+
+    function hasPaidGallery(profile) {
+      return Boolean(unlockedProfiles[profile]) || localStorage.getItem(getUnlockedStorageKey(profile)) === '1';
+    }
+
+    async function requestAccess(profile) {
+      if (hasPaidGallery(profile)) {
+        unlockedProfiles[profile] = true;
+        toggleProfile(profile);
+        return;
+      }
+
+      if (!pokerProfile) {
+        alert('Debes iniciar sesión en el CASINO con tu nombre y contraseña para pagar 100 monedas y ver ' + profile.toUpperCase() + '.');
+        showSection('casino');
+        return;
+      }
+
+      await syncMyBalanceFromDB();
+      if (pokerProfile.fichas < GALLERY_COIN_COST) {
+        alert(`Necesitas ${GALLERY_COIN_COST} monedas para entrar a ${profile.toUpperCase()}. Actualmente tienes ${pokerProfile.fichas} monedas.`);
+        return;
+      }
+
+      const confirmPay = confirm(`¿Deseas pagar ${GALLERY_COIN_COST} monedas para desbloquear la galería de ${profile.toUpperCase()}? (Saldo actual: ${pokerProfile.fichas} monedas)`);
+      if (!confirmPay) return;
+
+      await saveChipsToDB(pokerProfile.fichas - GALLERY_COIN_COST);
+      unlockedProfiles[profile] = true;
+      localStorage.setItem(getUnlockedStorageKey(profile), '1');
+      playWinSound();
+      toggleProfile(profile);
     }
 
     function verifyPassword() {
@@ -1184,7 +1864,7 @@
       const file = fileInput.files[0];
 
       btn.disabled = true;
-      statusEl.textContent = 'Subiendo video a Supabase... (puede tardar unos segundos según el peso)';
+      statusEl.textContent = 'Subiendo video a Supabase...';
 
       try {
         const cleanName = file.name.replace(/[^a-zA-Z0-9.]/g, '_');
@@ -1223,8 +1903,6 @@
         .order('created_at', { ascending: false });
 
       if (error || !data) return;
-
-      // Limpiar videos cargados previamente desde BD para evitar duplicados
       document.querySelectorAll('.cloud-video-item').forEach(el => el.remove());
 
       data.forEach(v => {
@@ -1238,7 +1916,7 @@
       });
     }
 
-    // --- MARKETPLACE / TIENDA ---
+    // --- MARKETPLACE / TIENDA (10 SOLES = 100 MONEDAS) ---
     function initMarketplace() {
       const mpForm = document.getElementById('marketplaceForm');
       if (mpForm) {
@@ -1315,7 +1993,9 @@
         return;
       }
 
-      catalogEl.innerHTML = data.map(p => `
+      catalogEl.innerHTML = data.map(p => {
+        const coinPrice = Math.round(Number(p.price) * 10);
+        return `
         <div class="lingerie-item">
           <img src="${p.image_url}" alt="${p.title}">
           <div class="lingerie-info">
@@ -1323,12 +2003,56 @@
             <div class="lingerie-desc">${p.description}</div>
             <div class="seller-label">Vendedor: <b>${p.seller}</b></div>
             <div class="lingerie-price">S/ ${Number(p.price).toFixed(2)}</div>
+            <div><span class="coin-price-tag">🪙 ${coinPrice} monedas</span></div>
             <a href="https://wa.me/${p.whatsapp}?text=${encodeURIComponent('Hola, deseo comprar tu producto: ' + p.title + ' (S/ ' + p.price + ')')}" target="_blank" style="text-decoration: none;">
-              <button class="btn-pill" style="width: 100%; font-size: 0.85rem; padding: 0.55rem; background: #25d366;">Pedir por WhatsApp</button>
+              <button class="btn-pill" style="width: 100%; font-size: 0.8rem; padding: 0.5rem; background: #25d366;">Pedir por WhatsApp</button>
             </a>
+            <button class="btn-buy-coins" onclick="redeemProductWithCoins('${p.title.replace(/'/g, "")}', ${coinPrice})">🪙 Canjear por ${coinPrice} monedas</button>
           </div>
         </div>
-      `).join('');
+      `}).join('');
+    }
+
+    async function redeemProductWithCoins(productName, coinCost) {
+      if (!pokerProfile) {
+        alert('Inicia sesión en la sección CASINO con tu nombre y contraseña para canjear con tus monedas.');
+        showSection('casino');
+        return;
+      }
+      await syncMyBalanceFromDB();
+      if (pokerProfile.fichas < coinCost) {
+        alert(`No tienes suficientes monedas. Necesitas ${coinCost} monedas y tienes ${pokerProfile.fichas}.`);
+        return;
+      }
+      if (!confirm(`¿Confirmas canjear "${productName}" por ${coinCost} monedas virtuales?`)) return;
+
+      await saveChipsToDB(pokerProfile.fichas - coinCost);
+      playWinSound();
+      const waMsg = encodeURIComponent(`Hola, soy ${pokerProfile.nombre}. Acabo de canjear "${productName}" por ${coinCost} monedas virtuales en Guliana Social.`);
+      window.open(`https://wa.me/51930841255?text=${waMsg}`, '_blank');
+    }
+
+    async function redeemDrinkWithCoins(drinkName, coinCost) {
+      if (!pokerProfile) {
+        alert('Inicia sesión en la sección CASINO con tu nombre y contraseña para canjear bebidas con tus monedas.');
+        showSection('casino');
+        return;
+      }
+      await syncMyBalanceFromDB();
+      if (pokerProfile.fichas < coinCost) {
+        alert(`Te faltan monedas para "${drinkName}". Cuesta ${coinCost} monedas y tienes ${pokerProfile.fichas}.`);
+        return;
+      }
+      if (!confirm(`¿Canjear "${drinkName}" por ${coinCost} monedas?`)) return;
+
+      await saveChipsToDB(pokerProfile.fichas - coinCost);
+      playWinSound();
+      const logEl = document.getElementById('drinkOrdersLog');
+      if (logEl) {
+        logEl.innerHTML = `✅ ¡Canjeado! <b>${pokerProfile.nombre}</b> pidió <b>${drinkName}</b> (-${coinCost} 🪙)`;
+      }
+      const waMsg = encodeURIComponent(`Hola, soy ${pokerProfile.nombre}. Canjeé en Eventos: ${drinkName} (${coinCost} monedas).`);
+      window.open(`https://wa.me/51930841255?text=${waMsg}`, '_blank');
     }
 
     // --- EVENTOS ---
@@ -1372,7 +2096,7 @@
     }
   </script>
 
-  <!-- MOTOR DE PÓKER PRO + SUPABASE + PANEL ADMIN -->
+  <!-- MOTOR UNIFICADO: MONEDAS, ADMIN, PÓKER, RULETA Y DADOS -->
   <script>
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -1448,9 +2172,10 @@
       });
     }
 
+    // --- SESIÓN Y SALDO UNIFICADO DE MONEDAS (SIN CORREO) ---
     const POKER_SESSION_KEY = 'gulianaPokerActiveUser';
-    let pokerProfile = null; // { id, nombre, fichas }
-    let gameState = { phase: 0, myCards: [], cpuCards: [], community: [], pot: 0, bet: 5 };
+    let pokerProfile = null;
+    let allAdminPlayersCache = [];
 
     async function pokerLoadSession() {
       const savedName = localStorage.getItem(POKER_SESSION_KEY);
@@ -1458,66 +2183,88 @@
 
       const { data } = await supabaseClient
         .from('poker_jugadores')
-        .select('*')
+        .select('id, nombre, pin, fichas')
         .eq('nombre', savedName)
         .single();
 
       if (data) {
         pokerProfile = data;
-        document.getElementById('pokerRegister').classList.add('poker-hidden');
-        document.getElementById('pokerLobby').classList.remove('poker-hidden');
-        document.getElementById('pokerPlayerName').textContent = pokerProfile.nombre;
-        updateBalanceUI();
+        applyLoggedInUI();
       }
     }
 
+    function applyLoggedInUI() {
+      if (!pokerProfile) return;
+      document.getElementById('casinoAuthBox').classList.add('poker-hidden');
+      document.getElementById('casinoUserBar').classList.remove('poker-hidden');
+      document.getElementById('hubPlayerName').textContent = pokerProfile.nombre;
+      document.getElementById('headerUserLabel').textContent = pokerProfile.nombre;
+      document.getElementById('hubWhatsappRecarga').href = 'https://wa.me/51930841255?text=' + encodeURIComponent('Hola Admin, soy "' + pokerProfile.nombre + '" de Guliana Social. Deseo recargar monedas.');
+      updateBalanceUI();
+    }
+
     async function pokerRegisterOrLogin() {
-      const name = document.getElementById('pokerName').value.trim();
-      const pin = document.getElementById('pokerPin').value.trim();
+      const nameInput = document.getElementById('pokerName');
+      const pinInput = document.getElementById('pokerPin');
       const msgEl = document.getElementById('pokerRegisterMsg');
       const btn = document.getElementById('btnPokerAuth');
 
+      const name = nameInput ? nameInput.value.trim() : '';
+      const pin = pinInput ? pinInput.value.trim() : '';
+
       if (name.length < 3 || pin.length < 4) {
-        msgEl.textContent = 'Ingresa un nombre de al menos 3 letras y una contraseña de 4 dígitos.';
+        msgEl.textContent = 'Ingresa un nombre de al menos 3 letras y una contraseña de mínimo 4 caracteres.';
+        return;
+      }
+
+      if (!supabaseClient) {
+        msgEl.textContent = 'Error de conexión: no se inicializó Supabase.';
         return;
       }
 
       btn.disabled = true;
-      msgEl.textContent = 'Conectando con la mesa...';
+      msgEl.textContent = 'Conectando cuenta...';
 
       try {
-        // Verificar si el usuario ya existe
-        const { data: existingUser } = await supabaseClient
+        const { data: existingUser, error: selectError } = await supabaseClient
           .from('poker_jugadores')
-          .select('*')
+          .select('id, nombre, pin, fichas')
           .ilike('nombre', name)
           .maybeSingle();
 
+        if (selectError) throw selectError;
+
         if (existingUser) {
           if (existingUser.pin !== pin) {
-            msgEl.textContent = '❌ Ese nombre ya está registrado. Contraseña incorrecta.';
+            msgEl.textContent = 'Ese nombre ya fue registrado anteriormente (solo se permite un registro por nombre) y la contraseña no coincide.';
             btn.disabled = false;
             return;
           }
           pokerProfile = existingUser;
         } else {
-          // Crear nuevo usuario con 50 fichas
+          const localRegisteredNames = JSON.parse(localStorage.getItem('gulianaRegisteredNames') || '[]');
+          if (localRegisteredNames.includes(name.toLowerCase())) {
+            msgEl.textContent = 'Este nombre ya fue registrado anteriormente y solo se permite registrarlo una sola vez.';
+            btn.disabled = false;
+            return;
+          }
+
           const { data: newUser, error: insertError } = await supabaseClient
             .from('poker_jugadores')
-            .insert([{ nombre: name, pin: pin, fichas: 50 }])
-            .select()
+            .insert([{ nombre: name, pin: pin, fichas: 10 }])
+            .select('id, nombre, pin, fichas')
             .single();
 
           if (insertError) throw insertError;
+          localRegisteredNames.push(name.toLowerCase());
+          localStorage.setItem('gulianaRegisteredNames', JSON.stringify(localRegisteredNames));
           pokerProfile = newUser;
         }
 
         localStorage.setItem(POKER_SESSION_KEY, pokerProfile.nombre);
-        document.getElementById('pokerRegister').classList.add('poker-hidden');
-        document.getElementById('pokerLobby').classList.remove('poker-hidden');
-        document.getElementById('pokerPlayerName').textContent = pokerProfile.nombre;
-        updateBalanceUI();
+        applyLoggedInUI();
         loadPokerLeaderboard();
+        msgEl.textContent = `Bienvenido, ${pokerProfile.nombre}. Saldo actual: ${pokerProfile.fichas} monedas.`;
       } catch (err) {
         console.error(err);
         msgEl.textContent = 'Error de conexión: ' + err.message;
@@ -1543,37 +2290,37 @@
 
     async function saveChipsToDB(newAmount) {
       if (!pokerProfile || !supabaseClient) return;
-      pokerProfile.fichas = newAmount;
+      pokerProfile.fichas = Math.max(0, newAmount);
       updateBalanceUI();
 
       await supabaseClient
         .from('poker_jugadores')
-        .update({ fichas: newAmount, updated_at: new Date().toISOString() })
+        .update({ fichas: pokerProfile.fichas, updated_at: new Date().toISOString() })
         .eq('id', pokerProfile.id);
 
       loadPokerLeaderboard();
     }
 
     function updateBalanceUI() {
-      if (!pokerProfile) return;
-      document.getElementById('pokerBalance').textContent = pokerProfile.fichas;
-      const refillBox = document.getElementById('pokerRefill');
-      if (pokerProfile.fichas < 5 && gameState.phase === 0) {
-        refillBox.classList.remove('poker-hidden');
-        document.getElementById('pokerWhatsApp').href = 'https://wa.me/51930841255?text=' + encodeURIComponent('Hola Admin, soy el jugador "' + pokerProfile.nombre + '" de Guliana Casino Póker. Me quedé sin fichas, ¿me puedes recargar?');
-      } else {
-        refillBox.classList.add('poker-hidden');
-      }
+      const bal = pokerProfile ? pokerProfile.fichas : 0;
+      const ids = ['headerCoinBalance', 'hubBalance', 'pokerBalance', 'rouletteBalance', 'diceBalance'];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = bal;
+      });
     }
 
     function pokerLogout() {
       pokerProfile = null;
       localStorage.removeItem(POKER_SESSION_KEY);
-      document.getElementById('pokerRegister').classList.remove('poker-hidden');
-      document.getElementById('pokerLobby').classList.add('poker-hidden');
+      document.getElementById('casinoAuthBox').classList.remove('poker-hidden');
+      document.getElementById('casinoUserBar').classList.add('poker-hidden');
+      document.getElementById('headerUserLabel').textContent = 'Invitado';
+      updateBalanceUI();
+      showSection('casino');
     }
 
-    // --- TABLA DE JUGADORES Y PANEL ADMIN ---
+    // --- PANEL ADMINISTRADOR (CONTRASEÑA: teamocarolay456+) ---
     async function loadPokerLeaderboard() {
       const container = document.getElementById('pokerLeaderboardList');
       if (!container || !supabaseClient) return;
@@ -1607,6 +2354,7 @@
       document.getElementById('adminLoginBox').style.display = 'block';
       document.getElementById('adminDashboardBox').style.display = 'none';
       document.getElementById('adminModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('adminPassInput').focus(), 100);
     }
 
     function closeAdminModal() {
@@ -1614,7 +2362,7 @@
     }
 
     function verifyAdminPass() {
-      const val = document.getElementById('adminPassInput').value;
+      const val = document.getElementById('adminPassInput').value.trim();
       if (val === ADMIN_PASS) {
         document.getElementById('adminLoginBox').style.display = 'none';
         document.getElementById('adminDashboardBox').style.display = 'block';
@@ -1626,35 +2374,56 @@
 
     async function renderAdminPlayersList() {
       const listEl = document.getElementById('adminPlayersList');
-      listEl.innerHTML = '<p style="color:#ccc;">Cargando lista...</p>';
+      listEl.innerHTML = '<p style="color:#ccc;">Cargando lista de usuarios...</p>';
 
       const { data } = await supabaseClient
         .from('poker_jugadores')
-        .select('*')
+        .select('id, nombre, fichas')
         .order('nombre', { ascending: true });
 
-      if (!data || data.length === 0) {
-        listEl.innerHTML = '<p style="color:#ccc;">No hay jugadores registrados.</p>';
+      allAdminPlayersCache = data || [];
+      displayFilteredAdminPlayers(allAdminPlayersCache);
+    }
+
+    function filterAdminPlayers() {
+      const q = document.getElementById('adminSearchPlayer').value.toLowerCase().trim();
+      const filtered = allAdminPlayersCache.filter(p => p.nombre.toLowerCase().includes(q));
+      displayFilteredAdminPlayers(filtered);
+    }
+
+    function displayFilteredAdminPlayers(players) {
+      const listEl = document.getElementById('adminPlayersList');
+      if (!players || players.length === 0) {
+        listEl.innerHTML = '<p style="color:#ccc;">No se encontraron jugadores.</p>';
         return;
       }
 
-      listEl.innerHTML = data.map(p => `
+      listEl.innerHTML = players.map(p => `
         <div class="admin-player-row">
           <div>
-            <strong style="color:#fff; font-size:1rem;">${p.nombre}</strong><br>
-            <span style="color:#ffd700; font-size:0.85rem;">Saldo actual: <b>${p.fichas} fichas</b></span>
+            <strong style="color:#fff; font-size:1rem;">👤 ${p.nombre}</strong><br>
+            <span style="color:#ffd700; font-size:0.85rem;">Monedas actuales: <b>${p.fichas}</b></span>
           </div>
-          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-            <button class="poker-btn secondary" style="padding:0.4rem 0.7rem; font-size:0.75rem;" onclick="adminAddChips(${p.id}, ${p.fichas}, 50)">+50 🪙</button>
-            <button class="poker-btn" style="padding:0.4rem 0.7rem; font-size:0.75rem;" onclick="adminAddChips(${p.id}, ${p.fichas}, 100)">+100 🪙</button>
-            <button class="poker-btn danger" style="padding:0.4rem 0.7rem; font-size:0.75rem;" onclick="adminSetChipsZero(${p.id})">0</button>
+          <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center;">
+            <button class="poker-btn secondary" style="padding:0.38rem 0.65rem; font-size:0.74rem;" onclick="adminAddChips(${p.id}, ${p.fichas}, 50)">+50 🪙</button>
+            <button class="poker-btn gold" style="padding:0.38rem 0.65rem; font-size:0.74rem;" onclick="adminAddChips(${p.id}, ${p.fichas}, 100)">+100 (S/10)</button>
+            <button class="poker-btn" style="padding:0.38rem 0.65rem; font-size:0.74rem;" onclick="adminCustomAdd(${p.id}, ${p.fichas}, '${p.nombre.replace(/'/g, "")}')">+Otro</button>
+            <button class="poker-btn danger" style="padding:0.38rem 0.6rem; font-size:0.74rem;" onclick="adminSetChipsZero(${p.id})">0</button>
           </div>
         </div>
       `).join('');
     }
 
+    async function adminCustomAdd(playerId, currentChips, playerName) {
+      const raw = prompt(`¿Cuántas monedas deseas recargar a "${playerName}"?`);
+      if (!raw) return;
+      const amount = parseInt(raw, 10);
+      if (isNaN(amount) || amount === 0) return;
+      await adminAddChips(playerId, currentChips, amount);
+    }
+
     async function adminAddChips(playerId, currentChips, addAmount) {
-      const updated = currentChips + addAmount;
+      const updated = Math.max(0, currentChips + addAmount);
       await supabaseClient
         .from('poker_jugadores')
         .update({ fichas: updated, updated_at: new Date().toISOString() })
@@ -1669,6 +2438,7 @@
     }
 
     async function adminSetChipsZero(playerId) {
+      if (!confirm('¿Dejar en 0 monedas a este jugador?')) return;
       await supabaseClient
         .from('poker_jugadores')
         .update({ fichas: 0, updated_at: new Date().toISOString() })
@@ -1682,7 +2452,11 @@
       loadPokerLeaderboard();
     }
 
-    // --- LÓGICA DEL JUEGO DE PÓKER ---
+    // ==========================================
+    // JUEGO 1: MOTOR DE PÓKER TEXAS HOLD'EM
+    // ==========================================
+    let gameState = { phase: 0, myCards: [], cpuCards: [], community: [], pot: 0, bet: 5 };
+
     function createShuffledDeck() {
       const ranks = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
       const suits = ['♠','♥','♦','♣'];
@@ -1729,7 +2503,7 @@
           tokensHtml += `<span class="chip-token ${colorClass}"></span>`;
         }
         stack.innerHTML = tokensHtml;
-        text.textContent = `${gameState.pot} fichas en la mesa`;
+        text.textContent = `${gameState.pot} monedas en la mesa`;
       } else {
         container.style.display = 'none';
       }
@@ -1738,8 +2512,7 @@
     async function pokerStartHand() {
       await syncMyBalanceFromDB();
       if (!pokerProfile || pokerProfile.fichas < 5) {
-        alert('No tienes fichas suficientes (mínimo 5). Pide una recarga al administrador.');
-        updateBalanceUI();
+        alert('No tienes monedas suficientes (mínimo 5). Pide una recarga al administrador.');
         return;
       }
       await saveChipsToDB(pokerProfile.fichas - 5);
@@ -1756,7 +2529,7 @@
         bet: 5
       };
 
-      document.getElementById('pokerPhaseBadge').textContent = 'FASE 1: PRE-FLOP (APUESTA INICIAL)';
+      document.getElementById('pokerPhaseBadge').textContent = 'FASE 1: PRE-FLOP';
       document.getElementById('pokerPot').textContent = gameState.pot;
       document.getElementById('pokerInHand').textContent = gameState.bet;
       updateTableChips();
@@ -1765,7 +2538,7 @@
       renderCards('pokerCpuCards', gameState.cpuCards, false);
       document.getElementById('pokerCommunity').innerHTML = '';
 
-      document.getElementById('pokerStatus').innerHTML = 'Se repartieron tus 2 cartas (ciega 5 fichas). Elige: <b>Pasar/Igualar</b>, <b>Apostar +5</b>, <b>All-In</b> o <b>Retirarse</b>.';
+      document.getElementById('pokerStatus').innerHTML = 'Tus 2 cartas listas (ciega 5 monedas). Elige: <b>Pasar/Igualar</b>, <b>Apostar +5</b>, <b>All-In</b> o <b>Retirarse</b>.';
 
       document.getElementById('pokerDeal').classList.add('poker-hidden');
       document.getElementById('pokerCheckCallBtn').classList.remove('poker-hidden');
@@ -1781,7 +2554,7 @@
 
     async function pokerBetMore(amount) {
       if (pokerProfile.fichas < amount) {
-        alert('No tienes suficientes fichas para apostar esa cantidad.');
+        alert('No tienes suficientes monedas para apostar esa cantidad.');
         return;
       }
       await saveChipsToDB(pokerProfile.fichas - amount);
@@ -1792,7 +2565,6 @@
       document.getElementById('pokerPot').textContent = gameState.pot;
       document.getElementById('pokerInHand').textContent = gameState.bet;
       updateTableChips();
-      
       advanceGamePhase();
     }
 
@@ -1818,19 +2590,19 @@
         playCardDealSound(3);
         document.getElementById('pokerPhaseBadge').textContent = 'FASE 2: FLOP (3 CARTAS)';
         renderCards('pokerCommunity', gameState.community.slice(0, 3), true);
-        document.getElementById('pokerStatus').innerHTML = 'Aparecen las <b>3 primeras cartas comunitarias (Flop)</b>. Decide si pasas, apuestas o te retiras.';
+        document.getElementById('pokerStatus').innerHTML = 'Aparecen las <b>3 cartas del Flop</b>. Pasa o sube la apuesta.';
       } else if (gameState.phase === 2) {
         gameState.phase = 3;
         playCardDealSound(1);
         document.getElementById('pokerPhaseBadge').textContent = 'FASE 3: TURN (4ª CARTA)';
         renderCards('pokerCommunity', gameState.community.slice(0, 4), true);
-        document.getElementById('pokerStatus').innerHTML = 'Aparece la <b>4ª carta (Turn)</b> en la mesa. Sigue la ronda de apuestas.';
+        document.getElementById('pokerStatus').innerHTML = 'Aparece la <b>4ª carta (Turn)</b>. Sigue la ronda.';
       } else if (gameState.phase === 3) {
         gameState.phase = 4;
         playCardDealSound(1);
         document.getElementById('pokerPhaseBadge').textContent = 'FASE 4: RIVER (5ª CARTA)';
         renderCards('pokerCommunity', gameState.community, true);
-        document.getElementById('pokerStatus').innerHTML = 'Aparece la <b>5ª y última carta (River)</b>. Última oportunidad para apostar o pasar.';
+        document.getElementById('pokerStatus').innerHTML = 'Última carta <b>(River)</b> revelada. Pulsa <b>VER GANADOR</b>.';
         document.getElementById('pokerCheckCallBtn').textContent = 'VER GANADOR 🏆';
       } else if (gameState.phase === 4) {
         evaluateWinnerAndShow();
@@ -1920,14 +2692,14 @@
         renderCards('pokerMyCards', gameState.myCards, true, winIds);
         renderCards('pokerCommunity', gameState.community, true, winIds);
         renderCards('pokerCpuCards', gameState.cpuCards, true, new Set());
-        document.getElementById('pokerStatus').innerHTML = `🎉 <b style="color:#ffd700;">¡GANASTE EL POZO DE ${gameState.pot} FICHAS!</b><br>Mano ganadora: <b style="color:#00f3ff; font-size: 1.1rem; text-transform: uppercase;">${myBest.name}</b>`;
+        document.getElementById('pokerStatus').innerHTML = `🎉 <b style="color:#ffd700;">¡GANASTE ${gameState.pot} MONEDAS!</b><br>Mano: <b style="color:#00f3ff;">${myBest.name}</b>`;
       } else if (cmp < 0) {
         playLoseSound();
         const winIds = new Set(cpuBest.highlightCards.map(c => c.id));
         renderCards('pokerCpuCards', gameState.cpuCards, true, winIds);
         renderCards('pokerCommunity', gameState.community, true, winIds);
         renderCards('pokerMyCards', gameState.myCards, true, new Set());
-        document.getElementById('pokerStatus').innerHTML = `❌ <b style="color:#ff6b6b;">El Rival (PC) ganó el pozo.</b><br>Mano ganadora rival: <b style="color:#ffd700; font-size: 1.1rem; text-transform: uppercase;">${cpuBest.name}</b>`;
+        document.getElementById('pokerStatus').innerHTML = `❌ <b style="color:#ff6b6b;">El Rival (PC) ganó el pozo.</b><br>Mano rival: <b style="color:#ffd700;">${cpuBest.name}</b>`;
       } else {
         const split = Math.floor(gameState.pot / 2);
         await saveChipsToDB(pokerProfile.fichas + split);
@@ -1935,7 +2707,7 @@
         renderCards('pokerMyCards', gameState.myCards, true, winIds);
         renderCards('pokerCpuCards', gameState.cpuCards, true, new Set());
         renderCards('pokerCommunity', gameState.community, true, winIds);
-        document.getElementById('pokerStatus').innerHTML = `🤝 <b style="color:#00f3ff;">¡EMPATE!</b> Ambos tienen: <b style="color:#ffd700; text-transform: uppercase;">${myBest.name}</b>`;
+        document.getElementById('pokerStatus').innerHTML = `🤝 <b style="color:#00f3ff;">¡EMPATE!</b> Ambos tienen: <b style="color:#ffd700;">${myBest.name}</b>`;
       }
       endHandClean();
     }
@@ -1950,6 +2722,400 @@
       gameState.phase = 0;
       gameState.pot = 0;
       updateBalanceUI();
+    }
+
+    // ==========================================
+    // JUEGO 2: RULETA CASINO CON SECCIONES A ELEGIR
+    // ==========================================
+    const ROULETTE_SECTORS = [
+      { id: 'rojo', label: 'ROJO 🔥', color: '#e60039', type: 'pick' },
+      { id: 'negro', label: 'NEGRO ♠', color: '#1a1c26', type: 'pick' },
+      { id: 'repite', label: 'SE REPITE 🔄', color: '#00b4d8', type: 'repeat' },
+      { id: 'cyan', label: 'NEÓN 💎', color: '#7209b7', type: 'pick' },
+      { id: 'oro', label: 'ORO VIP 👑', color: '#d97706', type: 'pick' },
+      { id: 'repite2', label: 'SE REPITE 🔄', color: '#0096c7', type: 'repeat' },
+      { id: 'rosa', label: 'ROSA 💖', color: '#ff007f', type: 'pick' },
+      { id: 'verde', label: 'ESMERALDA 🍀', color: '#10b981', type: 'pick' }
+    ];
+
+    const PICKABLE_CHOICES = [
+      { id: 'rojo', label: 'ROJO 🔥 (x2)' },
+      { id: 'negro', label: 'NEGRO ♠ (x2)' },
+      { id: 'cyan', label: 'NEÓN 💎 (x2)' },
+      { id: 'oro', label: 'ORO VIP 👑 (x2)' },
+      { id: 'rosa', label: 'ROSA 💖 (x2)' },
+      { id: 'verde', label: 'ESMERALDA 🍀 (x2)' }
+    ];
+
+    let selectedRouletteChoice = 'rojo';
+    let rouletteBet = 10;
+    let currentWheelAngle = 0;
+    let isRouletteSpinning = false;
+
+    function initRouletteWheel() {
+      const grid = document.getElementById('rouletteChoicesGrid');
+      if (grid) {
+        grid.innerHTML = PICKABLE_CHOICES.map(c => `
+          <button class="sector-choice-btn ${c.id === selectedRouletteChoice ? 'selected' : ''}" id="choice-${c.id}" onclick="selectRouletteSector('${c.id}', '${c.label}')">
+            ${c.label}
+          </button>
+        `).join('');
+      }
+      drawRouletteWheel(0);
+    }
+
+    function selectRouletteSector(id, label) {
+      if (isRouletteSpinning) return;
+      selectedRouletteChoice = id;
+      document.querySelectorAll('.sector-choice-btn').forEach(b => b.classList.remove('selected'));
+      const btn = document.getElementById('choice-' + id);
+      if (btn) btn.classList.add('selected');
+      document.getElementById('selectedSectorLabel').textContent = label;
+    }
+
+    function setRouletteBet(amount) {
+      if (isRouletteSpinning) return;
+      rouletteBet = amount;
+      document.getElementById('rouletteBetDisplay').textContent = amount;
+      playChipSound();
+    }
+
+    function drawRouletteWheel(rotationRad) {
+      const canvas = document.getElementById('rouletteCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const radius = cx - 12;
+      const arc = (2 * Math.PI) / ROULETTE_SECTORS.length;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ROULETTE_SECTORS.forEach((sec, i) => {
+        const startAngle = rotationRad + i * arc;
+        const endAngle = startAngle + arc;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = sec.color;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#ffd700';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 15px Poppins, sans-serif';
+        ctx.shadowColor = '#000';
+        ctx.shadowBlur = 4;
+        ctx.fillText(sec.label, radius - 18, 5);
+        ctx.restore();
+      });
+
+      // Centro dorado estilo casino
+      ctx.beginPath();
+      ctx.arc(cx, cy, 42, 0, 2 * Math.PI);
+      ctx.fillStyle = '#181a24';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#ffd700';
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffd700';
+      ctx.font = '900 14px Cinzel, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('GULIANA', cx, cy + 5);
+    }
+
+    async function spinRoulette(isFreeRepeat = false) {
+      if (isRouletteSpinning) return;
+      if (!pokerProfile) {
+        alert('Inicia sesión primero en Casino.');
+        return;
+      }
+
+      if (!isFreeRepeat) {
+        await syncMyBalanceFromDB();
+        if (pokerProfile.fichas < rouletteBet) {
+          alert('No tienes suficientes monedas para esta apuesta.');
+          return;
+        }
+        await saveChipsToDB(pokerProfile.fichas - rouletteBet);
+        playChipSound();
+      }
+
+      isRouletteSpinning = true;
+      document.getElementById('btnSpinRoulette').disabled = true;
+      document.getElementById('rouletteStatus').innerHTML = isFreeRepeat
+        ? '🔄 <b>¡GIRO GRATIS POR "SE REPITE"!</b> Girando la ruleta...'
+        : '🎡 La ruleta está girando... ¡Mucha suerte!';
+
+      const sectorCount = ROULETTE_SECTORS.length;
+      const arc = (2 * Math.PI) / sectorCount;
+      const extraSpins = (5 + Math.floor(Math.random() * 4)) * 2 * Math.PI;
+      const randomOffset = Math.random() * 2 * Math.PI;
+      const targetAngle = currentWheelAngle + extraSpins + randomOffset;
+      const duration = 3600;
+      const startTime = performance.now();
+      const startAngle = currentWheelAngle;
+
+      function animateWheel(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 4);
+        currentWheelAngle = startAngle + (targetAngle - startAngle) * easeOut;
+        drawRouletteWheel(currentWheelAngle);
+
+        if (progress < 1) {
+          requestAnimationFrame(animateWheel);
+        } else {
+          finishRouletteSpin();
+        }
+      }
+      requestAnimationFrame(animateWheel);
+    }
+
+    async function finishRouletteSpin() {
+      const sectorCount = ROULETTE_SECTORS.length;
+      const arc = (2 * Math.PI) / sectorCount;
+      const normalized = (((-Math.PI / 2 - currentWheelAngle) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      const winningIndex = Math.floor(normalized / arc) % sectorCount;
+      const landed = ROULETTE_SECTORS[winningIndex];
+
+      if (landed.type === 'repeat') {
+        playChipSound();
+        document.getElementById('rouletteStatus').innerHTML = `🔄 Cayó en <b>${landed.label}</b>. ¡Se gira otra vez automáticamente sin costo!`;
+        isRouletteSpinning = false;
+        setTimeout(() => spinRoulette(true), 1200);
+        return;
+      }
+
+      if (landed.id === selectedRouletteChoice) {
+        const prize = rouletteBet * 2;
+        await saveChipsToDB(pokerProfile.fichas + prize);
+        playWinSound();
+        document.getElementById('rouletteStatus').innerHTML = `🎉 <b style="color:#ffd700;">¡CAÍSTE EN ${landed.label}! SE DUPLICÓ TU DINERO: +${prize} MONEDAS</b>`;
+      } else {
+        playLoseSound();
+        document.getElementById('rouletteStatus').innerHTML = `❌ Cayó en <b>${landed.label}</b> (habías elegido <b>${selectedRouletteChoice.toUpperCase()}</b>). ¡Inténtalo de nuevo!`;
+      }
+
+      isRouletteSpinning = false;
+      document.getElementById('btnSpinRoulette').disabled = false;
+    }
+
+    // ==========================================
+    // JUEGO 3: DADO DE 14 CUADROS (7 IZQ + CENTRO GANADOR + 7 DER)
+    // ==========================================
+    let diceMatch = {
+      active: false,
+      bet: 10,
+      playerPos: 0,
+      cpuPos: 0,
+      busy: false
+    };
+
+    function renderDiceBoard() {
+      const row = document.getElementById('diceBoardRow');
+      if (!row) return;
+
+      let html = '';
+
+      html += `
+        <div class="track-start-zone">
+          <span>INICIO TÚ</span>
+          <div class="token-badge-group" style="margin-top:4px;">
+            ${diceMatch.playerPos === 0 ? '<span class="player-token-p1" title="Tú">TÚ</span>' : ''}
+          </div>
+        </div>
+      `;
+
+      for (let step = 1; step <= 7; step++) {
+        const isHere = diceMatch.playerPos === step;
+        html += `
+          <div class="track-cell ${isHere ? 'active-step' : ''}">
+            <span>${step}</span>
+            <div class="token-badge-group">
+              ${isHere ? '<span class="player-token-p1">TÚ</span>' : ''}
+            </div>
+            <span style="font-size:0.6rem; opacity:0.7;">IZQ</span>
+          </div>
+        `;
+      }
+
+      const pWon = diceMatch.playerPos === 8;
+      const cWon = diceMatch.cpuPos === 8;
+      html += `
+        <div class="center-winner-btn">
+          <span>🏆</span>
+          <span>GANADOR</span>
+          <div class="token-badge-group" style="margin-top:2px;">
+            ${pWon ? '<span class="player-token-p1">TÚ</span>' : ''}
+            ${cWon ? '<span class="player-token-cpu">PC</span>' : ''}
+          </div>
+        </div>
+      `;
+
+      for (let step = 7; step >= 1; step--) {
+        const isHere = diceMatch.cpuPos === step;
+        html += `
+          <div class="track-cell right-side ${isHere ? 'active-step' : ''}">
+            <span>${step}</span>
+            <div class="token-badge-group">
+              ${isHere ? '<span class="player-token-cpu">PC</span>' : ''}
+            </div>
+            <span style="font-size:0.6rem; opacity:0.7;">DER</span>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="track-start-zone" style="border-color: var(--neon-purple); color:#e5b3ff;">
+          <span>INICIO PC</span>
+          <div class="token-badge-group" style="margin-top:4px;">
+            ${diceMatch.cpuPos === 0 ? '<span class="player-token-cpu" title="Casa PC">PC</span>' : ''}
+          </div>
+        </div>
+      `;
+
+      row.innerHTML = html;
+
+      const pRem = 8 - diceMatch.playerPos;
+      const cRem = 8 - diceMatch.cpuPos;
+      document.getElementById('dicePlayerPosText').textContent =
+        diceMatch.playerPos === 0 ? 'Fuera del cuadro (Faltan 8)' :
+        diceMatch.playerPos === 8 ? '¡EN EL BOTÓN GANADOR!' : `Cuadro ${diceMatch.playerPos}/7 (Faltan ${pRem})`;
+
+      document.getElementById('diceCpuPosText').textContent =
+        diceMatch.cpuPos === 0 ? 'Fuera del cuadro (Faltan 8)' :
+        diceMatch.cpuPos === 8 ? '¡EN EL BOTÓN GANADOR!' : `Cuadro ${diceMatch.cpuPos}/7 (Faltan ${cRem})`;
+    }
+
+    async function startDiceMatch(betAmount) {
+      if (!pokerProfile) {
+        alert('Inicia sesión primero en Casino.');
+        return;
+      }
+      await syncMyBalanceFromDB();
+      if (pokerProfile.fichas < betAmount) {
+        alert('No tienes monedas suficientes para esta apuesta.');
+        return;
+      }
+
+      await saveChipsToDB(pokerProfile.fichas - betAmount);
+      playChipSound();
+
+      diceMatch = {
+        active: true,
+        bet: betAmount,
+        playerPos: 0,
+        cpuPos: 0,
+        busy: false
+      };
+
+      renderDiceBoard();
+      document.getElementById('diceStartControls').classList.add('poker-hidden');
+      document.getElementById('diceRollControls').classList.remove('poker-hidden');
+      document.getElementById('btnRollDice').disabled = false;
+      document.getElementById('diceCubeVisual').textContent = '🎲';
+      document.getElementById('diceLastRollText').textContent = 'Tu turno';
+      document.getElementById('diceStatus').innerHTML = `Partida iniciada por <b>${betAmount} monedas</b> (Premio: <b>${betAmount * 2}</b>). ¡Lanza el dado para entrar a los cuadros!`;
+    }
+
+    function computeExactBounceStep(currentPos, roll) {
+      const target = 8;
+      const rawNext = currentPos + roll;
+      if (rawNext <= target) {
+        return { newPos: rawNext, bounced: false };
+      } else {
+        const overflow = rawNext - target;
+        const bouncedPos = Math.max(1, target - overflow);
+        return { newPos: bouncedPos, bounced: true };
+      }
+    }
+
+    async function rollDiceTurn() {
+      if (!diceMatch.active || diceMatch.busy) return;
+      diceMatch.busy = true;
+      document.getElementById('btnRollDice').disabled = true;
+
+      const cube = document.getElementById('diceCubeVisual');
+      cube.classList.remove('dice-rolling');
+      void cube.offsetWidth;
+      cube.classList.add('dice-rolling');
+      playChipSound();
+
+      const playerRoll = Math.floor(Math.random() * 6) + 1;
+      const diceFaces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+
+      setTimeout(async () => {
+        cube.textContent = diceFaces[playerRoll - 1] + ' ' + playerRoll;
+        document.getElementById('diceLastRollText').textContent = `Sacaste ${playerRoll}`;
+
+        const move = computeExactBounceStep(diceMatch.playerPos, playerRoll);
+        diceMatch.playerPos = move.newPos;
+        renderDiceBoard();
+
+        if (diceMatch.playerPos === 8) {
+          const prize = diceMatch.bet * 2;
+          await saveChipsToDB(pokerProfile.fichas + prize);
+          playWinSound();
+          document.getElementById('diceStatus').innerHTML = `🏆 <b style="color:#ffd700;">¡NÚMERO EXACTO! LLEGASTE AL BOTÓN GANADOR Y GANAS ${prize} MONEDAS.</b>`;
+          endDiceMatch();
+          return;
+        }
+
+        let statusMsg = move.bounced
+          ? `Sacaste <b>${playerRoll}</b>: ¡Te pasaste del centro y rebotaste al <b>cuadro ${diceMatch.playerPos}</b>! Turno de la Casa...`
+          : `Sacaste <b>${playerRoll}</b>: Avanzaste al <b>cuadro ${diceMatch.playerPos}</b>. Turno de la Casa...`;
+        document.getElementById('diceStatus').innerHTML = statusMsg;
+
+        setTimeout(() => {
+          const cpuRoll = Math.floor(Math.random() * 6) + 1;
+          cube.classList.remove('dice-rolling');
+          void cube.offsetWidth;
+          cube.classList.add('dice-rolling');
+          cube.textContent = diceFaces[cpuRoll - 1] + ' ' + cpuRoll;
+          document.getElementById('diceLastRollText').textContent = `Casa sacó ${cpuRoll}`;
+
+          const cpuMove = computeExactBounceStep(diceMatch.cpuPos, cpuRoll);
+          diceMatch.cpuPos = cpuMove.newPos;
+          renderDiceBoard();
+
+          if (diceMatch.cpuPos === 8) {
+            playLoseSound();
+            document.getElementById('diceStatus').innerHTML = `❌ La Casa sacó <b>${cpuRoll}</b> exacto y llegó primero al botón <b>GANADOR</b>.`;
+            endDiceMatch();
+            return;
+          }
+
+          const cpuNote = cpuMove.bounced
+            ? `La Casa sacó <b>${cpuRoll}</b>, se pasó y regresó al <b>cuadro ${diceMatch.cpuPos}</b>.`
+            : `La Casa sacó <b>${cpuRoll}</b> y avanzó al <b>cuadro ${diceMatch.cpuPos}</b>.`;
+
+          document.getElementById('diceStatus').innerHTML = `${cpuNote} <b>¡Tu turno de lanzar el dado!</b>`;
+          diceMatch.busy = false;
+          document.getElementById('btnRollDice').disabled = false;
+        }, 950);
+      }, 450);
+    }
+
+    function abandonDiceMatch() {
+      if (!confirm('¿Seguro que deseas abandonar la partida actual?')) return;
+      document.getElementById('diceStatus').innerHTML = 'Partida abandonada. Elige una apuesta para volver a jugar.';
+      endDiceMatch();
+    }
+
+    function endDiceMatch() {
+      diceMatch.active = false;
+      diceMatch.busy = false;
+      document.getElementById('diceStartControls').classList.remove('poker-hidden');
+      document.getElementById('diceRollControls').classList.add('poker-hidden');
     }
   </script>
 
