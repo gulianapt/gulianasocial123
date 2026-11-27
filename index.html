@@ -1053,6 +1053,63 @@
     .modal-box input { width: 100%; padding: 0.8rem; border-radius: 10px; border: 1.5px solid var(--neon-pink); background: #111217; color: #ffffff; font-size: 1.1rem; text-align: center; margin: 0.8rem 0; }
     .error-msg { color: #ff4d6d; font-size: 0.9rem; margin-bottom: 1rem; display: none; }
     .modal-actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+
+    /* GULIANA SOCIAL: pulido visual y lobby en tiempo real */
+    .casino-game-card { position:relative; overflow:hidden; isolation:isolate; }
+    .casino-game-card::before {
+      content:""; position:absolute; inset:-80% -30%; z-index:-1;
+      background:conic-gradient(from 0deg, transparent, rgba(0,243,255,.16), transparent, rgba(255,0,127,.18), transparent);
+      animation:casinoAura 9s linear infinite;
+    }
+    @keyframes casinoAura { to { transform:rotate(360deg); } }
+    .casino-game-icon { animation:iconFloat 2.8s ease-in-out infinite; }
+    @keyframes iconFloat { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-9px) rotate(3deg)} }
+    .poker-table { overflow:hidden; }
+    .poker-table::after {
+      content:""; position:absolute; inset:10px; border:1px solid rgba(255,255,255,.13);
+      border-radius:28px; pointer-events:none; box-shadow:inset 0 0 35px rgba(255,255,255,.05);
+    }
+    .poker-card { transition:transform .25s, box-shadow .25s; }
+    .poker-card:not(.back):hover { transform:translateY(-8px) rotate(-2deg); box-shadow:0 12px 24px rgba(0,0,0,.55),0 0 15px rgba(0,243,255,.25); }
+    .dice-cube-display { transform-style:preserve-3d; }
+    .dice-rolling { animation:diceRoll3D .72s cubic-bezier(.2,.8,.2,1); }
+    @keyframes diceRoll3D {
+      0%{transform:translateY(0) rotateX(0) rotateY(0) scale(1)}
+      25%{transform:translateY(-28px) rotateX(180deg) rotateY(130deg) scale(1.12)}
+      55%{transform:translateY(-10px) rotateX(390deg) rotateY(280deg) scale(1.08)}
+      80%{transform:translateY(-4px) rotateX(560deg) rotateY(430deg)}
+      100%{transform:translateY(0) rotateX(720deg) rotateY(720deg) scale(1)}
+    }
+    .wheel-stage::before {
+      content:""; position:absolute; width:min(470px,90vw); aspect-ratio:1; border-radius:50%;
+      border:2px dashed rgba(255,215,0,.42); animation:wheelHalo 18s linear infinite; pointer-events:none;
+    }
+    @keyframes wheelHalo { to{transform:rotate(360deg)} }
+    .online-lobby { margin:1.2rem 0; padding:1.2rem; border:1.5px solid #00ff88; border-radius:18px;
+      background:linear-gradient(145deg,rgba(0,255,136,.09),rgba(18,20,29,.96)); box-shadow:0 0 24px rgba(0,255,136,.12); }
+    .online-lobby h3 { color:#8affc2; text-align:center; margin-bottom:.35rem; }
+    .online-lobby-sub { color:#c8d9d2; text-align:center; font-size:.82rem; margin-bottom:.9rem; }
+    .online-player-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:.65rem; }
+    .online-player { display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.7rem .8rem;
+      border:1px solid rgba(0,255,136,.35); border-radius:12px; background:rgba(8,25,20,.72); }
+    .online-player-name { display:flex; align-items:center; gap:.5rem; min-width:0; }
+    .online-dot { width:10px; height:10px; flex:0 0 10px; border-radius:50%; background:#00ff88; box-shadow:0 0 10px #00ff88; animation:onlinePulse 1.5s infinite; }
+    @keyframes onlinePulse { 50%{box-shadow:0 0 3px #00ff88; opacity:.65} }
+    .invite-btn { border:1px solid #00ff88; background:rgba(0,255,136,.13); color:#aaffd0; border-radius:9px; padding:.45rem .65rem; font-weight:800; cursor:pointer; }
+    .invite-btn:hover { background:#00ff88; color:#07130d; }
+    .online-empty { color:#c8d9d2; text-align:center; padding:.8rem; font-size:.88rem; }
+    .invite-modal { display:none; position:fixed; inset:0; z-index:6500; align-items:center; justify-content:center; padding:1rem; background:rgba(0,0,0,.82); backdrop-filter:blur(8px); }
+    .invite-modal-box { width:min(440px,96vw); padding:1.5rem; border:2px solid #00ff88; border-radius:20px; background:#151a1b; text-align:center; box-shadow:0 0 35px rgba(0,255,136,.28); }
+    .invite-modal-box h3 { color:#8affc2; margin-bottom:.5rem; }
+    .invite-modal-box p { color:#e7fff2; margin:.5rem 0 1rem; }
+    .invite-actions { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; }
+    .lobby-status { text-align:center; color:#9fffc8; font-size:.82rem; margin-top:.75rem; min-height:1.2rem; }
+    @media(max-width:600px){ .online-player{padding:.6rem}.invite-modal-box{padding:1.1rem} }
+    @media(prefers-reduced-motion:reduce){
+      .casino-game-card::before,.casino-game-icon,.online-dot,.wheel-stage::before { animation:none !important; }
+      .poker-card,.track-cell { transition:none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1422,7 +1479,7 @@
         <!-- REGISTRO / LOGIN UNIFICADO (SIN CORREO) -->
         <div id="casinoAuthBox" class="poker-panel" style="max-width:650px; margin: 0 auto 1.5rem auto;">
           <h3 style="text-align:center; color:#00f3ff; margin-bottom:0.4rem;">Regístrate o Inicia Sesión</h3>
-          <p class="poker-muted">Crea tu usuario con <b>Nombre y Contraseña</b>. Los nuevos reciben <b>10 monedas</b> de bienvenida y <b>cada nombre solo se puede registrar una vez</b>. Si el nombre ya existe, solo podrás iniciar sesión con su contraseña.</p>
+          <p class="poker-muted">Crea tu usuario con <b>Nombre y Contraseña</b>. Los nuevos reciben <b>50 monedas</b> de bienvenida y <b>cada nombre solo se puede registrar una vez</b>. Si el nombre ya existe, solo podrás iniciar sesión con su contraseña.</p>
           <div class="poker-row" style="margin-top:0.8rem;">
             <input id="pokerName" class="poker-input" maxlength="20" placeholder="Tu nombre o apodo">
             <input id="pokerPin" class="poker-input" type="password" maxlength="24" placeholder="Tu contraseña (mín. 4)">
@@ -1444,6 +1501,14 @@
               <button class="poker-btn danger" style="padding:0.4rem 0.8rem; font-size:0.75rem;" onclick="pokerLogout()">Salir</button>
             </div>
           </div>
+        </div>
+
+        <!-- SALA SOCIAL: JUGADORES CONECTADOS E INVITACIONES -->
+        <div id="onlineLobby" class="online-lobby" style="display:none;">
+          <h3>🟢 JUGADORES CONECTADOS</h3>
+          <p class="online-lobby-sub">Invita a otro jugador para comenzar una partida. El punto verde indica que está conectado ahora.</p>
+          <div id="onlinePlayersList" class="online-player-grid"><p class="online-empty">Conectando con la sala...</p></div>
+          <p id="lobbyStatus" class="lobby-status" aria-live="polite">Conectando a la sala social...</p>
         </div>
 
         <!-- 3 BOTONES PRINCIPALES DEL CASINO -->
@@ -1817,6 +1882,19 @@
         <div style="text-align:center; margin-top:1rem;">
           <button class="btn-pill" style="background: #444;" onclick="closeAdminModal()">Cerrar Panel</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VENTANA DE INVITACIÓN ENTRE JUGADORES -->
+  <div id="playerInviteModal" class="invite-modal" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
+    <div class="invite-modal-box">
+      <div style="font-size:2.4rem;">🃏</div>
+      <h3 id="inviteTitle">INVITACIÓN A JUGAR</h3>
+      <p id="inviteMessage">Un jugador te invita a una partida.</p>
+      <div class="invite-actions">
+        <button class="poker-btn gold" id="acceptInviteBtn" onclick="answerPlayerInvite(true)">ACEPTAR</button>
+        <button class="poker-btn danger" onclick="answerPlayerInvite(false)">RECHAZAR</button>
       </div>
     </div>
   </div>
@@ -2315,6 +2393,7 @@
       document.getElementById('headerUserLabel').textContent = pokerProfile.nombre;
       document.getElementById('hubWhatsappRecarga').href = 'https://wa.me/51930841255?text=' + encodeURIComponent('Hola Admin, soy "' + pokerProfile.nombre + '" de Guliana Social. Deseo recargar monedas.');
       updateBalanceUI();
+      startPlayerLobby();
     }
 
     async function pokerRegisterOrLogin() {
@@ -2365,7 +2444,7 @@
 
           const { data: newUser, error: insertError } = await supabaseClient
             .from('poker_jugadores')
-            .insert([{ nombre: name, pin: pin, fichas: 10 }])
+            .insert([{ nombre: name, pin: pin, fichas: 50 }])
             .select('id, nombre, pin, fichas')
             .single();
 
@@ -2424,7 +2503,157 @@
       });
     }
 
+
+    // --- SALA SOCIAL EN TIEMPO REAL (PRESENCE + INVITACIONES) ---
+    let gulianaLobbyChannel = null;
+    let pendingPlayerInvite = null;
+    let outgoingPlayerInvite = null;
+    let lobbyPresenceReady = false;
+
+    function lobbySafeText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[ch]));
+    }
+
+    function lobbySetStatus(message) {
+      const el = document.getElementById('lobbyStatus');
+      if (el) el.textContent = message;
+    }
+
+    function renderOnlinePlayers() {
+      const list = document.getElementById('onlinePlayersList');
+      if (!list || !gulianaLobbyChannel || !pokerProfile) return;
+      const state = gulianaLobbyChannel.presenceState();
+      const players = [];
+      Object.entries(state).forEach(([presenceKey, entries]) => {
+        (entries || []).forEach(entry => {
+          if (entry.user_id && String(entry.user_id) !== String(pokerProfile.id)) {
+            players.push({ id: entry.user_id, nombre: entry.nombre || 'Jugador' });
+          }
+        });
+      });
+      const unique = [...new Map(players.map(p => [String(p.id), p])).values()];
+      if (!unique.length) {
+        list.innerHTML = '<p class="online-empty">Todavía no hay otros jugadores conectados. Comparte tu página para invitarlos.</p>';
+        return;
+      }
+      list.innerHTML = unique.map(player => `
+        <div class="online-player">
+          <span class="online-player-name"><i class="online-dot"></i><strong>${lobbySafeText(player.nombre)}</strong></span>
+          <button class="invite-btn" onclick="sendPlayerInvite('${lobbySafeText(player.id)}','${lobbySafeText(player.nombre)}')">⚔ Invitar</button>
+        </div>`).join('');
+    }
+
+    async function startPlayerLobby() {
+      if (!supabaseClient || !pokerProfile) return;
+      const lobby = document.getElementById('onlineLobby');
+      if (lobby) lobby.style.display = 'block';
+      if (gulianaLobbyChannel) {
+        try { await gulianaLobbyChannel.untrack(); } catch(e) {}
+        try { await supabaseClient.removeChannel(gulianaLobbyChannel); } catch(e) {}
+        gulianaLobbyChannel = null;
+      }
+
+      gulianaLobbyChannel = supabaseClient.channel('guliana-social-lobby', {
+        config: { presence: { key: String(pokerProfile.id) }, broadcast: { self: false } }
+      });
+
+      gulianaLobbyChannel
+        .on('presence', { event: 'sync' }, () => {
+          lobbyPresenceReady = true;
+          renderOnlinePlayers();
+          lobbySetStatus('🟢 Estás conectado. Puedes invitar a cualquier jugador de la lista.');
+        })
+        .on('broadcast', { event: 'player_invite' }, ({ payload }) => {
+          if (!payload || String(payload.to) !== String(pokerProfile?.id)) return;
+          pendingPlayerInvite = payload;
+          document.getElementById('inviteTitle').textContent = '¡TE HAN INVITADO!';
+          document.getElementById('inviteMessage').textContent =
+            `${payload.from_name || 'Un jugador'} te invita a jugar ${payload.game_name || 'Póker'}. ¿Aceptas?`;
+          document.getElementById('playerInviteModal').style.display = 'flex';
+        })
+        .on('broadcast', { event: 'player_invite_answer' }, ({ payload }) => {
+          if (!payload || !outgoingPlayerInvite || payload.invite_id !== outgoingPlayerInvite.invite_id) return;
+          if (payload.accepted) {
+            lobbySetStatus(`✅ ${outgoingPlayerInvite.to_name} aceptó tu invitación. La sala ya está en contacto; falta sincronizar la partida.`);
+          } else {
+            lobbySetStatus(`❌ ${outgoingPlayerInvite.to_name} rechazó la invitación.`);
+          }
+          outgoingPlayerInvite = null;
+        });
+
+      const status = await new Promise(resolve => {
+        gulianaLobbyChannel.subscribe(async state => {
+          if (state === 'SUBSCRIBED') {
+            await gulianaLobbyChannel.track({
+              user_id: pokerProfile.id,
+              nombre: pokerProfile.nombre,
+              online_at: new Date().toISOString()
+            });
+          }
+          resolve(state);
+        });
+      });
+      if (status !== 'SUBSCRIBED') lobbySetStatus('No se pudo conectar a la sala. Revisa Realtime en Supabase.');
+    }
+
+    async function sendPlayerInvite(targetId, targetName) {
+      if (!pokerProfile || !gulianaLobbyChannel) return;
+      const inviteId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      const gameName = 'Póker';
+      outgoingPlayerInvite = { invite_id: inviteId, to_name: targetName };
+      const { error } = await gulianaLobbyChannel.send({
+        type: 'broadcast',
+        event: 'player_invite',
+        payload: {
+          invite_id: inviteId,
+          to: targetId,
+          from: pokerProfile.id,
+          from_name: pokerProfile.nombre,
+          game: 'poker',
+          game_name: gameName,
+          sent_at: new Date().toISOString()
+        }
+      });
+      lobbySetStatus(error ? 'No se pudo enviar la invitación. Intenta otra vez.' : `📨 Invitación enviada a ${targetName}. Esperando respuesta...`);
+    }
+
+    async function answerPlayerInvite(accepted) {
+      if (!pendingPlayerInvite || !gulianaLobbyChannel) return;
+      const invite = pendingPlayerInvite;
+      await gulianaLobbyChannel.send({
+        type: 'broadcast',
+        event: 'player_invite_answer',
+        payload: {
+          invite_id: invite.invite_id,
+          to: invite.from,
+          accepted: Boolean(accepted),
+          responder_name: pokerProfile?.nombre || 'Jugador'
+        }
+      });
+      document.getElementById('playerInviteModal').style.display = 'none';
+      pendingPlayerInvite = null;
+      if (accepted) {
+        lobbySetStatus(`Aceptaste la invitación de ${invite.from_name}. La conexión está lista; la mesa multijugador debe sincronizarse en el siguiente paso.`);
+        showSection('casino');
+      } else {
+        lobbySetStatus('Has rechazado la invitación.');
+      }
+    }
+
+    async function stopPlayerLobby() {
+      if (!gulianaLobbyChannel || !supabaseClient) return;
+      try { await gulianaLobbyChannel.untrack(); } catch(e) {}
+      try { await supabaseClient.removeChannel(gulianaLobbyChannel); } catch(e) {}
+      gulianaLobbyChannel = null;
+      lobbyPresenceReady = false;
+      const lobby = document.getElementById('onlineLobby');
+      if (lobby) lobby.style.display = 'none';
+    }
+
     function pokerLogout() {
+      stopPlayerLobby();
       pokerProfile = null;
       localStorage.removeItem(POKER_SESSION_KEY);
       document.getElementById('casinoAuthBox').classList.remove('poker-hidden');
