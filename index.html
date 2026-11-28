@@ -697,8 +697,8 @@
     @media(max-width: 920px) { .poker-layout { grid-template-columns: 1fr; } }
     .poker-table { background: radial-gradient(ellipse at center, #146341 0%, #093b25 65%, #042114 100%); border: 10px solid #281938; outline: 2px solid var(--neon-cyan); border-radius: 36px; min-height: 440px; padding: 1.4rem 1rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; box-shadow: inset 0 0 50px rgba(0,0,0,0.85), 0 0 30px rgba(0, 243, 255, 0.25); position: relative; }
     .poker-cards { display: flex; gap: .55rem; justify-content: center; flex-wrap: wrap; margin: .4rem 0; min-height: 86px; align-items: center; }
-    .poker-card { background: linear-gradient(145deg, #ffffff 0%, #f2f4f8 100%); color: #15161c; border-radius: 10px; width: 62px; height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 4px 6px; font-weight: 900; box-shadow: 0 6px 16px rgba(0,0,0,0.55); position: relative; border: 1.5px solid #d0d5dd; animation: dealFlipCard 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; user-select: none; }
-    @keyframes dealFlipCard { 0% { transform: translateY(-45px) rotateY(90deg) scale(0.4); opacity: 0; } 100% { transform: translateY(0) rotateY(0deg) scale(1); opacity: 1; } }
+    .poker-card { transform-style:preserve-3d; perspective:900px; background: linear-gradient(145deg, #ffffff 0%, #f2f4f8 100%); color: #15161c; border-radius: 10px; width: 62px; height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 4px 6px; font-weight: 900; box-shadow: 0 6px 16px rgba(0,0,0,0.55); position: relative; border: 1.5px solid #d0d5dd; animation: dealFlipCard 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; user-select: none; }
+    @keyframes dealFlipCard { 0% { transform:translate3d(0,-95px,120px) rotateY(180deg) rotateZ(-12deg) scale(.35); opacity:0; filter:blur(3px); } 55% { transform:translate3d(0,8px,25px) rotateY(25deg) rotateZ(3deg) scale(1.08); opacity:1; filter:blur(0); } 100% { transform:translate3d(0,0,0) rotateY(0) rotateZ(0) scale(1); opacity:1; } }
     .poker-card.back { background: repeating-linear-gradient(45deg, #ff007f, #ff007f 6px, #6a00f4 6px, #6a00f4 12px); border: 2.5px solid #ffffff; box-shadow: 0 0 14px rgba(255, 0, 127, 0.6); justify-content: center; }
     .poker-card.back::after { content: '🔥'; font-size: 1.3rem; background: rgba(16, 17, 22, 0.85); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--neon-cyan); }
     .poker-card.red { color: #e60023; }
@@ -1087,14 +1087,21 @@
     .poker-card { transition:transform .25s, box-shadow .25s; }
     .poker-card:not(.back):hover { transform:translateY(-8px) rotate(-2deg); box-shadow:0 12px 24px rgba(0,0,0,.55),0 0 15px rgba(0,243,255,.25); }
     .dice-cube-display { transform-style:preserve-3d; }
-    .dice-rolling { animation:diceRoll3D .72s cubic-bezier(.2,.8,.2,1); }
+    .dice-rolling { animation:diceRoll3D 1.65s cubic-bezier(.16,.72,.22,1); }
     @keyframes diceRoll3D {
-      0%{transform:translateY(0) rotateX(0) rotateY(0) scale(1)}
-      25%{transform:translateY(-28px) rotateX(180deg) rotateY(130deg) scale(1.12)}
-      55%{transform:translateY(-10px) rotateX(390deg) rotateY(280deg) scale(1.08)}
-      80%{transform:translateY(-4px) rotateX(560deg) rotateY(430deg)}
-      100%{transform:translateY(0) rotateX(720deg) rotateY(720deg) scale(1)}
+      0%{transform:translateY(0) rotateX(0) rotateY(0) rotateZ(0) scale(1)}
+      18%{transform:translateY(-42px) rotateX(220deg) rotateY(160deg) rotateZ(35deg) scale(1.18)}
+      42%{transform:translateY(-18px) rotateX(520deg) rotateY(390deg) rotateZ(-25deg) scale(1.12)}
+      68%{transform:translateY(-8px) rotateX(760deg) rotateY(620deg) rotateZ(12deg) scale(1.05)}
+      88%{transform:translateY(2px) rotateX(900deg) rotateY(790deg) rotateZ(-4deg) scale(.98)}
+      100%{transform:translateY(0) rotateX(1080deg) rotateY(1080deg) rotateZ(0) scale(1)}
     }
+    .dice-cube-display { transition:filter .25s, box-shadow .25s; }
+    .dice-cube-display.dice-rolling { filter:drop-shadow(0 16px 14px rgba(0,0,0,.6)); box-shadow:0 0 34px rgba(255,215,0,.95); }
+    .dice-turn-banner { width:min(520px,100%); margin:.7rem auto; padding:.8rem 1rem; border:2px solid #ffd700; border-radius:14px; background:linear-gradient(110deg,rgba(255,215,0,.2),rgba(0,243,255,.12)); color:#fff; text-align:center; font-weight:900; letter-spacing:1px; box-shadow:0 0 22px rgba(255,215,0,.22); animation:turnPulse 1.4s ease-in-out infinite alternate; }
+    @keyframes turnPulse { from{transform:scale(1);box-shadow:0 0 12px rgba(255,215,0,.18)} to{transform:scale(1.025);box-shadow:0 0 26px rgba(255,215,0,.48)} }
+    .track-cell.token-moving { animation:tokenStep .42s ease both; }
+    @keyframes tokenStep { 0%{transform:translateY(0) scale(.9)} 55%{transform:translateY(-13px) scale(1.16)} 100%{transform:translateY(-4px) scale(1)} }
     .wheel-stage::before {
       content:""; position:absolute; width:min(470px,90vw); aspect-ratio:1; border-radius:50%;
       border:2px dashed rgba(255,215,0,.42); animation:wheelHalo 18s linear infinite; pointer-events:none;
@@ -1740,6 +1747,7 @@
             </div>
           </div>
 
+          <div id="diceTurnBanner" class="dice-turn-banner" aria-live="polite">🎲 PREPARANDO LA PARTIDA</div>
           <p id="diceStatus" class="poker-status" style="margin-top:0.9rem;">
             Elige tu apuesta para iniciar la carrera hacia el botón central <b>GANADOR</b> (Premio x2).
           </p>
@@ -2996,7 +3004,7 @@
       }
       container.innerHTML = cards.map((c, idx) => {
         const isWinner = winningCardIds.has(c.id);
-        return `<div class="poker-card ${c.red ? 'red' : ''} ${isWinner ? 'winner-glow' : ''}" style="animation-delay:${idx * 0.08}s">
+        return `<div class="poker-card ${c.red ? 'red' : ''} ${isWinner ? 'winner-glow' : ''}" style="animation-delay:${idx * 0.22}s">
                   <span class="card-corner">${c.label}${c.suit}</span>
                   <span class="card-center-suit">${c.suit}</span>
                   <span class="card-corner-bottom">${c.label}${c.suit}</span>
@@ -3201,12 +3209,14 @@
 
       if (cmp > 0) {
         playWinSound();
-        await saveChipsToDB(pokerProfile.fichas + gameState.pot);
+        const houseFee = Math.floor(gameState.pot * 0.10);
+        const netPrize = gameState.pot - houseFee;
+        await saveChipsToDB(pokerProfile.fichas + netPrize);
         const winIds = new Set(myBest.highlightCards.map(c => c.id));
         renderCards('pokerMyCards', gameState.myCards, true, winIds);
         renderCards('pokerCommunity', gameState.community, true, winIds);
         renderCards('pokerCpuCards', gameState.cpuCards, true, new Set());
-        document.getElementById('pokerStatus').innerHTML = `🎉 <b style="color:#ffd700;">¡GANASTE ${gameState.pot} MONEDAS!</b><br>Mano: <b style="color:#00f3ff;">${myBest.name}</b>`;
+        document.getElementById('pokerStatus').innerHTML = `🎉 <b style="color:#ffd700;">¡GANASTE ${netPrize} MONEDAS!</b><br>Comisión de la casa: ${houseFee} monedas (10%).<br>Mano: <b style="color:#00f3ff;">${myBest.name}</b>`;
       } else if (cmp < 0) {
         playLoseSound();
         const winIds = new Set(cpuBest.highlightCards.map(c => c.id));
@@ -3215,13 +3225,14 @@
         renderCards('pokerMyCards', gameState.myCards, true, new Set());
         document.getElementById('pokerStatus').innerHTML = `❌ <b style="color:#ff6b6b;">El Rival ganó el pozo.</b><br>Mano rival: <b style="color:#ffd700;">${cpuBest.name}</b>`;
       } else {
-        const split = Math.floor(gameState.pot / 2);
+        const houseFee = Math.floor(gameState.pot * 0.10);
+        const split = Math.floor((gameState.pot - houseFee) / 2);
         await saveChipsToDB(pokerProfile.fichas + split);
         const winIds = new Set(myBest.highlightCards.map(c => c.id));
         renderCards('pokerMyCards', gameState.myCards, true, winIds);
         renderCards('pokerCpuCards', gameState.cpuCards, true, new Set());
         renderCards('pokerCommunity', gameState.community, true, winIds);
-        document.getElementById('pokerStatus').innerHTML = `🤝 <b style="color:#00f3ff;">¡EMPATE!</b> Ambos tienen: <b style="color:#ffd700;">${myBest.name}</b>`;
+        document.getElementById('pokerStatus').innerHTML = `🤝 <b style="color:#00f3ff;">¡EMPATE!</b> Cada jugador recibe su mitad neta. Comisión de la casa: ${houseFee} monedas.<br>Mano: <b style="color:#ffd700;">${myBest.name}</b>`;
       }
       endHandClean();
     }
@@ -3537,7 +3548,8 @@
       document.getElementById('btnRollDice').disabled = false;
       document.getElementById('diceCubeVisual').textContent = '🎲';
       document.getElementById('diceLastRollText').textContent = 'Tu turno';
-      document.getElementById('diceStatus').innerHTML = `Partida iniciada por <b>${betAmount} monedas</b> (Premio: <b>${betAmount * 2}</b>). ¡Lanza el dado para entrar a los cuadros!`;
+      document.getElementById('diceTurnBanner').textContent = '🟢 ¡TU TURNO! LANZA EL DADO';
+      document.getElementById('diceStatus').innerHTML = `Partida iniciada por <b>${betAmount} monedas</b>. Premio bruto: ${betAmount * 2}; comisión 10%; premio neto: <b>${Math.floor(betAmount * 2 * 0.9)}</b>. ¡Lanza el dado!`;
     }
 
     function computeExactBounceStep(currentPos, roll) {
@@ -3552,70 +3564,87 @@
       }
     }
 
-    async function rollDiceTurn() {
-      if (!diceMatch.active || diceMatch.busy) return;
-      diceMatch.busy = true;
-      document.getElementById('btnRollDice').disabled = true;
+    const diceSleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-      const cube = document.getElementById('diceCubeVisual');
+    async function animateDiceToken(playerKey, targetPos, playerLabel) {
+      const startPos = diceMatch[playerKey];
+      const direction = targetPos >= startPos ? 1 : -1;
+      for (let p = startPos + direction; direction > 0 ? p <= targetPos : p >= targetPos; p += direction) {
+        diceMatch[playerKey] = p;
+        renderDiceBoard();
+        const banner = document.getElementById('diceTurnBanner');
+        if (banner) banner.textContent = `🚶 ${playerLabel}: AVANZANDO AL CUADRO ${p}`;
+        const cells = document.querySelectorAll('#diceBoardRow .track-cell');
+        const cellIndex = playerKey === 'playerPos' ? p - 1 : 7 + (8 - p);
+        if (cells[cellIndex]) cells[cellIndex].classList.add('token-moving');
+        await diceSleep(520);
+      }
+    }
+
+    async function animateDiceRoll(cube, diceValue, label) {
+      const diceFaces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
       cube.classList.remove('dice-rolling');
       void cube.offsetWidth;
       cube.classList.add('dice-rolling');
       playChipSound();
+      const banner = document.getElementById('diceTurnBanner');
+      if (banner) banner.textContent = `🎲 ${label}: LANZANDO EL DADO...`;
+      await diceSleep(1680);
+      cube.classList.remove('dice-rolling');
+      cube.textContent = diceFaces[diceValue - 1] + ' ' + diceValue;
+      document.getElementById('diceLastRollText').textContent = `${label} sacó ${diceValue}`;
+      await diceSleep(350);
+    }
+
+    async function rollDiceTurn() {
+      if (!diceMatch.active || diceMatch.busy) return;
+      diceMatch.busy = true;
+      document.getElementById('btnRollDice').disabled = true;
+      const cube = document.getElementById('diceCubeVisual');
 
       const playerRoll = Math.floor(Math.random() * 6) + 1;
-      const diceFaces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+      await animateDiceRoll(cube, playerRoll, 'TÚ');
+      const playerMove = computeExactBounceStep(diceMatch.playerPos, playerRoll);
+      await animateDiceToken('playerPos', playerMove.newPos, 'TÚ');
 
-      setTimeout(async () => {
-        cube.textContent = diceFaces[playerRoll - 1] + ' ' + playerRoll;
-        document.getElementById('diceLastRollText').textContent = `Sacaste ${playerRoll}`;
+      if (diceMatch.playerPos === 8) {
+        const grossPrize = diceMatch.bet * 2;
+        const houseFee = Math.floor(grossPrize * 0.10);
+        const netPrize = grossPrize - houseFee;
+        await saveChipsToDB(pokerProfile.fichas + netPrize);
+        playWinSound();
+        document.getElementById('diceTurnBanner').textContent = '🏆 ¡GANASTE LA PARTIDA!';
+        document.getElementById('diceStatus').innerHTML = `🏆 <b style="color:#ffd700;">¡LLEGASTE AL BOTÓN GANADOR!</b> Recibes ${netPrize} monedas. Comisión (10%): ${houseFee}.`;
+        endDiceMatch();
+        return;
+      }
 
-        const move = computeExactBounceStep(diceMatch.playerPos, playerRoll);
-        diceMatch.playerPos = move.newPos;
-        renderDiceBoard();
+      const playerText = playerMove.bounced
+        ? `Te pasaste y rebotaste al cuadro ${diceMatch.playerPos}.`
+        : `Avanzaste al cuadro ${diceMatch.playerPos}.`;
+      document.getElementById('diceStatus').textContent = `Sacaste ${playerRoll}. ${playerText} Ahora juega la Casa.`;
+      await diceSleep(1250);
 
-        if (diceMatch.playerPos === 8) {
-          const prize = diceMatch.bet * 2;
-          await saveChipsToDB(pokerProfile.fichas + prize);
-          playWinSound();
-          document.getElementById('diceStatus').innerHTML = `🏆 <b style="color:#ffd700;">¡NÚMERO EXACTO! LLEGASTE AL BOTÓN GANADOR Y GANAS ${prize} MONEDAS.</b>`;
-          endDiceMatch();
-          return;
-        }
+      const cpuRoll = Math.floor(Math.random() * 6) + 1;
+      await animateDiceRoll(cube, cpuRoll, 'CASA');
+      const cpuMove = computeExactBounceStep(diceMatch.cpuPos, cpuRoll);
+      await animateDiceToken('cpuPos', cpuMove.newPos, 'CASA');
 
-        let statusMsg = move.bounced
-          ? `Sacaste <b>${playerRoll}</b>: ¡Te pasaste del centro y rebotaste al <b>cuadro ${diceMatch.playerPos}</b>! Turno de la Casa...`
-          : `Sacaste <b>${playerRoll}</b>: Avanzaste al <b>cuadro ${diceMatch.playerPos}</b>. Turno de la Casa...`;
-        document.getElementById('diceStatus').innerHTML = statusMsg;
+      if (diceMatch.cpuPos === 8) {
+        playLoseSound();
+        document.getElementById('diceTurnBanner').textContent = '❌ GANÓ LA CASA';
+        document.getElementById('diceStatus').innerHTML = `❌ La Casa llegó primero al botón ganador. ¡Inténtalo en otra partida!`;
+        endDiceMatch();
+        return;
+      }
 
-        setTimeout(() => {
-          const cpuRoll = Math.floor(Math.random() * 6) + 1;
-          cube.classList.remove('dice-rolling');
-          void cube.offsetWidth;
-          cube.classList.add('dice-rolling');
-          cube.textContent = diceFaces[cpuRoll - 1] + ' ' + cpuRoll;
-          document.getElementById('diceLastRollText').textContent = `Casa sacó ${cpuRoll}`;
-
-          const cpuMove = computeExactBounceStep(diceMatch.cpuPos, cpuRoll);
-          diceMatch.cpuPos = cpuMove.newPos;
-          renderDiceBoard();
-
-          if (diceMatch.cpuPos === 8) {
-            playLoseSound();
-            document.getElementById('diceStatus').innerHTML = `❌ La Casa sacó <b>${cpuRoll}</b> exacto y llegó primero al botón <b>GANADOR</b>.`;
-            endDiceMatch();
-            return;
-          }
-
-          const cpuNote = cpuMove.bounced
-            ? `La Casa sacó <b>${cpuRoll}</b>, se pasó y regresó al <b>cuadro ${diceMatch.cpuPos}</b>.`
-            : `La Casa sacó <b>${cpuRoll}</b> y avanzó al <b>cuadro ${diceMatch.cpuPos}</b>.`;
-
-          document.getElementById('diceStatus').innerHTML = `${cpuNote} <b>¡Tu turno de lanzar el dado!</b>`;
-          diceMatch.busy = false;
-          document.getElementById('btnRollDice').disabled = false;
-        }, 950);
-      }, 450);
+      const cpuText = cpuMove.bounced
+        ? `La Casa se pasó y rebotó al cuadro ${diceMatch.cpuPos}.`
+        : `La Casa avanzó al cuadro ${diceMatch.cpuPos}.`;
+      document.getElementById('diceTurnBanner').textContent = '🟢 ¡TU TURNO! LANZA EL DADO';
+      document.getElementById('diceStatus').textContent = `La Casa sacó ${cpuRoll}. ${cpuText} ¡Tu turno de lanzar!`;
+      diceMatch.busy = false;
+      document.getElementById('btnRollDice').disabled = false;
     }
 
     function abandonDiceMatch() {
@@ -3627,6 +3656,8 @@
     function endDiceMatch() {
       diceMatch.active = false;
       diceMatch.busy = false;
+      const turnBanner = document.getElementById('diceTurnBanner');
+      if (turnBanner && !turnBanner.textContent.includes('GANASTE') && !turnBanner.textContent.includes('GANÓ')) turnBanner.textContent = 'PARTIDA FINALIZADA';
       document.getElementById('diceStartControls').classList.remove('poker-hidden');
       document.getElementById('diceRollControls').classList.add('poker-hidden');
     }
