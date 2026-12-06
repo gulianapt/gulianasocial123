@@ -291,9 +291,10 @@
       color: #f3e8ff;
     }
 
+    /* MESA MULTIJUGADOR */
     .poker-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
+      grid-template-columns: minmax(0, 1fr) 310px;
       gap: 1.1rem;
       align-items: start;
     }
@@ -469,8 +470,8 @@
 
     .players-mini-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.55rem;
       margin-top: 0.75rem;
     }
 
@@ -478,12 +479,12 @@
       background: #1c1f2b;
       border: 1px solid rgba(0, 243, 255, 0.28);
       border-radius: 12px;
-      padding: 0.5rem 0.7rem;
+      padding: 0.55rem 0.75rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.45rem;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
 
     .admin-box {
@@ -530,7 +531,7 @@
     <section class="panel" id="authPanel">
       <div class="panel-title">🔐 Cuenta de Jugador (Supabase)</div>
       <p class="muted">
-        Inicia sesión o regístrate con tu <b>Nombre</b> y <b>Contraseña</b> en <code>poker_jugadores</code> para unirte a las salas multijugador y jugar con las mismas cartas comunitarias en tiempo real.
+        Inicia sesión o regístrate con tu <b>Nombre</b> y <b>Contraseña</b> en <code>poker_jugadores</code> para unirte a las salas multijugador, compartir las mismas cartas comunitarias en tiempo real y apostar tus monedas.
       </p>
 
       <div id="authFormBox" class="row" style="margin-top:0.85rem;">
@@ -553,13 +554,13 @@
       <div id="authStatus" class="status-box">Ingresa tu nombre y contraseña para comenzar.</div>
     </section>
 
-    <!-- SALAS MULTIJUGADOR -->
+    <!-- SALAS MULTIJUGADOR CONECTADAS A SUPABASE -->
     <section class="panel" id="roomsSection">
       <div class="row" style="justify-content:space-between; align-items:flex-start;">
         <div>
           <div class="panel-title">🃏 Salas de Póker Multijugador</div>
           <p class="muted">
-            Quien invita o crea la sala reparte las cartas. Todos ven las mismas cartas comunitarias y actúan solo en su turno.
+            Crea una sala o únete a una existente. Las cartas comunitarias, el mazo compartido, las apuestas y los turnos se sincronizan en tiempo real con Supabase.
           </p>
         </div>
         <div class="row">
@@ -591,10 +592,12 @@
       <div class="poker-layout">
         <div>
           <div class="poker-table">
+            <!-- ASIENTOS EN LA MESA -->
             <div class="seats-bar" id="tableSeatsBar">
               <div class="seat-box">Esperando jugadores en la mesa...</div>
             </div>
 
+            <!-- CARTAS COMUNITARIAS Y POZO -->
             <div class="pot-area">
               <span class="phase-badge" id="pokerPhaseBadge">ESPERANDO MANO</span>
               <div style="color:#ffe9ae; font-size:0.95rem;">
@@ -604,6 +607,7 @@
               <div id="pokerCommunityCards" class="poker-cards"></div>
             </div>
 
+            <!-- MANO PRIVADA DEL JUGADOR ACTUAL -->
             <div style="text-align:center; z-index:2;">
               <div id="pokerMyCards" class="poker-cards">
                 <div class="poker-card back"></div>
@@ -620,12 +624,13 @@
           <div class="row" id="pokerActionsBar">
             <button id="btnDealHand" class="btn gold" onclick="dealMultiplayerHand()" disabled>🃏 Repartir Nueva Mano (-5)</button>
             <button id="btnCheckCall" class="btn secondary" onclick="playerAct('call')" disabled>Pasar / Igualar 🤝</button>
-            <button id="btnBet5" class="btn" onclick="playerAct('bet5')" disabled>Subir +5 🪙</button>
+            <button id="btnBet5" class="btn" onclick="playerAct('bet5')" disabled>Apostar / Subir +5 🪙</button>
             <button id="btnAllIn" class="btn" onclick="playerAct('allin')" disabled>All-In 🚀</button>
             <button id="btnFold" class="btn danger" onclick="playerAct('fold')" disabled>Retirarse ❌</button>
           </div>
         </div>
 
+        <!-- COLUMNA DERECHA: JERARQUÍA Y JUGADORES REGISTRADOS -->
         <div>
           <div class="hands-ranking-panel">
             <h4>🏆 Jerarquía de Manos</h4>
@@ -642,7 +647,7 @@
           </div>
 
           <div class="panel" style="margin-top:0.9rem; padding:0.9rem;">
-            <div class="panel-title" style="font-size:0.95rem;">🏅 Jugadores Registrados</div>
+            <div class="panel-title" style="font-size:0.95rem;">🏅 Jugadores en BD</div>
             <div id="playersLeaderboard" class="players-mini-grid">
               <span class="muted">Cargando...</span>
             </div>
@@ -651,11 +656,11 @@
       </div>
     </section>
 
-    <!-- PANEL DE ADMINISTRADOR -->
+    <!-- ADMINISTRADOR PARA ELIMINAR PERFILES Y SALAS -->
     <section class="panel" id="adminSection">
-      <div class="panel-title">🛡️ Panel de Administrador (Eliminar Perfiles y Salas)</div>
+      <div class="panel-title">🛡️ Panel de Administrador (Eliminar Perfiles)</div>
       <p class="muted">
-        Ingresa la clave de administrador para eliminar perfiles de <code>poker_jugadores</code>, recargar monedas o borrar salas.
+        Ingresa la clave de administrador para eliminar perfiles registrados en <code>poker_jugadores</code>, sumar monedas o borrar salas.
       </p>
 
       <div id="adminLoginRow" class="row" style="margin-top:0.85rem; justify-content:flex-start;">
@@ -672,15 +677,15 @@
           </div>
         </div>
 
-        <div id="adminStatus" class="status-box" style="min-height:2.2rem;">Listo para administrar perfiles.</div>
+        <div id="adminStatus" class="status-box" style="min-height:2.2rem;">Listo para eliminar perfiles.</div>
 
         <div style="margin-top:0.75rem;">
-          <strong style="color:#ffd700; font-size:0.88rem;">👥 Perfiles en <code>poker_jugadores</code>:</strong>
+          <strong style="color:#ffd700; font-size:0.88rem;">👥 Perfiles registrados:</strong>
           <div id="adminProfilesList" class="players-mini-grid" style="margin-top:0.5rem;"></div>
         </div>
 
         <div style="margin-top:1rem;">
-          <strong style="color:#00f3ff; font-size:0.88rem;">🃏 Salas en <code>poker_salas</code>:</strong>
+          <strong style="color:#00f3ff; font-size:0.88rem;">🃏 Salas activas:</strong>
           <div id="adminRoomsList" class="players-mini-grid" style="margin-top:0.5rem;"></div>
         </div>
       </div>
@@ -694,6 +699,10 @@
     const ADMIN_SESSION_KEY = 'gulianaPokerAdminUnlocked';
     const ADMIN_MASTER_KEY = 'admin2026';
 
+    // Tablas esperadas en Supabase para salas multijugador:
+    // 1. poker_jugadores (id, nombre, pin, fichas, updated_at)
+    // 2. poker_salas (id, nombre, estado, pozo, apuesta_actual, fase, turno_jugador_id, cartas_comunitarias, mazo_restante, updated_at)
+    // 3. poker_sala_jugadores (id, sala_id, jugador_id, nombre_jugador, cartas_mano, apuesta_mano, retirado, orden_turno)
     const ROOMS_TABLE = 'poker_salas';
     const ROOM_PLAYERS_TABLE = 'poker_sala_jugadores';
     const PLAYERS_TABLE = 'poker_jugadores';
@@ -715,10 +724,8 @@
     let isActing = false;
     let isAdminUnlocked = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
 
-    // Rastreo local de quién ya actuó en la ronda actual para evitar avanzar antes de tiempo
     let actedPlayerIdsInRound = new Set();
     let lastObservedPhase = null;
-    let lastWinnerBannerText = '';
 
     document.addEventListener('DOMContentLoaded', async () => {
       await restorePlayerSession();
@@ -750,7 +757,6 @@
     }
 
     function showWinnerBanner(htmlText) {
-      lastWinnerBannerText = htmlText;
       const el = document.getElementById('winnerBanner');
       if (el) {
         el.innerHTML = htmlText;
@@ -759,7 +765,6 @@
     }
 
     function clearWinnerBanner() {
-      lastWinnerBannerText = '';
       const el = document.getElementById('winnerBanner');
       if (el) {
         el.innerHTML = '';
@@ -871,6 +876,7 @@
       if (data) {
         currentPlayer.fichas = data.fichas;
         updateHeaderAndPlayerUI();
+        await loadPlayersLeaderboard();
       }
     }
 
@@ -923,7 +929,7 @@
         .from(PLAYERS_TABLE)
         .select('id, nombre, fichas')
         .order('fichas', { ascending: false })
-        .limit(15);
+        .limit(12);
 
       if (!data || !data.length) {
         box.innerHTML = '<span class="muted">Sin jugadores registrados.</span>';
@@ -938,7 +944,7 @@
       `).join('');
     }
 
-    // --- PANEL DE ADMINISTRADOR ---
+    // --- PANEL DE ADMINISTRADOR: ELIMINAR PERFILES Y SALAS ---
     async function unlockAdminPanel() {
       const key = document.getElementById('adminKeyInput').value.trim();
       if (key !== ADMIN_MASTER_KEY) {
@@ -1011,7 +1017,7 @@
 
     async function adminDeleteProfile(playerId, playerName) {
       if (!isAdminUnlocked || !supabaseClient) return;
-      if (!confirm(`¿Seguro que deseas ELIMINAR el perfil "${playerName}" (ID #${playerId}) de Supabase?`)) {
+      if (!confirm(`¿Seguro que deseas ELIMINAR el perfil "${playerName}" (ID #${playerId})?`)) {
         return;
       }
 
@@ -1078,7 +1084,7 @@
         .order('id', { ascending: false });
 
       if (error) {
-        statusEl.textContent = 'Error cargando salas: ' + error.message;
+        statusEl.textContent = 'Error cargando salas (revisa la tabla ' + ROOMS_TABLE + ' en Supabase): ' + error.message;
         return;
       }
 
@@ -1411,11 +1417,10 @@
           }).join('')
         : '<div class="seat-box">Esperando jugadores...</div>';
 
-      // Cartas comunitarias sincronizadas desde la sala (las mismas para todos)
       const commCards = Array.isArray(currentRoom.cartas_comunitarias) ? currentRoom.cartas_comunitarias : [];
       commEl.innerHTML = commCards.length
         ? commCards.map(c => renderCardHtml(c, true)).join('')
-        : '<span class="muted">Las cartas comunitarias aparecerán aquí cuando reparta el anfitrión.</span>';
+        : '<span class="muted">Las cartas comunitarias aparecerán aquí al repartir.</span>';
 
       const meSeat = currentPlayer
         ? roomPlayers.find(p => String(p.jugador_id) === String(currentPlayer.id))
@@ -1431,8 +1436,6 @@
 
       const isMyTurn = Boolean(currentPlayer && String(currentRoom.turno_jugador_id) === String(currentPlayer.id));
       const waitingPhase = (currentRoom.fase === 'ESPERANDO MANO' || currentRoom.fase === 'FINALIZADA');
-
-      // Quien invita/crea la sala (asiento #1) reparte para todos
       const canDeal = Boolean(isHost && roomPlayers.length >= 2 && waitingPhase);
       const activeHand = Boolean(meSeat && !meSeat.retirado && currentRoom.fase && !waitingPhase);
 
@@ -1449,9 +1452,9 @@
         statusEl.textContent = 'Se necesitan al menos 2 jugadores en la sala para repartir cartas.';
       } else if (waitingPhase) {
         if (isHost) {
-          statusEl.textContent = '👑 Tú repartes. Pulsa "Repartir Nueva Mano (-5)" para que todos reciban sus cartas y las cartas de la mesa.';
+          statusEl.textContent = '👑 Tú repartes. Pulsa "Repartir Nueva Mano (-5)" para que todos reciban las mismas cartas.';
         } else {
-          statusEl.textContent = `Esperando que ${hostPlayer ? hostPlayer.nombre_jugador : 'quien invitó'} reparta las cartas...`;
+          statusEl.textContent = `Esperando que ${hostPlayer ? hostPlayer.nombre_jugador : 'el anfitrión'} reparta las cartas...`;
         }
       } else if (isMyTurn && activeHand) {
         statusEl.textContent = toCall > 0
@@ -1459,7 +1462,7 @@
           : '🎯 ¡Es tu turno! Puedes Pasar, Subir +5, All-In o Retirarte.';
       } else {
         const turnPlayer = roomPlayers.find(p => String(p.jugador_id) === String(currentRoom.turno_jugador_id));
-        statusEl.textContent = `⏳ Espera tu turno... Ahora está actuando ${turnPlayer ? turnPlayer.nombre_jugador : 'otro jugador'}.`;
+        statusEl.textContent = `⏳ Espera tu turno... Turno de ${turnPlayer ? turnPlayer.nombre_jugador : 'otro jugador'}.`;
       }
     }
 
@@ -1483,7 +1486,7 @@
         }
         if (roomPlayers.length < 2) return;
         if (String(roomPlayers[0].jugador_id) !== String(currentPlayer.id)) {
-          alert('Solo quien lidera/invita en la mesa puede repartir la mano.');
+          alert('Solo quien lidera/invita en la sala puede repartir la mano.');
           return;
         }
 
@@ -1497,7 +1500,6 @@
         clearWinnerBanner();
         actedPlayerIdsInRound.clear();
 
-        // Un solo mazo barajado por mano: las 5 cartas comunitarias se guardan en la sala para todos
         const deck = createDeck();
         const communityAll = [deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop()];
 
@@ -1540,7 +1542,6 @@
 
     async function playerAct(action) {
       if (!currentRoom || !currentPlayer || !supabaseClient || isActing) return;
-
       isActing = true;
       renderTableUI();
 
@@ -1554,7 +1555,6 @@
         if (!freshRoom) return;
         applyRoomSnapshot(freshRoom);
 
-        // Bloqueo estricto si no es su turno
         if (String(freshRoom.turno_jugador_id) !== String(currentPlayer.id)) {
           alert('Espera tu turno para actuar.');
           return;
@@ -1587,7 +1587,6 @@
           addedBet = needed;
           nextTableBet = currentMyBet + addedBet;
           await setPlayerBalance(myCoins - addedBet);
-          // Si alguien sube, los demás deben volver a responder
           actedPlayerIdsInRound.clear();
         } else if (action === 'allin') {
           addedBet = myCoins;
@@ -1624,7 +1623,6 @@
         const nextPot = (freshRoom.pozo || 0) + addedBet;
         const fullCommunity = Array.isArray(freshRoom.mazo_restante) ? freshRoom.mazo_restante : [];
 
-        // Si uno se retira y solo queda 1 jugador activo, gana de inmediato
         if (remainingPlayers.length === 1) {
           await awardPotToPlayer(
             remainingPlayers[0],
@@ -1635,7 +1633,6 @@
           return;
         }
 
-        // Buscar siguiente jugador activo en orden de turno
         const currentIdx = roomPlayers.findIndex(p => String(p.jugador_id) === String(currentPlayer.id));
         let nextSeat = null;
         for (let offset = 1; offset <= roomPlayers.length; offset++) {
@@ -1646,7 +1643,6 @@
           }
         }
 
-        // Todos los jugadores activos han actuado y tienen la apuesta igualada
         const allActedAndMatched = remainingPlayers.every(p =>
           actedPlayerIdsInRound.has(String(p.jugador_id)) && (p.apuesta_mano || 0) === nextTableBet
         );
