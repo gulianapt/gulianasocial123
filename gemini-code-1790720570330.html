@@ -213,11 +213,6 @@
       color: #000000;
     }
 
-    .btn.mini {
-      padding: 0.32rem 0.65rem;
-      font-size: 0.72rem;
-    }
-
     .status-box {
       text-align: center;
       color: #ffe8b5;
@@ -230,19 +225,6 @@
       padding: 0.65rem 0.9rem;
       border-radius: 12px;
       border: 1px solid rgba(217, 180, 91, 0.35);
-    }
-
-    .winner-banner {
-      text-align: center;
-      background: linear-gradient(90deg, rgba(255, 215, 0, 0.22), rgba(0, 255, 136, 0.22));
-      border: 2px solid #ffd700;
-      color: #ffffff;
-      padding: 0.75rem 1rem;
-      border-radius: 14px;
-      margin-bottom: 0.75rem;
-      font-weight: 800;
-      font-size: 1rem;
-      box-shadow: 0 0 24px rgba(255, 215, 0, 0.3);
     }
 
     .rooms-grid {
@@ -483,16 +465,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.45rem;
       font-size: 0.82rem;
-    }
-
-    .admin-box {
-      border: 1.5px solid #ff4d6d;
-      background: rgba(255, 50, 80, 0.08);
-      border-radius: 14px;
-      padding: 0.85rem;
-      margin-top: 0.85rem;
     }
 
     @media (max-width: 650px) {
@@ -519,7 +492,6 @@
     <div class="nav-group">
       <button class="nav-btn active" onclick="scrollToRooms()">Salas Multijugador</button>
       <button class="nav-btn" onclick="scrollToTable()">Mesa Activa</button>
-      <button class="nav-btn" onclick="scrollToAdmin()">🛡️ Admin</button>
       <div class="user-wallet-pill">
         👤 <span id="headerUserLabel">Invitado</span> · 🪙 <span id="headerCoinBalance">0</span>
       </div>
@@ -582,12 +554,9 @@
           <p class="muted" id="activeRoomMeta">Únete a una sala arriba para jugar multijugador con las mismas cartas.</p>
         </div>
         <div class="row">
-          <button id="btnForceSync" class="btn secondary hidden" onclick="manualSyncNow()">⚡ Sincronizar Mesa</button>
           <button id="btnLeaveRoom" class="btn danger hidden" onclick="leaveCurrentRoom()">🚪 Salir de la Sala</button>
         </div>
       </div>
-
-      <div id="winnerBanner" class="winner-banner hidden"></div>
 
       <div class="poker-layout">
         <div>
@@ -601,8 +570,7 @@
             <div class="pot-area">
               <span class="phase-badge" id="pokerPhaseBadge">ESPERANDO MANO</span>
               <div style="color:#ffe9ae; font-size:0.95rem;">
-                Pozo: <b id="pokerPotDisplay" style="color:#ffd700; font-size:1.15rem;">0</b> 🪙 ·
-                Apuesta a igualar: <b id="pokerTargetBetDisplay" style="color:#00f3ff;">0</b> 🪙
+                Pozo de la sala: <b id="pokerPotDisplay" style="color:#ffd700; font-size:1.15rem;">0</b> monedas
               </div>
               <div id="pokerCommunityCards" class="poker-cards"></div>
             </div>
@@ -655,53 +623,16 @@
         </div>
       </div>
     </section>
-
-    <!-- ADMINISTRADOR PARA ELIMINAR PERFILES Y SALAS -->
-    <section class="panel" id="adminSection">
-      <div class="panel-title">🛡️ Panel de Administrador (Eliminar Perfiles)</div>
-      <p class="muted">
-        Ingresa la clave de administrador para eliminar perfiles registrados en <code>poker_jugadores</code>, sumar monedas o borrar salas.
-      </p>
-
-      <div id="adminLoginRow" class="row" style="margin-top:0.85rem; justify-content:flex-start;">
-        <input id="adminKeyInput" class="input" type="password" placeholder="Clave de Administrador">
-        <button class="btn danger" onclick="unlockAdminPanel()">🔑 Desbloquear Admin</button>
-      </div>
-
-      <div id="adminControlsBox" class="admin-box hidden">
-        <div class="row" style="justify-content:space-between; margin-bottom:0.75rem;">
-          <strong style="color:#ff8fa3;">✅ Modo Administrador Activo</strong>
-          <div class="row">
-            <button class="btn secondary mini" onclick="loadAdminData()">🔄 Actualizar Lista</button>
-            <button class="btn danger mini" onclick="lockAdminPanel()">🔒 Bloquear</button>
-          </div>
-        </div>
-
-        <div id="adminStatus" class="status-box" style="min-height:2.2rem;">Listo para eliminar perfiles.</div>
-
-        <div style="margin-top:0.75rem;">
-          <strong style="color:#ffd700; font-size:0.88rem;">👥 Perfiles registrados:</strong>
-          <div id="adminProfilesList" class="players-mini-grid" style="margin-top:0.5rem;"></div>
-        </div>
-
-        <div style="margin-top:1rem;">
-          <strong style="color:#00f3ff; font-size:0.88rem;">🃏 Salas activas:</strong>
-          <div id="adminRoomsList" class="players-mini-grid" style="margin-top:0.5rem;"></div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <script>
     const SUPABASE_URL = 'https://ddrrcmcjdqdjqlpczytz.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_pBLkSv6CJcOMWijsCfsZ3Q_9W3s4DRL';
     const SESSION_STORAGE_KEY = 'gulianaPokerRoomsUser';
-    const ADMIN_SESSION_KEY = 'gulianaPokerAdminUnlocked';
-    const ADMIN_MASTER_KEY = 'admin2026';
 
     // Tablas esperadas en Supabase para salas multijugador:
     // 1. poker_jugadores (id, nombre, pin, fichas, updated_at)
-    // 2. poker_salas (id, nombre, estado, pozo, apuesta_actual, fase, turno_jugador_id, cartas_comunitarias, mazo_restante, updated_at)
+    // 2. poker_salas (id, nombre, estado, pozo, fase, turno_jugador_id, cartas_comunitarias, mazo_restante, updated_at)
     // 3. poker_sala_jugadores (id, sala_id, jugador_id, nombre_jugador, cartas_mano, apuesta_mano, retirado, orden_turno)
     const ROOMS_TABLE = 'poker_salas';
     const ROOM_PLAYERS_TABLE = 'poker_sala_jugadores';
@@ -720,22 +651,11 @@
     let currentRoom = null;
     let roomPlayers = [];
     let realtimeSubscription = null;
-    let roomPollingTimer = null;
-    let isActing = false;
-    let isAdminUnlocked = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
-
-    let actedPlayerIdsInRound = new Set();
-    let lastObservedPhase = null;
 
     document.addEventListener('DOMContentLoaded', async () => {
       await restorePlayerSession();
       await loadPokerRooms();
       await loadPlayersLeaderboard();
-      if (isAdminUnlocked) {
-        document.getElementById('adminLoginRow').classList.add('hidden');
-        document.getElementById('adminControlsBox').classList.remove('hidden');
-        await loadAdminData();
-      }
     });
 
     function safeText(v) {
@@ -750,26 +670,6 @@
 
     function scrollToTable() {
       document.getElementById('tableSection')?.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function scrollToAdmin() {
-      document.getElementById('adminSection')?.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function showWinnerBanner(htmlText) {
-      const el = document.getElementById('winnerBanner');
-      if (el) {
-        el.innerHTML = htmlText;
-        el.classList.remove('hidden');
-      }
-    }
-
-    function clearWinnerBanner() {
-      const el = document.getElementById('winnerBanner');
-      if (el) {
-        el.innerHTML = '';
-        el.classList.add('hidden');
-      }
     }
 
     function updateHeaderAndPlayerUI() {
@@ -807,8 +707,6 @@
         currentPlayer = data;
         updateHeaderAndPlayerUI();
         document.getElementById('authStatus').textContent = `Sesión activa: ${data.nombre} (${data.fichas} monedas).`;
-      } else {
-        localStorage.removeItem(SESSION_STORAGE_KEY);
       }
     }
 
@@ -863,7 +761,6 @@
       statusEl.textContent = `Conectado como ${currentPlayer.nombre}. Saldo: ${currentPlayer.fichas} monedas.`;
       await loadPlayersLeaderboard();
       await loadPokerRooms();
-      if (isAdminUnlocked) await loadAdminData();
     }
 
     async function refreshMyBalance() {
@@ -872,7 +769,7 @@
         .from(PLAYERS_TABLE)
         .select('fichas')
         .eq('id', currentPlayer.id)
-        .maybeSingle();
+        .single();
       if (data) {
         currentPlayer.fichas = data.fichas;
         updateHeaderAndPlayerUI();
@@ -889,26 +786,6 @@
         .from(PLAYERS_TABLE)
         .update({ fichas: clean, updated_at: new Date().toISOString() })
         .eq('id', currentPlayer.id);
-      await loadPlayersLeaderboard();
-    }
-
-    async function addCoinsToPlayer(playerId, amount) {
-      if (!supabaseClient || !amount) return;
-      const { data: row } = await supabaseClient
-        .from(PLAYERS_TABLE)
-        .select('fichas')
-        .eq('id', playerId)
-        .maybeSingle();
-      if (!row) return;
-      const nextCoins = Math.max(0, (row.fichas ?? 0) + amount);
-      await supabaseClient
-        .from(PLAYERS_TABLE)
-        .update({ fichas: nextCoins, updated_at: new Date().toISOString() })
-        .eq('id', playerId);
-      if (currentPlayer && String(currentPlayer.id) === String(playerId)) {
-        currentPlayer.fichas = nextCoins;
-        updateHeaderAndPlayerUI();
-      }
       await loadPlayersLeaderboard();
     }
 
@@ -942,134 +819,6 @@
           <span style="color:#ffd700; font-weight:800;">🪙 ${p.fichas}</span>
         </div>
       `).join('');
-    }
-
-    // --- PANEL DE ADMINISTRADOR: ELIMINAR PERFILES Y SALAS ---
-    async function unlockAdminPanel() {
-      const key = document.getElementById('adminKeyInput').value.trim();
-      if (key !== ADMIN_MASTER_KEY) {
-        alert('Clave de administrador incorrecta.');
-        return;
-      }
-      isAdminUnlocked = true;
-      sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
-      document.getElementById('adminKeyInput').value = '';
-      document.getElementById('adminLoginRow').classList.add('hidden');
-      document.getElementById('adminControlsBox').classList.remove('hidden');
-      await loadAdminData();
-    }
-
-    function lockAdminPanel() {
-      isAdminUnlocked = false;
-      sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      document.getElementById('adminLoginRow').classList.remove('hidden');
-      document.getElementById('adminControlsBox').classList.add('hidden');
-    }
-
-    async function loadAdminData() {
-      if (!isAdminUnlocked || !supabaseClient) return;
-      const profilesBox = document.getElementById('adminProfilesList');
-      const roomsBox = document.getElementById('adminRoomsList');
-
-      const { data: players } = await supabaseClient
-        .from(PLAYERS_TABLE)
-        .select('id, nombre, fichas')
-        .order('id', { ascending: true });
-
-      profilesBox.innerHTML = (players && players.length)
-        ? players.map(p => `
-            <div class="player-chip-card">
-              <div>
-                <b>${safeText(p.nombre)}</b> <span class="muted">(ID: ${p.id})</span> ·
-                <span style="color:#ffd700;">🪙 ${p.fichas}</span>
-              </div>
-              <div class="row" style="gap:0.35rem;">
-                <button class="btn gold mini" onclick="adminAddCoins(${p.id}, 50)">+50 🪙</button>
-                <button class="btn danger mini" onclick="adminDeleteProfile(${p.id}, '${safeText(p.nombre)}')">🗑️ Eliminar</button>
-              </div>
-            </div>
-          `).join('')
-        : '<span class="muted">No hay perfiles registrados.</span>';
-
-      const { data: rooms } = await supabaseClient
-        .from(ROOMS_TABLE)
-        .select('id, nombre, fase, pozo')
-        .order('id', { ascending: false });
-
-      roomsBox.innerHTML = (rooms && rooms.length)
-        ? rooms.map(r => `
-            <div class="player-chip-card">
-              <div>
-                <b>${safeText(r.nombre)}</b> · <span class="muted">${safeText(r.fase)} (Pozo: ${r.pozo || 0})</span>
-              </div>
-              <button class="btn danger mini" onclick="adminDeleteRoom(${r.id}, '${safeText(r.nombre)}')">🗑️ Borrar Sala</button>
-            </div>
-          `).join('')
-        : '<span class="muted">No hay salas creadas.</span>';
-    }
-
-    async function adminAddCoins(playerId, amount) {
-      if (!isAdminUnlocked || !supabaseClient) return;
-      await addCoinsToPlayer(playerId, amount);
-      document.getElementById('adminStatus').textContent = `Se agregaron +${amount} monedas al jugador ID #${playerId}.`;
-      await loadAdminData();
-    }
-
-    async function adminDeleteProfile(playerId, playerName) {
-      if (!isAdminUnlocked || !supabaseClient) return;
-      if (!confirm(`¿Seguro que deseas ELIMINAR el perfil "${playerName}" (ID #${playerId})?`)) {
-        return;
-      }
-
-      const statusEl = document.getElementById('adminStatus');
-      statusEl.textContent = `Eliminando perfil ${playerName}...`;
-
-      await supabaseClient
-        .from(ROOM_PLAYERS_TABLE)
-        .delete()
-        .eq('jugador_id', playerId);
-
-      const { error } = await supabaseClient
-        .from(PLAYERS_TABLE)
-        .delete()
-        .eq('id', playerId);
-
-      if (error) {
-        statusEl.textContent = 'Error al eliminar perfil: ' + error.message;
-        return;
-      }
-
-      if (currentPlayer && String(currentPlayer.id) === String(playerId)) {
-        await logoutPlayer();
-      }
-
-      statusEl.textContent = `✅ Perfil "${playerName}" eliminado correctamente.`;
-      await loadAdminData();
-      await loadPlayersLeaderboard();
-      await loadPokerRooms();
-    }
-
-    async function adminDeleteRoom(roomId, roomName) {
-      if (!isAdminUnlocked || !supabaseClient) return;
-      if (!confirm(`¿Eliminar la sala "${roomName}"?`)) return;
-
-      await supabaseClient.from(ROOM_PLAYERS_TABLE).delete().eq('sala_id', roomId);
-      const { error } = await supabaseClient.from(ROOMS_TABLE).delete().eq('id', roomId);
-
-      if (error) {
-        document.getElementById('adminStatus').textContent = 'Error al borrar sala: ' + error.message;
-        return;
-      }
-
-      if (currentRoom && String(currentRoom.id) === String(roomId)) {
-        currentRoom = null;
-        roomPlayers = [];
-        renderTableUI();
-      }
-
-      document.getElementById('adminStatus').textContent = `✅ Sala "${roomName}" eliminada.`;
-      await loadAdminData();
-      await loadPokerRooms();
     }
 
     // --- SALAS MULTIJUGADOR ---
@@ -1143,7 +892,6 @@
           nombre: roomName,
           estado: 'activa',
           pozo: 0,
-          apuesta_actual: 0,
           fase: 'ESPERANDO MANO',
           turno_jugador_id: currentPlayer.id,
           cartas_comunitarias: [],
@@ -1161,7 +909,6 @@
       nameInput.value = '';
       await joinPokerRoom(createdRoom.id);
       await loadPokerRooms();
-      if (isAdminUnlocked) await loadAdminData();
     }
 
     async function joinPokerRoom(roomId) {
@@ -1185,11 +932,10 @@
       const { data: seatsNow } = await supabaseClient
         .from(ROOM_PLAYERS_TABLE)
         .select('*')
-        .eq('sala_id', roomId)
-        .order('orden_turno', { ascending: true });
+        .eq('sala_id', roomId);
 
       if (!existingSeat) {
-        const maxOrder = (seatsNow || []).reduce((m, s) => Math.max(m, Number(s.orden_turno) || 0), 0);
+        const nextOrder = (seatsNow || []).length + 1;
         await supabaseClient
           .from(ROOM_PLAYERS_TABLE)
           .insert([{
@@ -1199,13 +945,9 @@
             cartas_mano: [],
             apuesta_mano: 0,
             retirado: false,
-            orden_turno: maxOrder + 1
+            orden_turno: nextOrder
           }]);
       }
-
-      actedPlayerIdsInRound.clear();
-      lastObservedPhase = null;
-      clearWinnerBanner();
 
       await syncRoomState(roomId);
       subscribeToRoomRealtime(roomId);
@@ -1227,19 +969,12 @@
         await supabaseClient.removeChannel(realtimeSubscription);
         realtimeSubscription = null;
       }
-      if (roomPollingTimer) {
-        clearInterval(roomPollingTimer);
-        roomPollingTimer = null;
-      }
 
       currentRoom = null;
       roomPlayers = [];
-      actedPlayerIdsInRound.clear();
-      clearWinnerBanner();
       document.getElementById('activeRoomTitle').textContent = '♠ Mesa: Ninguna sala seleccionada';
       document.getElementById('activeRoomMeta').textContent = 'Saliste de la sala.';
       document.getElementById('btnLeaveRoom').classList.add('hidden');
-      document.getElementById('btnForceSync').classList.add('hidden');
       renderTableUI();
 
       if (reloadRooms) {
@@ -1252,65 +987,18 @@
       if (realtimeSubscription) {
         supabaseClient.removeChannel(realtimeSubscription);
       }
-      if (roomPollingTimer) {
-        clearInterval(roomPollingTimer);
-      }
 
       realtimeSubscription = supabaseClient
         .channel(`poker-room-${roomId}`)
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: ROOMS_TABLE, filter: `id=eq.${roomId}` },
-          async (payload) => {
-            if (payload.new && Object.keys(payload.new).length > 0) {
-              applyRoomSnapshot(payload.new);
-            }
-            await refreshSeatsOnly(roomId);
-            renderTableUI();
-          }
-        )
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: ROOM_PLAYERS_TABLE, filter: `sala_id=eq.${roomId}` },
-          async () => {
-            await refreshSeatsOnly(roomId);
-            renderTableUI();
-          }
-        )
+        .on('postgres_changes', { event: '*', schema: 'public', table: ROOMS_TABLE, filter: `id=eq.${roomId}` }, async () => {
+          await syncRoomState(roomId);
+          await loadPokerRooms();
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: ROOM_PLAYERS_TABLE, filter: `sala_id=eq.${roomId}` }, async () => {
+          await syncRoomState(roomId);
+          await loadPokerRooms();
+        })
         .subscribe();
-
-      roomPollingTimer = setInterval(async () => {
-        if (!currentRoom || isActing) return;
-        await syncRoomState(roomId);
-      }, 1500);
-    }
-
-    function applyRoomSnapshot(roomData) {
-      if (!roomData) return;
-      if (lastObservedPhase !== roomData.fase) {
-        lastObservedPhase = roomData.fase;
-        actedPlayerIdsInRound.clear();
-        if (roomData.fase === 'PRE-FLOP') {
-          clearWinnerBanner();
-        }
-      }
-      currentRoom = roomData;
-    }
-
-    async function manualSyncNow() {
-      if (!currentRoom) return;
-      await syncRoomState(currentRoom.id);
-      await refreshMyBalance();
-    }
-
-    async function refreshSeatsOnly(roomId) {
-      if (!supabaseClient) return;
-      const { data: playersData } = await supabaseClient
-        .from(ROOM_PLAYERS_TABLE)
-        .select('*')
-        .eq('sala_id', roomId)
-        .order('orden_turno', { ascending: true });
-      roomPlayers = playersData || [];
     }
 
     async function syncRoomState(roomId) {
@@ -1319,12 +1007,18 @@
         .from(ROOMS_TABLE)
         .select('*')
         .eq('id', roomId)
-        .maybeSingle();
+        .single();
+
+      const { data: playersData } = await supabaseClient
+        .from(ROOM_PLAYERS_TABLE)
+        .select('*')
+        .eq('sala_id', roomId)
+        .order('orden_turno', { ascending: true });
 
       if (roomData) {
-        applyRoomSnapshot(roomData);
+        currentRoom = roomData;
       }
-      await refreshSeatsOnly(roomId);
+      roomPlayers = playersData || [];
       renderTableUI();
     }
 
@@ -1368,7 +1062,6 @@
       const commEl = document.getElementById('pokerCommunityCards');
       const myCardsEl = document.getElementById('pokerMyCards');
       const potEl = document.getElementById('pokerPotDisplay');
-      const targetBetEl = document.getElementById('pokerTargetBetDisplay');
       const phaseEl = document.getElementById('pokerPhaseBadge');
       const myBetEl = document.getElementById('pokerMyBetDisplay');
       const statusEl = document.getElementById('pokerTableStatus');
@@ -1384,7 +1077,6 @@
         commEl.innerHTML = '';
         myCardsEl.innerHTML = `<div class="poker-card back"></div><div class="poker-card back"></div>`;
         potEl.textContent = '0';
-        targetBetEl.textContent = '0';
         phaseEl.textContent = 'ESPERANDO MANO';
         myBetEl.textContent = '0';
         [btnDeal, btnCall, btnBet5, btnAllIn, btnFold].forEach(b => b.disabled = true);
@@ -1394,24 +1086,18 @@
       document.getElementById('activeRoomTitle').textContent = `♠ Mesa: ${currentRoom.nombre || ('Sala #' + currentRoom.id)}`;
       document.getElementById('activeRoomMeta').textContent = `Jugadores sentados: ${roomPlayers.length} · Fase: ${currentRoom.fase || 'ESPERA'}`;
       document.getElementById('btnLeaveRoom').classList.remove('hidden');
-      document.getElementById('btnForceSync').classList.remove('hidden');
 
       potEl.textContent = currentRoom.pozo || 0;
-      targetBetEl.textContent = currentRoom.apuesta_actual || 0;
       phaseEl.textContent = currentRoom.fase || 'ESPERANDO MANO';
 
-      const hostPlayer = roomPlayers[0] || null;
-      const isHost = Boolean(currentPlayer && hostPlayer && String(hostPlayer.jugador_id) === String(currentPlayer.id));
-
       seatsBar.innerHTML = roomPlayers.length
-        ? roomPlayers.map((p, idx) => {
+        ? roomPlayers.map(p => {
             const isTurn = String(currentRoom.turno_jugador_id) === String(p.jugador_id);
-            const hostTag = idx === 0 ? ' 👑 (Reparte)' : '';
             return `
               <div class="seat-box ${isTurn ? 'turn' : ''} ${p.retirado ? 'folded' : ''}">
-                <div><b>${safeText(p.nombre_jugador)}</b>${hostTag} ${isTurn ? '🎯' : ''}</div>
+                <div><b>${safeText(p.nombre_jugador)}</b> ${isTurn ? '🎯' : ''}</div>
                 <div style="color:#ffd700;">Apuesta: ${p.apuesta_mano || 0} 🪙</div>
-                <div style="font-size:0.7rem; color:#9beeff;">${p.retirado ? '❌ Retirado' : (isTurn ? '🎯 Su turno' : 'En mano')}</div>
+                <div style="font-size:0.7rem; color:#9beeff;">${p.retirado ? 'Retirado' : 'En mano'}</div>
               </div>
             `;
           }).join('')
@@ -1431,286 +1117,168 @@
         ? myHand.map(c => renderCardHtml(c, true)).join('')
         : `<div class="poker-card back"></div><div class="poker-card back"></div>`;
 
-      const myBet = meSeat ? (meSeat.apuesta_mano || 0) : 0;
-      myBetEl.textContent = myBet;
+      myBetEl.textContent = meSeat ? (meSeat.apuesta_mano || 0) : 0;
 
       const isMyTurn = Boolean(currentPlayer && String(currentRoom.turno_jugador_id) === String(currentPlayer.id));
-      const waitingPhase = (currentRoom.fase === 'ESPERANDO MANO' || currentRoom.fase === 'FINALIZADA');
-      const canDeal = Boolean(isHost && roomPlayers.length >= 2 && waitingPhase);
-      const activeHand = Boolean(meSeat && !meSeat.retirado && currentRoom.fase && !waitingPhase);
+      const canDeal = Boolean(currentPlayer && roomPlayers.length >= 2 && (currentRoom.fase === 'ESPERANDO MANO' || currentRoom.fase === 'FINALIZADA'));
+      const activeHand = Boolean(meSeat && !meSeat.retirado && currentRoom.fase && currentRoom.fase !== 'ESPERANDO MANO' && currentRoom.fase !== 'FINALIZADA');
 
-      const toCall = Math.max(0, (currentRoom.apuesta_actual || 0) - myBet);
-      btnCall.textContent = toCall > 0 ? `Igualar ${toCall} 🪙` : 'Pasar 🤝';
-
-      btnDeal.disabled = !canDeal || isActing;
-      btnCall.disabled = !(isMyTurn && activeHand) || isActing;
-      btnBet5.disabled = !(isMyTurn && activeHand) || isActing;
-      btnAllIn.disabled = !(isMyTurn && activeHand) || isActing;
-      btnFold.disabled = !(isMyTurn && activeHand) || isActing;
+      btnDeal.disabled = !canDeal;
+      btnCall.disabled = !(isMyTurn && activeHand);
+      btnBet5.disabled = !(isMyTurn && activeHand);
+      btnAllIn.disabled = !(isMyTurn && activeHand);
+      btnFold.disabled = !(isMyTurn && activeHand);
 
       if (roomPlayers.length < 2) {
         statusEl.textContent = 'Se necesitan al menos 2 jugadores en la sala para repartir cartas.';
-      } else if (waitingPhase) {
-        if (isHost) {
-          statusEl.textContent = '👑 Tú repartes. Pulsa "Repartir Nueva Mano (-5)" para que todos reciban las mismas cartas.';
-        } else {
-          statusEl.textContent = `Esperando que ${hostPlayer ? hostPlayer.nombre_jugador : 'el anfitrión'} reparta las cartas...`;
-        }
+      } else if (canDeal) {
+        statusEl.textContent = '¡Ya hay 2 o más jugadores! Pulsa "Repartir Nueva Mano (-5)" para sincronizar cartas.';
       } else if (isMyTurn && activeHand) {
-        statusEl.textContent = toCall > 0
-          ? `🎯 ¡Es tu turno! Igualar cuesta ${toCall} 🪙, o puedes Subir +5, All-In o Retirarte.`
-          : '🎯 ¡Es tu turno! Puedes Pasar, Subir +5, All-In o Retirarte.';
+        statusEl.textContent = '🎯 ¡Es tu turno! Elige Pasar/Igualar, Apostar +5, All-In o Retirarse.';
       } else {
         const turnPlayer = roomPlayers.find(p => String(p.jugador_id) === String(currentRoom.turno_jugador_id));
-        statusEl.textContent = `⏳ Espera tu turno... Turno de ${turnPlayer ? turnPlayer.nombre_jugador : 'otro jugador'}.`;
+        statusEl.textContent = `Esperando el turno de ${turnPlayer ? turnPlayer.nombre_jugador : 'otro jugador'}...`;
       }
     }
 
     async function dealMultiplayerHand() {
-      if (!currentRoom || !currentPlayer || isActing) return;
-      isActing = true;
-      renderTableUI();
+      if (!currentRoom || !currentPlayer || roomPlayers.length < 2) return;
+      await refreshMyBalance();
+      if ((currentPlayer.fichas ?? 0) < 5) {
+        alert('Necesitas al menos 5 monedas para entrar en la mano.');
+        return;
+      }
 
-      try {
-        const { data: freshRoom } = await supabaseClient
-          .from(ROOMS_TABLE)
-          .select('*')
-          .eq('id', currentRoom.id)
-          .single();
+      const ante = 5;
+      await setPlayerBalance((currentPlayer.fichas ?? 0) - ante);
 
-        await refreshSeatsOnly(currentRoom.id);
+      const deck = createDeck();
+      const communityAll = [deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop()];
 
-        if (!freshRoom || (freshRoom.fase !== 'ESPERANDO MANO' && freshRoom.fase !== 'FINALIZADA')) {
-          applyRoomSnapshot(freshRoom || currentRoom);
-          return;
-        }
-        if (roomPlayers.length < 2) return;
-        if (String(roomPlayers[0].jugador_id) !== String(currentPlayer.id)) {
-          alert('Solo quien lidera/invita en la sala puede repartir la mano.');
-          return;
-        }
-
-        const ante = 5;
-        await refreshMyBalance();
-        if ((currentPlayer.fichas ?? 0) < ante) {
-          alert('Necesitas al menos 5 monedas para iniciar la mano.');
-          return;
-        }
-
-        clearWinnerBanner();
-        actedPlayerIdsInRound.clear();
-
-        const deck = createDeck();
-        const communityAll = [deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop()];
-
-        for (const seat of roomPlayers) {
-          const hand = [deck.pop(), deck.pop()];
-          await addCoinsToPlayer(seat.jugador_id, -ante);
-          await supabaseClient
-            .from(ROOM_PLAYERS_TABLE)
-            .update({
-              cartas_mano: hand,
-              apuesta_mano: ante,
-              retirado: false
-            })
-            .eq('id', seat.id);
-        }
-
-        const totalPot = ante * roomPlayers.length;
-        const firstTurnId = roomPlayers[0].jugador_id;
-
+      for (const seat of roomPlayers) {
+        const hand = [deck.pop(), deck.pop()];
         await supabaseClient
-          .from(ROOMS_TABLE)
+          .from(ROOM_PLAYERS_TABLE)
           .update({
-            estado: 'jugando',
-            pozo: totalPot,
-            apuesta_actual: ante,
-            fase: 'PRE-FLOP',
-            turno_jugador_id: firstTurnId,
-            cartas_comunitarias: [],
-            mazo_restante: communityAll,
-            updated_at: new Date().toISOString()
+            cartas_mano: hand,
+            apuesta_mano: ante,
+            retirado: false
           })
-          .eq('id', currentRoom.id);
-
-        await syncRoomState(currentRoom.id);
-      } finally {
-        isActing = false;
-        renderTableUI();
+          .eq('id', seat.id);
       }
-    }
 
-    async function playerAct(action) {
-      if (!currentRoom || !currentPlayer || !supabaseClient || isActing) return;
-      isActing = true;
-      renderTableUI();
-
-      try {
-        const { data: freshRoom } = await supabaseClient
-          .from(ROOMS_TABLE)
-          .select('*')
-          .eq('id', currentRoom.id)
-          .single();
-
-        if (!freshRoom) return;
-        applyRoomSnapshot(freshRoom);
-
-        if (String(freshRoom.turno_jugador_id) !== String(currentPlayer.id)) {
-          alert('Espera tu turno para actuar.');
-          return;
-        }
-
-        await refreshSeatsOnly(currentRoom.id);
-        const meSeat = roomPlayers.find(p => String(p.jugador_id) === String(currentPlayer.id));
-        if (!meSeat || meSeat.retirado) return;
-
-        await refreshMyBalance();
-        const myCoins = currentPlayer.fichas ?? 0;
-        const currentMyBet = meSeat.apuesta_mano || 0;
-        const tableBet = freshRoom.apuesta_actual || 0;
-        const toCall = Math.max(0, tableBet - currentMyBet);
-
-        let addedBet = 0;
-        let nextTableBet = tableBet;
-
-        if (action === 'call') {
-          addedBet = Math.min(toCall, myCoins);
-          if (addedBet > 0) {
-            await setPlayerBalance(myCoins - addedBet);
-          }
-        } else if (action === 'bet5') {
-          const needed = toCall + 5;
-          if (myCoins < needed) {
-            alert(`Necesitas al menos ${needed} monedas para igualar y subir +5.`);
-            return;
-          }
-          addedBet = needed;
-          nextTableBet = currentMyBet + addedBet;
-          await setPlayerBalance(myCoins - addedBet);
-          actedPlayerIdsInRound.clear();
-        } else if (action === 'allin') {
-          addedBet = myCoins;
-          if (addedBet > 0) {
-            const newTotal = currentMyBet + addedBet;
-            if (newTotal > tableBet) {
-              nextTableBet = newTotal;
-              actedPlayerIdsInRound.clear();
-            }
-            await setPlayerBalance(0);
-          }
-        } else if (action === 'fold') {
-          await supabaseClient
-            .from(ROOM_PLAYERS_TABLE)
-            .update({ retirado: true })
-            .eq('id', meSeat.id);
-        }
-
-        const newMyBet = currentMyBet + addedBet;
-        if (addedBet > 0) {
-          await supabaseClient
-            .from(ROOM_PLAYERS_TABLE)
-            .update({ apuesta_mano: newMyBet })
-            .eq('id', meSeat.id);
-        }
-
-        if (action !== 'fold') {
-          actedPlayerIdsInRound.add(String(currentPlayer.id));
-        }
-
-        await refreshSeatsOnly(currentRoom.id);
-
-        const remainingPlayers = roomPlayers.filter(p => !p.retirado);
-        const nextPot = (freshRoom.pozo || 0) + addedBet;
-        const fullCommunity = Array.isArray(freshRoom.mazo_restante) ? freshRoom.mazo_restante : [];
-
-        if (remainingPlayers.length === 1) {
-          await awardPotToPlayer(
-            remainingPlayers[0],
-            nextPot,
-            fullCommunity.slice(0, 5),
-            '¡Ganó porque el otro jugador se retiró!'
-          );
-          return;
-        }
-
-        const currentIdx = roomPlayers.findIndex(p => String(p.jugador_id) === String(currentPlayer.id));
-        let nextSeat = null;
-        for (let offset = 1; offset <= roomPlayers.length; offset++) {
-          const candidate = roomPlayers[(currentIdx + offset) % roomPlayers.length];
-          if (!candidate.retirado) {
-            nextSeat = candidate;
-            break;
-          }
-        }
-
-        const allActedAndMatched = remainingPlayers.every(p =>
-          actedPlayerIdsInRound.has(String(p.jugador_id)) && (p.apuesta_mano || 0) === nextTableBet
-        );
-
-        let nextPhase = freshRoom.fase || 'PRE-FLOP';
-        let nextCommunity = Array.isArray(freshRoom.cartas_comunitarias) ? [...freshRoom.cartas_comunitarias] : [];
-        let nextTurnId = nextSeat ? nextSeat.jugador_id : currentPlayer.id;
-
-        if (allActedAndMatched) {
-          actedPlayerIdsInRound.clear();
-          nextTurnId = remainingPlayers[0].jugador_id;
-
-          if (nextPhase === 'PRE-FLOP') {
-            nextPhase = 'FLOP';
-            nextCommunity = fullCommunity.slice(0, 3);
-          } else if (nextPhase === 'FLOP') {
-            nextPhase = 'TURN';
-            nextCommunity = fullCommunity.slice(0, 4);
-          } else if (nextPhase === 'TURN') {
-            nextPhase = 'RIVER';
-            nextCommunity = fullCommunity.slice(0, 5);
-          } else if (nextPhase === 'RIVER') {
-            await finishMultiplayerShowdown(nextPot, fullCommunity.slice(0, 5));
-            return;
-          }
-        }
-
-        await supabaseClient
-          .from(ROOMS_TABLE)
-          .update({
-            pozo: nextPot,
-            apuesta_actual: nextTableBet,
-            fase: nextPhase,
-            cartas_comunitarias: nextCommunity,
-            turno_jugador_id: nextTurnId,
-            updated_at: new Date().toISOString()
-          })
-          .eq('id', currentRoom.id);
-
-        await syncRoomState(currentRoom.id);
-      } finally {
-        isActing = false;
-        renderTableUI();
-      }
-    }
-
-    async function awardPotToPlayer(winnerSeat, finalPot, community5, reasonText) {
-      if (winnerSeat && finalPot > 0) {
-        await addCoinsToPlayer(winnerSeat.jugador_id, finalPot);
-      }
+      const totalPot = ante * roomPlayers.length;
+      const firstTurnId = roomPlayers[0].jugador_id;
 
       await supabaseClient
         .from(ROOMS_TABLE)
         .update({
-          fase: 'FINALIZADA',
-          pozo: 0,
-          apuesta_actual: 0,
-          cartas_comunitarias: community5,
+          estado: 'jugando',
+          pozo: totalPot,
+          fase: 'PRE-FLOP',
+          turno_jugador_id: firstTurnId,
+          cartas_comunitarias: [],
+          mazo_restante: communityAll,
           updated_at: new Date().toISOString()
         })
         .eq('id', currentRoom.id);
 
       await syncRoomState(currentRoom.id);
-      if (winnerSeat) {
-        const msg = `🏆 GANADOR: <span style="color:#ffd700;">${safeText(winnerSeat.nombre_jugador)}</span> · +<b>${finalPot}</b> 🪙 · ${safeText(reasonText)}`;
-        showWinnerBanner(msg);
-        document.getElementById('pokerTableStatus').innerHTML = msg;
+    }
+
+    async function playerAct(action) {
+      if (!currentRoom || !currentPlayer || !supabaseClient) return;
+      const meSeat = roomPlayers.find(p => String(p.jugador_id) === String(currentPlayer.id));
+      if (!meSeat || meSeat.retirado) return;
+
+      let addedBet = 0;
+      if (action === 'bet5') {
+        await refreshMyBalance();
+        if ((currentPlayer.fichas ?? 0) < 5) {
+          alert('No tienes 5 monedas para subir.');
+          return;
+        }
+        addedBet = 5;
+        await setPlayerBalance((currentPlayer.fichas ?? 0) - 5);
+      } else if (action === 'allin') {
+        await refreshMyBalance();
+        addedBet = currentPlayer.fichas ?? 0;
+        if (addedBet > 0) {
+          await setPlayerBalance(0);
+        }
+      } else if (action === 'fold') {
+        await supabaseClient
+          .from(ROOM_PLAYERS_TABLE)
+          .update({ retirado: true })
+          .eq('id', meSeat.id);
       }
+
+      if (addedBet > 0) {
+        await supabaseClient
+          .from(ROOM_PLAYERS_TABLE)
+          .update({ apuesta_mano: (meSeat.apuesta_mano || 0) + addedBet })
+          .eq('id', meSeat.id);
+      }
+
+      const nextPot = (currentRoom.pozo || 0) + addedBet;
+      const currentIdx = roomPlayers.findIndex(p => String(p.jugador_id) === String(currentPlayer.id));
+      const nextSeat = roomPlayers[(currentIdx + 1) % roomPlayers.length];
+
+      const fullCommunity = Array.isArray(currentRoom.mazo_restante) ? currentRoom.mazo_restante : [];
+      const shownCommunity = Array.isArray(currentRoom.cartas_comunitarias) ? [...currentRoom.cartas_comunitarias] : [];
+      let nextPhase = currentRoom.fase || 'PRE-FLOP';
+
+      if (nextSeat && String(nextSeat.jugador_id) === String(roomPlayers[0].jugador_id)) {
+        if (nextPhase === 'PRE-FLOP') {
+          nextPhase = 'FLOP';
+          await syncRoomState(currentRoom.id);
+          const reveal = fullCommunity.slice(0, 3);
+          await supabaseClient.from(ROOMS_TABLE).update({
+            pozo: nextPot,
+            fase: nextPhase,
+            cartas_comunitarias: reveal,
+            turno_jugador_id: nextSeat.jugador_id,
+            updated_at: new Date().toISOString()
+          }).eq('id', currentRoom.id);
+          return;
+        } else if (nextPhase === 'FLOP') {
+          nextPhase = 'TURN';
+          const reveal = fullCommunity.slice(0, 4);
+          await supabaseClient.from(ROOMS_TABLE).update({
+            pozo: nextPot,
+            fase: nextPhase,
+            cartas_comunitarias: reveal,
+            turno_jugador_id: nextSeat.jugador_id,
+            updated_at: new Date().toISOString()
+          }).eq('id', currentRoom.id);
+          return;
+        } else if (nextPhase === 'TURN') {
+          nextPhase = 'RIVER';
+          const reveal = fullCommunity.slice(0, 5);
+          await supabaseClient.from(ROOMS_TABLE).update({
+            pozo: nextPot,
+            fase: nextPhase,
+            cartas_comunitarias: reveal,
+            turno_jugador_id: nextSeat.jugador_id,
+            updated_at: new Date().toISOString()
+          }).eq('id', currentRoom.id);
+          return;
+        } else if (nextPhase === 'RIVER') {
+          await finishMultiplayerShowdown(nextPot, fullCommunity.slice(0, 5));
+          return;
+        }
+      }
+
+      await supabaseClient
+        .from(ROOMS_TABLE)
+        .update({
+          pozo: nextPot,
+          turno_jugador_id: nextSeat ? nextSeat.jugador_id : currentPlayer.id,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', currentRoom.id);
+
+      await syncRoomState(currentRoom.id);
     }
 
     function scoreHand5(cards5) {
@@ -1802,21 +1370,26 @@
         }
       }
 
-      const handNames = {
-        10: 'Escalera Real',
-        9: 'Escalera de Color',
-        8: 'Póker',
-        7: 'Full House',
-        6: 'Color',
-        5: 'Escalera',
-        4: 'Trío',
-        3: 'Doble Par',
-        2: 'Un Par',
-        1: 'Carta Alta'
-      };
-      const rankLabel = handNames[bestArr?.[0]] || 'Mejor mano';
+      if (bestPlayer && currentPlayer && String(bestPlayer.jugador_id) === String(currentPlayer.id)) {
+        await refreshMyBalance();
+        await setPlayerBalance((currentPlayer.fichas ?? 0) + finalPot);
+      }
 
-      await awardPotToPlayer(bestPlayer, finalPot, community5, `Mejor jugada: ${rankLabel}`);
+      await supabaseClient
+        .from(ROOMS_TABLE)
+        .update({
+          fase: 'FINALIZADA',
+          pozo: 0,
+          cartas_comunitarias: community5,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', currentRoom.id);
+
+      await syncRoomState(currentRoom.id);
+      if (bestPlayer) {
+        document.getElementById('pokerTableStatus').innerHTML =
+          `🏆 ¡Ganador de la mano: <b style="color:#ffd700;">${safeText(bestPlayer.nombre_jugador)}</b>! Pozo repartido: <b>${finalPot}</b> monedas.`;
+      }
     }
   </script>
 </body>
