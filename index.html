@@ -291,9 +291,10 @@
       color: #f3e8ff;
     }
 
+    /* MESA MULTIJUGADOR */
     .poker-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
+      grid-template-columns: minmax(0, 1fr) 310px;
       gap: 1.1rem;
       align-items: start;
     }
@@ -469,8 +470,8 @@
 
     .players-mini-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.55rem;
       margin-top: 0.75rem;
     }
 
@@ -478,12 +479,12 @@
       background: #1c1f2b;
       border: 1px solid rgba(0, 243, 255, 0.28);
       border-radius: 12px;
-      padding: 0.5rem 0.7rem;
+      padding: 0.55rem 0.75rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.45rem;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
 
     .admin-box {
@@ -518,7 +519,7 @@
     <div class="nav-group">
       <button class="nav-btn active" onclick="scrollToRooms()">Salas Multijugador</button>
       <button class="nav-btn" onclick="scrollToTable()">Mesa Activa</button>
-      <button class="nav-btn" onclick="scrollToAdmin()">🛡️ Perfiles / Admin</button>
+      <button class="nav-btn" onclick="scrollToAdmin()">🛡️ Admin</button>
       <div class="user-wallet-pill">
         👤 <span id="headerUserLabel">Invitado</span> · 🪙 <span id="headerCoinBalance">0</span>
       </div>
@@ -526,6 +527,7 @@
   </header>
 
   <main>
+    <!-- SESIÓN DEL JUGADOR -->
     <section class="panel" id="authPanel">
       <div class="panel-title">🔐 Cuenta de Jugador (Supabase)</div>
       <p class="muted">
@@ -552,6 +554,7 @@
       <div id="authStatus" class="status-box">Ingresa tu nombre y contraseña para comenzar.</div>
     </section>
 
+    <!-- SALAS MULTIJUGADOR CONECTADAS A SUPABASE -->
     <section class="panel" id="roomsSection">
       <div class="row" style="justify-content:space-between; align-items:flex-start;">
         <div>
@@ -571,6 +574,7 @@
       <div id="roomsGrid" class="rooms-grid"></div>
     </section>
 
+    <!-- MESA DE PÓKER MULTIJUGADOR -->
     <section class="panel" id="tableSection">
       <div class="row" style="justify-content:space-between; margin-bottom:0.85rem;">
         <div>
@@ -588,10 +592,12 @@
       <div class="poker-layout">
         <div>
           <div class="poker-table">
+            <!-- ASIENTOS EN LA MESA -->
             <div class="seats-bar" id="tableSeatsBar">
               <div class="seat-box">Esperando jugadores en la mesa...</div>
             </div>
 
+            <!-- CARTAS COMUNITARIAS Y POZO -->
             <div class="pot-area">
               <span class="phase-badge" id="pokerPhaseBadge">ESPERANDO MANO</span>
               <div style="color:#ffe9ae; font-size:0.95rem;">
@@ -601,6 +607,7 @@
               <div id="pokerCommunityCards" class="poker-cards"></div>
             </div>
 
+            <!-- MANO PRIVADA DEL JUGADOR ACTUAL -->
             <div style="text-align:center; z-index:2;">
               <div id="pokerMyCards" class="poker-cards">
                 <div class="poker-card back"></div>
@@ -617,12 +624,13 @@
           <div class="row" id="pokerActionsBar">
             <button id="btnDealHand" class="btn gold" onclick="dealMultiplayerHand()" disabled>🃏 Repartir Nueva Mano (-5)</button>
             <button id="btnCheckCall" class="btn secondary" onclick="playerAct('call')" disabled>Pasar / Igualar 🤝</button>
-            <button id="btnBet5" class="btn" onclick="playerAct('bet5')" disabled>Subir +5 🪙</button>
+            <button id="btnBet5" class="btn" onclick="playerAct('bet5')" disabled>Apostar / Subir +5 🪙</button>
             <button id="btnAllIn" class="btn" onclick="playerAct('allin')" disabled>All-In 🚀</button>
             <button id="btnFold" class="btn danger" onclick="playerAct('fold')" disabled>Retirarse ❌</button>
           </div>
         </div>
 
+        <!-- COLUMNA DERECHA: JERARQUÍA Y JUGADORES REGISTRADOS -->
         <div>
           <div class="hands-ranking-panel">
             <h4>🏆 Jerarquía de Manos</h4>
@@ -648,8 +656,9 @@
       </div>
     </section>
 
+    <!-- ADMINISTRADOR PARA ELIMINAR PERFILES Y SALAS -->
     <section class="panel" id="adminSection">
-      <div class="panel-title">🛡️ Administrador — Eliminar Perfiles y Salas</div>
+      <div class="panel-title">🛡️ Panel de Administrador (Eliminar Perfiles)</div>
       <p class="muted">
         Ingresa la clave de administrador para eliminar perfiles registrados en <code>poker_jugadores</code>, sumar monedas o borrar salas.
       </p>
@@ -690,6 +699,10 @@
     const ADMIN_SESSION_KEY = 'gulianaPokerAdminUnlocked';
     const ADMIN_MASTER_KEY = 'admin2026';
 
+    // Tablas esperadas en Supabase para salas multijugador:
+    // 1. poker_jugadores (id, nombre, pin, fichas, updated_at)
+    // 2. poker_salas (id, nombre, estado, pozo, apuesta_actual, fase, turno_jugador_id, cartas_comunitarias, mazo_restante, updated_at)
+    // 3. poker_sala_jugadores (id, sala_id, jugador_id, nombre_jugador, cartas_mano, apuesta_mano, retirado, orden_turno)
     const ROOMS_TABLE = 'poker_salas';
     const ROOM_PLAYERS_TABLE = 'poker_sala_jugadores';
     const PLAYERS_TABLE = 'poker_jugadores';
@@ -863,6 +876,7 @@
       if (data) {
         currentPlayer.fichas = data.fichas;
         updateHeaderAndPlayerUI();
+        await loadPlayersLeaderboard();
       }
     }
 
@@ -915,7 +929,7 @@
         .from(PLAYERS_TABLE)
         .select('id, nombre, fichas')
         .order('fichas', { ascending: false })
-        .limit(15);
+        .limit(12);
 
       if (!data || !data.length) {
         box.innerHTML = '<span class="muted">Sin jugadores registrados.</span>';
@@ -930,7 +944,7 @@
       `).join('');
     }
 
-    // --- ADMINISTRADOR: ELIMINAR PERFILES Y SALAS ---
+    // --- PANEL DE ADMINISTRADOR: ELIMINAR PERFILES Y SALAS ---
     async function unlockAdminPanel() {
       const key = document.getElementById('adminKeyInput').value.trim();
       if (key !== ADMIN_MASTER_KEY) {
@@ -1070,7 +1084,7 @@
         .order('id', { ascending: false });
 
       if (error) {
-        statusEl.textContent = 'Error cargando salas: ' + error.message;
+        statusEl.textContent = 'Error cargando salas (revisa la tabla ' + ROOMS_TABLE + ' en Supabase): ' + error.message;
         return;
       }
 
@@ -1314,6 +1328,7 @@
       renderTableUI();
     }
 
+    // --- MAZO Y EVALUACIÓN DE PÓKER ---
     function createDeck() {
       const ranks = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
       const suits = ['♠','♥','♦','♣'];
@@ -1527,7 +1542,6 @@
 
     async function playerAct(action) {
       if (!currentRoom || !currentPlayer || !supabaseClient || isActing) return;
-
       isActing = true;
       renderTableUI();
 
