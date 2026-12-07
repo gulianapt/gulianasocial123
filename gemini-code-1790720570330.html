@@ -1300,6 +1300,16 @@
   *{scroll-behavior:auto!important;transition:none!important}
 }
 
+
+
+    .social-account-panel,.publication-admin-panel{background:#171522;border:1px solid #ff4fa3;border-radius:16px;padding:1rem;margin:1rem 0;color:#fff}
+    .social-account-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.65rem}
+    .social-account-grid input{width:100%;box-sizing:border-box}
+    .publication-admin-panel{display:none;border-color:#ffd700}
+    .publication-admin-row{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.7rem;border-bottom:1px solid #454052;flex-wrap:wrap}
+    .publication-admin-row img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+    .social-status{font-size:.9rem;color:#00f3ff;margin:.55rem 0}
+
   </style>
 </head>
 <body>
@@ -1558,6 +1568,16 @@
         <div class="marketplace-panel">
           <h3>🛍️ Publica tu producto en Guliana Social</h3>
           <p class="marketplace-note">Vendedores: publiquen sus productos con foto, precio y contacto (se guardan en la nube para todos).</p>
+          <div style="display:flex;justify-content:flex-end;margin:.7rem 0;">
+            <button type="button" class="btn-pill" onclick="openPublicationAdmin()">🗂️ Administrar publicaciones</button>
+          </div>
+          <div id="publicationAdminPanel" class="publication-admin-panel">
+            <h3>🗂️ Administración de tienda y galería</h3>
+            <p>Este panel es independiente del administrador del casino. Solo una cuenta autorizada como administradora puede eliminar publicaciones.</p>
+            <h4>Productos publicados</h4><div id="adminProductsList">Inicia sesión como administrador para ver las publicaciones.</div>
+            <h4 style="margin-top:1rem">Videos publicados</h4><div id="adminVideosList">Inicia sesión como administrador para ver los videos.</div>
+            <button type="button" class="btn-pill" style="margin-top:1rem;background:#444" onclick="closePublicationAdmin()">Cerrar administración</button>
+          </div>
           <form id="marketplaceForm" class="marketplace-form">
             <div class="input-group">
               <label for="mpTitle">Nombre del producto *</label>
@@ -1629,6 +1649,22 @@
           <div class="media-item"><video controls playsinline preload="metadata"><source src="https://files.catbox.moe/o10icr.mp4" type="video/mp4"></video><p>Estefany Video ✨ 3</p></div>
           <div class="media-item"><video controls playsinline preload="metadata"><source src="https://files.catbox.moe/4u54y0.mp4" type="video/mp4"></video><p>Estefany Video ✨ 4</p></div>
         </div>
+      </div>
+
+      <div class="card social-account-panel">
+        <h2>👤 Crear cuenta de Guliana Social</h2>
+        <p>Regístrate con tu correo para publicar videos en tu galería. Esta cuenta es independiente del usuario y las monedas del casino.</p>
+        <div class="social-account-grid">
+          <input id="socialDisplayName" type="text" maxlength="40" placeholder="Nombre o apodo">
+          <input id="socialEmail" type="email" autocomplete="email" placeholder="Correo electrónico">
+          <input id="socialPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Contraseña (mín. 8 caracteres)">
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem">
+          <button type="button" class="btn-pill" onclick="socialSignUp()">✨ Crear cuenta</button>
+          <button type="button" class="btn-pill" style="background:#4b4260" onclick="socialSignIn()">Iniciar sesión</button>
+          <button type="button" class="btn-pill" style="background:#444" onclick="socialSignOut()">Cerrar sesión</button>
+        </div>
+        <p id="socialAuthStatus" class="social-status" role="status">No has iniciado sesión en la cuenta social.</p>
       </div>
 
       <div class="card">
@@ -2122,6 +2158,7 @@
       loadAttendees();
       initMarketplace();
       loadCloudVideos();
+      initSocialAuth();
       pokerLoadSession();
       loadPokerLeaderboard();
       initRouletteWheel();
@@ -2257,13 +2294,26 @@
 
       if (!fileInput.files || !fileInput.files[0]) return;
       const file = fileInput.files[0];
+      const { data: authData } = await supabaseClient.auth.getUser();
+      if (!authData.user) {
+        statusEl.textContent = 'Primero crea una cuenta o inicia sesión para subir videos.';
+        return;
+      }
+      if (!file.type.startsWith('video/')) {
+        statusEl.textContent = 'Selecciona un archivo de video válido.';
+        return;
+      }
+      if (file.size > 50 * 1024 * 1024) {
+        statusEl.textContent = 'El video supera el límite de 50 MB.';
+        return;
+      }
 
       btn.disabled = true;
       statusEl.textContent = 'Subiendo video a Supabase...';
 
       try {
         const cleanName = file.name.replace(/[^a-zA-Z0-9.]/g, '_');
-        const fileName = `videos/${Date.now()}_${cleanName}`;
+        const fileName = `videos/${authData.user.id}/${Date.now()}_${cleanName}`;
 
         const { error: uploadError } = await supabaseClient.storage
           .from('multimedia')
@@ -2276,7 +2326,7 @@
 
         const { error: dbError } = await supabaseClient
           .from('videos_entretenimiento')
-          .insert([{ perfil: perfil, titulo: caption, video_url: publicURLData.publicUrl }]);
+          .insert([{ perfil: perfil, titulo: caption, video_url: publicURLData.publicUrl, storage_path: fileName, owner_id: authData.user.id }]);
         if (dbError) throw dbError;
 
         statusEl.textContent = '✅ ¡Video guardado correctamente en la nube!';
@@ -2309,6 +2359,100 @@
           grid.prepend(mediaCard);
         }
       });
+    }
+
+    // --- CUENTAS SOCIALES Y ADMINISTRACION DE PUBLICACIONES ---
+    let socialSession = null;
+    function initSocialAuth() {
+      if (!supabaseClient) return;
+      supabaseClient.auth.getSession().then(({data}) => {
+        socialSession = data.session;
+        updateSocialAuthUI();
+      });
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        socialSession = session;
+        updateSocialAuthUI();
+      });
+    }
+    function updateSocialAuthUI() {
+      const status = document.getElementById('socialAuthStatus');
+      if (status) status.textContent = socialSession?.user ? `Sesión iniciada: ${socialSession.user.email}` : 'No has iniciado sesión en la cuenta social.';
+    }
+    async function socialSignUp() {
+      if (!supabaseClient) return alert('No hay conexión con Supabase.');
+      const name = document.getElementById('socialDisplayName').value.trim();
+      const email = document.getElementById('socialEmail').value.trim();
+      const password = document.getElementById('socialPassword').value;
+      if (name.length < 2 || !email || password.length < 8) return alert('Completa nombre, correo y contraseña de al menos 8 caracteres.');
+      const {data,error} = await supabaseClient.auth.signUp({email,password,options:{data:{display_name:name}}});
+      if (error) return alert('No se pudo crear la cuenta: ' + error.message);
+      if (data.session) socialSession = data.session;
+      updateSocialAuthUI();
+      alert(data.session ? 'Cuenta creada. Ya puedes subir videos.' : 'Cuenta creada. Revisa tu correo para confirmar el registro y luego inicia sesión.');
+    }
+    async function socialSignIn() {
+      if (!supabaseClient) return alert('No hay conexión con Supabase.');
+      const email = document.getElementById('socialEmail').value.trim();
+      const password = document.getElementById('socialPassword').value;
+      const {data,error} = await supabaseClient.auth.signInWithPassword({email,password});
+      if (error) return alert('No se pudo iniciar sesión: ' + error.message);
+      socialSession = data.session; updateSocialAuthUI();
+    }
+    async function socialSignOut() {
+      if (!supabaseClient) return;
+      const {error} = await supabaseClient.auth.signOut();
+      if (error) return alert(error.message);
+      socialSession = null; updateSocialAuthUI();
+    }
+    function isSocialAdmin() {
+      return Boolean(socialSession?.user?.app_metadata?.role === 'admin');
+    }
+    async function openPublicationAdmin() {
+      const panel = document.getElementById('publicationAdminPanel');
+      panel.style.display = 'block';
+      if (!socialSession) {
+        document.getElementById('adminProductsList').textContent = 'Inicia sesión con la cuenta administradora autorizada.';
+        document.getElementById('adminVideosList').textContent = 'Inicia sesión con la cuenta administradora autorizada.';
+        return;
+      }
+      if (!isSocialAdmin()) {
+        document.getElementById('adminProductsList').textContent = 'Tu cuenta no tiene permisos de administración.';
+        document.getElementById('adminVideosList').textContent = 'Tu cuenta no tiene permisos de administración.';
+        return;
+      }
+      await loadPublicationAdminLists();
+    }
+    function closePublicationAdmin() { document.getElementById('publicationAdminPanel').style.display = 'none'; }
+    async function loadPublicationAdminLists() {
+      if (!isSocialAdmin()) return;
+      const pEl = document.getElementById('adminProductsList');
+      const vEl = document.getElementById('adminVideosList');
+      pEl.textContent = 'Cargando productos...'; vEl.textContent = 'Cargando videos...';
+      const [pRes,vRes] = await Promise.all([
+        supabaseClient.from('productos').select('id,title,seller,image_url,image_path,created_at').order('created_at',{ascending:false}),
+        supabaseClient.from('videos_entretenimiento').select('id,perfil,titulo,video_url,storage_path,created_at').order('created_at',{ascending:false})
+      ]);
+      pEl.innerHTML = pRes.error ? `Error: ${escapeAdminText(pRes.error.message)}` : (pRes.data.length ? pRes.data.map(p => `<div class="publication-admin-row"><img src="${escapeAdminText(p.image_url)}" alt=""><span><b>${escapeAdminText(p.title)}</b><br>${escapeAdminText(p.seller || '')}</span><button class="poker-btn danger" onclick="adminDeleteProduct('${escapeAdminText(p.id)}')">🗑️ Eliminar vendido</button></div>`).join('') : 'No hay productos publicados.');
+      vEl.innerHTML = vRes.error ? `Error: ${escapeAdminText(vRes.error.message)}` : (vRes.data.length ? vRes.data.map(v => `<div class="publication-admin-row"><span><b>${escapeAdminText(v.titulo)}</b><br>${escapeAdminText(v.perfil)}</span><button class="poker-btn danger" onclick="adminDeleteVideo('${escapeAdminText(v.id)}')">🗑️ Eliminar video</button></div>`).join('') : 'No hay videos publicados.');
+    }
+    function escapeAdminText(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    async function adminDeleteProduct(id) {
+      if (!isSocialAdmin() || !confirm('¿Eliminar esta publicación? Si se vendió, dejará de aparecer en la tienda.')) return;
+      const {data,error} = await supabaseClient.from('productos').select('image_path').eq('id',id).single();
+      if (error) return alert('No se pudo localizar el producto: '+error.message);
+      const {error:delError} = await supabaseClient.from('productos').delete().eq('id',id);
+      if (delError) return alert('No se pudo eliminar: '+delError.message);
+      if (data?.image_path) await supabaseClient.storage.from('multimedia').remove([data.image_path]);
+      await loadMarketplaceCatalog(); await loadPublicationAdminLists();
+    }
+    async function adminDeleteVideo(id) {
+      if (!isSocialAdmin() || !confirm('¿Eliminar este video de la galería?')) return;
+      const {data,error} = await supabaseClient.from('videos_entretenimiento').select('storage_path').eq('id',id).single();
+      if (error) return alert('No se pudo localizar el video: '+error.message);
+      const {error:delError} = await supabaseClient.from('videos_entretenimiento').delete().eq('id',id);
+      if (delError) return alert('No se pudo eliminar: '+delError.message);
+      if (data?.storage_path) await supabaseClient.storage.from('multimedia').remove([data.storage_path]);
+      await loadCloudVideos(); await loadPublicationAdminLists();
     }
 
     // --- MARKETPLACE / TIENDA ---
@@ -2356,7 +2500,8 @@
                 seller,
                 whatsapp,
                 description,
-                image_url: publicURLData.publicUrl
+                image_url: publicURLData.publicUrl,
+                image_path: fileName
               }]);
             if (dbError) throw dbError;
 
@@ -3834,10 +3979,3 @@
 
 </body>
 </html>
-```[cite: 3]
-
-<ElicitationsGroup message="Si quieres seguir ajustando algún detalle de este código:">
-  <Elicitation label="Sincronizar cartas entre 2 jugadores" query="Haz que las cartas, el turno y el pozo del póker también se sincronicen en tiempo real entre los dos jugadores reales."/>
-  <Elicitation label="Pasar monedas en Ruleta y Dados" query="Agrega también el cuadro para pasar monedas de jugador a jugador en Ruleta y Dados."/>
-  <Elicitation label="Me sale error al eliminar perfil" query="Al pulsar Eliminar en el panel de administrador me sale un error de Supabase, te digo cuál es."/>
-</ElicitationsGroup>
