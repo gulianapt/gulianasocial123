@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -154,6 +155,33 @@
         width: min(300px, 78vw) !important;
         height: min(300px, 78vw) !important;
       }
+    }
+
+    /* AVISO DE ROTACIÓN HORIZONTAL EN CELULAR PARA PÓKER */
+    .rotate-prompt-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(10, 11, 16, 0.96);
+      backdrop-filter: blur(10px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      gap: 1rem;
+    }
+    .rotate-prompt-overlay.active {
+      display: flex;
+    }
+    .rotate-phone-icon {
+      font-size: 3.6rem;
+      animation: phoneTiltHint 1.6s ease-in-out infinite;
+    }
+    @keyframes phoneTiltHint {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-90deg); }
     }
 
     .logo {
@@ -677,6 +705,57 @@
     .poker-hidden { display: none !important; }
     .poker-chip { font-weight: 900; color: #ffd700; font-size: 1.15rem; }
 
+    /* PERFIL DEL JUGADOR CON FOTO */
+    .profile-card-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .profile-avatar-frame {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 2.5px solid #ffd700;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+      overflow: hidden;
+      background: #10121a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .profile-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .profile-photo-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.35rem;
+    }
+    .profile-photo-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 243, 255, 0.14);
+      border: 1px solid var(--neon-cyan);
+      color: #ffffff;
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .profile-photo-label:hover {
+      background: rgba(0, 243, 255, 0.26);
+    }
+
     .transfer-box {
       margin-top: 1rem;
       background: #12141d;
@@ -692,23 +771,135 @@
       text-transform: uppercase;
     }
 
-    /* PÓKER */
+    /* PÓKER ESTILO MESA OVALADA CON CARTAS DE COLORES Y FICHAS */
     .poker-layout { display: grid; grid-template-columns: 320px 1fr; gap: 1.4rem; align-items: start; }
     @media(max-width: 920px) { .poker-layout { grid-template-columns: 1fr; } }
-    .poker-table { background: radial-gradient(ellipse at center, #146341 0%, #093b25 65%, #042114 100%); border: 10px solid #281938; outline: 2px solid var(--neon-cyan); border-radius: 36px; min-height: 440px; padding: 1.4rem 1rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; box-shadow: inset 0 0 50px rgba(0,0,0,0.85), 0 0 30px rgba(0, 243, 255, 0.25); position: relative; }
-    .poker-cards { display: flex; gap: .55rem; justify-content: center; flex-wrap: wrap; margin: .4rem 0; min-height: 86px; align-items: center; }
-    .poker-card { transform-style:preserve-3d; perspective:900px; background: linear-gradient(145deg, #ffffff 0%, #f2f4f8 100%); color: #15161c; border-radius: 10px; width: 62px; height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 4px 6px; font-weight: 900; box-shadow: 0 6px 16px rgba(0,0,0,0.55); position: relative; border: 1.5px solid #d0d5dd; animation: dealFlipCard 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; user-select: none; }
+
+    .poker-table {
+      background: radial-gradient(ellipse at center, #1b6b3b 0%, #114d29 65%, #092c17 100%);
+      border: 12px solid #7d4e2d;
+      outline: 3px solid rgba(255, 215, 0, 0.55);
+      border-radius: 140px;
+      min-height: 440px;
+      padding: 1.35rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: inset 0 0 55px rgba(0,0,0,0.82), 0 14px 35px rgba(0,0,0,0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poker-seats-top {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .poker-seat-badge {
+      background: rgba(14, 16, 22, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 92px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .poker-seat-badge .seat-sub {
+      color: #38bdf8;
+      font-size: 0.68rem;
+      font-weight: 900;
+    }
+
+    .poker-cards { display: flex; gap: .55rem; justify-content: center; flex-wrap: wrap; margin: .35rem 0; min-height: 86px; align-items: center; }
+
+    /* CARTAS ESTILO MODELO DE COLORES (NEGRO, VERDE, ROJO, AZUL) */
+    .poker-card {
+      transform-style: preserve-3d;
+      perspective: 900px;
+      background: linear-gradient(155deg, #242938 0%, #151822 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      width: 58px;
+      height: 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px;
+      font-weight: 900;
+      box-shadow: 0 7px 16px rgba(0,0,0,0.62);
+      position: relative;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      animation: dealFlipCard 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+      user-select: none;
+    }
+    .poker-card.suit-spade {
+      background: linear-gradient(160deg, #272c3a 0%, #13161f 100%);
+      border-color: #94a3b8;
+      color: #ffffff;
+    }
+    .poker-card.suit-club {
+      background: linear-gradient(160deg, #16a34a 0%, #0b5d2a 100%);
+      border-color: #86efac;
+      color: #ffffff;
+    }
+    .poker-card.suit-heart {
+      background: linear-gradient(160deg, #dc2626 0%, #7f1d1d 100%);
+      border-color: #fca5a5;
+      color: #ffffff;
+    }
+    .poker-card.suit-diamond {
+      background: linear-gradient(160deg, #2563eb 0%, #1e3a8a 100%);
+      border-color: #93c5fd;
+      color: #ffffff;
+    }
+
     @keyframes dealFlipCard { 0% { transform:translate3d(0,-95px,120px) rotateY(180deg) rotateZ(-12deg) scale(.35); opacity:0; filter:blur(3px); } 55% { transform:translate3d(0,8px,25px) rotateY(25deg) rotateZ(3deg) scale(1.08); opacity:1; filter:blur(0); } 100% { transform:translate3d(0,0,0) rotateY(0) rotateZ(0) scale(1); opacity:1; } }
-    .poker-card.back { background: repeating-linear-gradient(45deg, #ff007f, #ff007f 6px, #6a00f4 6px, #6a00f4 12px); border: 2.5px solid #ffffff; box-shadow: 0 0 14px rgba(255, 0, 127, 0.6); justify-content: center; }
-    .poker-card.back::after { content: '🔥'; font-size: 1.3rem; background: rgba(16, 17, 22, 0.85); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--neon-cyan); }
-    .poker-card.red { color: #e60023; }
-    .card-corner { align-self: flex-start; font-size: 0.78rem; line-height: 1; }
-    .card-center-suit { font-size: 1.65rem; line-height: 1; }
-    .card-corner-bottom { align-self: flex-end; font-size: 0.78rem; line-height: 1; transform: rotate(180deg); }
+    .poker-card.back {
+      background: repeating-linear-gradient(45deg, #e11d48, #e11d48 6px, #be123c 6px, #be123c 12px);
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+      justify-content: center;
+    }
+    .poker-card.back::after {
+      content: '♠';
+      font-size: 1.25rem;
+      color: #fff;
+      background: rgba(16, 17, 22, 0.45);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .card-corner { align-self: flex-start; font-size: 0.76rem; line-height: 1; }
+    .card-center-suit { font-size: 1.55rem; line-height: 1; text-shadow: 0 2px 6px rgba(0,0,0,0.45); }
+    .card-corner-bottom { align-self: flex-end; font-size: 0.76rem; line-height: 1; transform: rotate(180deg); }
     .poker-card.winner-glow { box-shadow: 0 0 22px #ffd700, 0 0 42px #00f3ff !important; border: 3px solid #ffd700; transform: translateY(-6px) scale(1.1); z-index: 10; animation: winnerPulse 0.9s infinite alternate; }
     @keyframes winnerPulse { 0% { box-shadow: 0 0 16px #ffd700, 0 0 28px #ff007f; } 100% { box-shadow: 0 0 28px #ffd700, 0 0 50px #00f3ff; } }
     .pot-area { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 4px 0; }
-    .table-chips { display: flex; gap: 6px; align-items: center; background: rgba(10, 12, 16, 0.75); padding: 6px 14px; border-radius: 22px; border: 1.5px solid #ffd700; font-size: 0.85rem; color: #ffd700; box-shadow: 0 0 14px rgba(255,215,0,0.35); }
+    .total-pot-banner {
+      background: rgba(10, 14, 12, 0.88);
+      border: 1.5px solid rgba(255, 215, 0, 0.65);
+      color: #ffd700;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+    .table-chips { display: flex; gap: 6px; align-items: center; background: rgba(10, 12, 16, 0.78); padding: 5px 14px; border-radius: 22px; border: 1.5px solid #ffd700; font-size: 0.82rem; color: #ffd700; box-shadow: 0 0 14px rgba(255,215,0,0.35); }
     .chips-visual-stack { display: flex; align-items: center; gap: 3px; }
     .chip-token { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle, #ffe066 35%, #d97706 100%); border: 2px dashed #ffffff; display: inline-block; }
     .chip-token.pink { background: radial-gradient(circle, #ff4da6 35%, #b30059 100%); }
@@ -725,6 +916,52 @@
     .mini-card-graphic { background: #ffffff; color: #15161c; border-radius: 4px; padding: 2px 5px; font-size: 0.72rem; font-weight: 900; display: inline-flex; align-items: center; gap: 1px; border: 1px solid #ccc; }
     .mini-card-graphic.red { color: #e60023; }
     .mini-card-graphic.dim { opacity: 0.45; }
+
+    /* MODO HORIZONTAL AUTOMÁTICO EN CELULAR PARA PÓKER */
+    body.poker-force-landscape-mobile #mobileBackBar,
+    body.poker-force-landscape-mobile header {
+      display: none !important;
+    }
+    body.poker-force-landscape-mobile main {
+      padding: 0.25rem !important;
+      width: 100vw;
+      min-height: 100vh;
+    }
+    body.poker-force-landscape-mobile #poker.section.active.fullscreen-game {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vh !important;
+      height: 100vw !important;
+      max-width: none !important;
+      transform: rotate(90deg);
+      transform-origin: top left;
+      margin-left: 100vw;
+      z-index: 4000;
+      overflow-y: auto;
+      background: #0d1218;
+      padding: 0.45rem 0.65rem !important;
+    }
+    body.poker-force-landscape-mobile #poker .poker-layout {
+      grid-template-columns: 1fr 235px !important;
+      gap: 0.6rem !important;
+      align-items: start !important;
+    }
+    body.poker-force-landscape-mobile #poker .poker-table {
+      min-height: 215px !important;
+      padding: 0.55rem 0.65rem !important;
+      border-radius: 80px !important;
+    }
+    body.poker-force-landscape-mobile #poker .poker-card {
+      width: 40px !important;
+      height: 56px !important;
+    }
+    body.poker-force-landscape-mobile #poker .card-center-suit {
+      font-size: 1rem !important;
+    }
+    body.poker-force-landscape-mobile #poker .hands-ranking-panel {
+      display: none !important;
+    }
 
     /* RULETA CASINO BONITA */
     .roulette-arena {
@@ -949,8 +1186,9 @@
     .leaderboard-panel { background: #121319; border: 1.5px solid var(--neon-purple); border-radius: 18px; padding: 1.2rem; margin-top: 1.2rem; }
     .leaderboard-panel h3 { color: var(--neon-cyan); text-align: center; font-size: 1.1rem; margin-bottom: 0.8rem; text-transform: uppercase; }
     .player-list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; }
-    .player-card-item { background: #1c1f2b; border: 1px solid rgba(0, 243, 255, 0.3); border-radius: 12px; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .player-card-item { background: #1c1f2b; border: 1px solid rgba(0, 243, 255, 0.3); border-radius: 12px; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
     .player-card-item.zero-chips { border-color: #ff4d6d; background: rgba(255, 77, 109, 0.1); }
+    .player-mini-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid #ffd700; flex-shrink: 0; }
     .admin-player-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: #1c1f2b; padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 0.6rem; border: 1px solid #ffd700; }
 
     /* ENTRETENIMIENTO */
@@ -1079,10 +1317,9 @@
     @keyframes casinoAura { to { transform:rotate(360deg); } }
     .casino-game-icon { animation:iconFloat 2.8s ease-in-out infinite; }
     @keyframes iconFloat { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-9px) rotate(3deg)} }
-    .poker-table { overflow:hidden; }
     .poker-table::after {
       content:""; position:absolute; inset:10px; border:1px solid rgba(255,255,255,.13);
-      border-radius:28px; pointer-events:none; box-shadow:inset 0 0 35px rgba(255,255,255,.05);
+      border-radius:132px; pointer-events:none; box-shadow:inset 0 0 35px rgba(255,255,255,.05);
     }
     .poker-card { transition:transform .25s, box-shadow .25s; }
     .poker-card:not(.back):hover { transform:translateY(-8px) rotate(-2deg); box-shadow:0 12px 24px rgba(0,0,0,.55),0 0 15px rgba(0,243,255,.25); }
@@ -1131,178 +1368,170 @@
       .casino-game-card::before,.casino-game-icon,.online-dot,.wheel-stage::before { animation:none !important; }
       .poker-card,.track-cell { transition:none !important; }
     }
-  
-/* =========================================================
-   GULIANA SOCIAL · NUEVA SALA DE JUEGOS
-   Rediseño visual independiente: conserva IDs y funciones.
-   ========================================================= */
-:root{
-  --table-felt:#075438;
-  --table-felt-deep:#032b1c;
-  --table-gold:#d9b45b;
-  --table-rim:#24152f;
-  --panel-glass:rgba(10,15,23,.92);
-}
-.section.fullscreen-game{
-  max-width: min(1600px, 98vw);
-  margin-inline:auto;
-}
-.game-topbar{
-  position:relative;
-  overflow:hidden;
-  border:1px solid rgba(217,180,91,.72);
-  background:linear-gradient(115deg,rgba(17,19,30,.98),rgba(39,19,48,.96));
-  box-shadow:0 12px 35px rgba(0,0,0,.35),0 0 22px rgba(217,180,91,.12);
-  border-radius:18px;
-  padding: .85rem 1.1rem;
-}
-.game-topbar h2{
-  text-shadow:0 0 14px currentColor;
-  letter-spacing:.06em;
-}
-.poker-layout{
-  grid-template-columns:minmax(0,1fr) 310px;
-  gap:1.1rem;
-}
-.poker-layout > div:first-child{order:2}
-.poker-layout > div:last-child{order:1;min-width:0}
-.poker-table{
-  min-height:520px;
-  border:12px solid var(--table-rim);
-  outline:3px solid var(--table-gold);
-  border-radius:48% / 30%;
-  background:
-    radial-gradient(ellipse at 50% 42%,rgba(35,137,91,.72),transparent 58%),
-    radial-gradient(ellipse at center,var(--table-felt) 0%,#06452e 56%,var(--table-felt-deep) 100%);
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),
-    inset 0 0 55px rgba(0,0,0,.68),0 18px 42px rgba(0,0,0,.5),
-    0 0 28px rgba(217,180,91,.16);
-}
-.poker-table::after{inset:12px;border-radius:48% / 30%;border-color:rgba(255,255,255,.2)}
-.poker-panel,.hands-ranking-panel,.transfer-box{
-  background:linear-gradient(155deg,rgba(26,29,42,.98),rgba(11,14,22,.98));
-  border-color:rgba(217,180,91,.55);
-  box-shadow:0 12px 30px rgba(0,0,0,.28);
-}
-.poker-status{
-  background:linear-gradient(110deg,rgba(0,243,255,.08),rgba(255,0,127,.08));
-  border-color:rgba(217,180,91,.35);
-}
-.poker-btn{border-radius:999px;letter-spacing:.025em}
-.poker-btn:focus-visible,.nav-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-/* Ruleta: mismo concepto de mesa de casino que el póker */
-.roulette-arena{
-  position:relative;
-  overflow:hidden;
-  grid-template-columns:minmax(280px,1fr) minmax(300px,.82fr);
-  gap:clamp(1rem,2vw,2rem);
-  min-height:0;
-  padding:clamp(1rem,2.5vw,2rem);
-  border:12px solid var(--table-rim);
-  outline:3px solid var(--table-gold);
-  border-radius:44px;
-  background:
-    radial-gradient(ellipse at 25% 40%,rgba(37,132,89,.75),transparent 48%),
-    radial-gradient(ellipse at center,#075438 0%,#06452e 58%,#032b1c 100%);
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),
-    inset 0 0 55px rgba(0,0,0,.68),0 18px 42px rgba(0,0,0,.5),
-    0 0 28px rgba(217,180,91,.16);
-}
-.roulette-arena::after,.dice-arena::after{
-  content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.17);
-  border-radius:30px;pointer-events:none;box-shadow:inset 0 0 32px rgba(255,255,255,.04)
-}
-.wheel-stage{
-  min-height:460px;border-radius:28px;
-  background:radial-gradient(ellipse,rgba(3,25,17,.4),transparent 70%);
-}
-#rouletteCanvas{max-width:100%;height:auto;aspect-ratio:1}
-.roulette-arena > .poker-panel{
-  background:linear-gradient(155deg,rgba(16,20,29,.97),rgba(10,13,20,.97));
-  border:1px solid rgba(217,180,91,.7)!important;
-  border-radius:24px;padding:clamp(1rem,2vw,1.5rem);
-  box-shadow:0 15px 35px rgba(0,0,0,.35);
-  z-index:1;
-}
+    /* =========================================================
+       GULIANA SOCIAL · NUEVA SALA DE JUEGOS
+       ========================================================= */
+    :root{
+      --table-felt:#166534;
+      --table-felt-deep:#092d17;
+      --table-gold:#d9b45b;
+      --table-rim:#6d4225;
+      --panel-glass:rgba(10,15,23,.92);
+    }
+    .section.fullscreen-game{
+      max-width: min(1600px, 98vw);
+      margin-inline:auto;
+    }
+    .game-topbar{
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(217,180,91,.72);
+      background:linear-gradient(115deg,rgba(17,19,30,.98),rgba(39,19,48,.96));
+      box-shadow:0 12px 35px rgba(0,0,0,.35),0 0 22px rgba(217,180,91,.12);
+      border-radius:18px;
+      padding: .85rem 1.1rem;
+    }
+    .game-topbar h2{
+      text-shadow:0 0 14px currentColor;
+      letter-spacing:.06em;
+    }
+    .poker-layout{
+      grid-template-columns:minmax(0,1fr) 310px;
+      gap:1.1rem;
+    }
+    .poker-layout > div:first-child{order:2}
+    .poker-layout > div:last-child{order:1;min-width:0}
+    .poker-panel,.hands-ranking-panel,.transfer-box{
+      background:linear-gradient(155deg,rgba(26,29,42,.98),rgba(11,14,22,.98));
+      border-color:rgba(217,180,91,.55);
+      box-shadow:0 12px 30px rgba(0,0,0,.28);
+    }
+    .poker-status{
+      background:linear-gradient(110deg,rgba(0,243,255,.08),rgba(255,0,127,.08));
+      border-color:rgba(217,180,91,.35);
+    }
+    .poker-btn{border-radius:999px;letter-spacing:.025em}
+    .poker-btn:focus-visible,.nav-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-/* Dados: tablero y controles dentro de una mesa uniforme */
-.dice-arena{
-  position:relative;overflow:hidden;min-height:0;gap:1.1rem;
-  border:12px solid var(--table-rim);outline:3px solid var(--table-gold);
-  border-radius:44px;padding:clamp(1rem,2.5vw,2rem);
-  background:
-    radial-gradient(ellipse at 50% 35%,rgba(37,132,89,.75),transparent 52%),
-    radial-gradient(ellipse at center,#075438 0%,#06452e 58%,#032b1c 100%);
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),
-    inset 0 0 55px rgba(0,0,0,.68),0 18px 42px rgba(0,0,0,.5),
-    0 0 28px rgba(217,180,91,.16);
-}
-.dice-arena > *{position:relative;z-index:1}
-.dice-arena .poker-panel{
-  background:linear-gradient(155deg,rgba(16,20,29,.97),rgba(10,13,20,.97));
-  border-color:rgba(0,243,255,.5)!important;
-  border-radius:22px;
-}
-.dice-track-wrapper{
-  border:2px solid rgba(217,180,91,.9);
-  background:linear-gradient(135deg,rgba(4,20,16,.96),rgba(10,30,25,.96));
-  box-shadow:inset 0 0 28px rgba(0,0,0,.65),0 8px 24px rgba(0,0,0,.25);
-}
-.track-cell{background:#142b28}
-.track-cell.active-step{background:rgba(255,215,0,.28)}
-.center-winner-btn{border-radius:50%;}
+    .roulette-arena{
+      position:relative;
+      overflow:hidden;
+      grid-template-columns:minmax(280px,1fr) minmax(300px,.82fr);
+      gap:clamp(1rem,2vw,2rem);
+      min-height:0;
+      padding:clamp(1rem,2.5vw,2rem);
+      border:12px solid var(--table-rim);
+      outline:3px solid var(--table-gold);
+      border-radius:44px;
+      background:
+        radial-gradient(ellipse at 25% 40%,rgba(37,132,89,.75),transparent 48%),
+        radial-gradient(ellipse at center,#075438 0%,#06452e 58%,#032b1c 100%);
+      box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),
+        inset 0 0 55px rgba(0,0,0,.68),0 18px 42px rgba(0,0,0,.5),
+        0 0 28px rgba(217,180,91,.16);
+    }
+    .roulette-arena::after,.dice-arena::after{
+      content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.17);
+      border-radius:30px;pointer-events:none;box-shadow:inset 0 0 32px rgba(255,255,255,.04)
+    }
+    .wheel-stage{
+      min-height:460px;border-radius:28px;
+      background:radial-gradient(ellipse,rgba(3,25,17,.4),transparent 70%);
+    }
+    #rouletteCanvas{max-width:100%;height:auto;aspect-ratio:1}
+    .roulette-arena > .poker-panel{
+      background:linear-gradient(155deg,rgba(16,20,29,.97),rgba(10,13,20,.97));
+      border:1px solid rgba(217,180,91,.7)!important;
+      border-radius:24px;padding:clamp(1rem,2vw,1.5rem);
+      box-shadow:0 15px 35px rgba(0,0,0,.35);
+      z-index:1;
+    }
 
-/* Tarjetas del lobby y paneles */
-.casino-game-card{
-  border-color:rgba(217,180,91,.72);
-  background:linear-gradient(145deg,#202331,#11141d 72%);
-  min-height:245px;
-}
-.casino-game-card h3{letter-spacing:.06em}
-.casino-game-card p{max-width:34ch}
-.leaderboard-panel{border-color:rgba(217,180,91,.55)}
-.player-card-item{border-color:rgba(0,243,255,.25)}
+    .dice-arena{
+      position:relative;overflow:hidden;min-height:0;gap:1.1rem;
+      border:12px solid var(--table-rim);outline:3px solid var(--table-gold);
+      border-radius:44px;padding:clamp(1rem,2.5vw,2rem);
+      background:
+        radial-gradient(ellipse at 50% 35%,rgba(37,132,89,.75),transparent 52%),
+        radial-gradient(ellipse at center,#075438 0%,#06452e 58%,#032b1c 100%);
+      box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),
+        inset 0 0 55px rgba(0,0,0,.68),0 18px 42px rgba(0,0,0,.5),
+        0 0 28px rgba(217,180,91,.16);
+    }
+    .dice-arena > *{position:relative;z-index:1}
+    .dice-arena .poker-panel{
+      background:linear-gradient(155deg,rgba(16,20,29,.97),rgba(10,13,20,.97));
+      border-color:rgba(0,243,255,.5)!important;
+      border-radius:22px;
+    }
+    .dice-track-wrapper{
+      border:2px solid rgba(217,180,91,.9);
+      background:linear-gradient(135deg,rgba(4,20,16,.96),rgba(10,30,25,.96));
+      box-shadow:inset 0 0 28px rgba(0,0,0,.65),0 8px 24px rgba(0,0,0,.25);
+    }
+    .track-cell{background:#142b28}
+    .track-cell.active-step{background:rgba(255,215,0,.28)}
+    .center-winner-btn{border-radius:50%;}
 
-/* Escritorio y tablets */
-@media(max-width:1050px){
-  .poker-layout{grid-template-columns:1fr}
-  .poker-layout > div:first-child,.poker-layout > div:last-child{order:initial}
-  .hands-ranking-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
-  .hands-ranking-panel h4{grid-column:1/-1}
-  .roulette-arena{grid-template-columns:1fr}
-  .wheel-stage{min-height:0}
-}
-@media(max-width:650px){
-  .section.fullscreen-game{width:100%;max-width:100%;padding:0}
-  .game-topbar{display:grid;grid-template-columns:1fr auto;gap:.45rem;padding:.65rem}
-  .game-topbar h2{grid-column:1/-1;grid-row:1;text-align:center;font-size:1rem!important}
-  .game-topbar > button:first-child{grid-column:1;grid-row:2}
-  .game-topbar > div{grid-column:2;grid-row:2;gap:.25rem!important}
-  .game-topbar .poker-btn{font-size:.65rem;padding:.45rem .6rem}
-  .poker-layout{gap:.8rem}
-  .poker-table{min-height:390px;border-width:8px;border-radius:28px;padding:.9rem .45rem}
-  .poker-cards{gap:.35rem;min-height:72px}
-  .poker-card{width:45px!important;height:65px!important}
-  .card-center-suit{font-size:1.15rem!important}
-  .roulette-arena,.dice-arena{border-width:8px;border-radius:24px;padding:.8rem .55rem}
-  .wheel-stage{padding:.25rem}
-  #rouletteCanvas{width:min(78vw,330px)!important;height:auto!important}
-  .roulette-arena > .poker-panel,.dice-arena .poker-panel{padding:.8rem .6rem}
-  .roulette-sector-grid{gap:.4rem}
-  .sector-choice-btn{font-size:.72rem;padding:.55rem .35rem}
-  .dice-track-wrapper{padding:.7rem .35rem}
-  .hands-ranking-panel{grid-template-columns:1fr}
-  .poker-row .poker-btn{flex:1 1 145px}
-}
-@media(prefers-reduced-motion:reduce){
-  .casino-game-card::before,.casino-game-icon,.poker-card,.dice-turn-banner{animation:none!important}
-  *{scroll-behavior:auto!important;transition:none!important}
-}
+    .casino-game-card{
+      border-color:rgba(217,180,91,.72);
+      background:linear-gradient(145deg,#202331,#11141d 72%);
+      min-height:245px;
+    }
+    .casino-game-card h3{letter-spacing:.06em}
+    .casino-game-card p{max-width:34ch}
+    .leaderboard-panel{border-color:rgba(217,180,91,.55)}
+    .player-card-item{border-color:rgba(0,243,255,.25)}
 
+    @media(max-width:1050px){
+      .poker-layout{grid-template-columns:1fr}
+      .poker-layout > div:first-child,.poker-layout > div:last-child{order:initial}
+      .hands-ranking-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
+      .hands-ranking-panel h4{grid-column:1/-1}
+      .roulette-arena{grid-template-columns:1fr}
+      .wheel-stage{min-height:0}
+    }
+    @media(max-width:650px){
+      .section.fullscreen-game{width:100%;max-width:100%;padding:0}
+      .game-topbar{display:grid;grid-template-columns:1fr auto;gap:.45rem;padding:.65rem}
+      .game-topbar h2{grid-column:1/-1;grid-row:1;text-align:center;font-size:1rem!important}
+      .game-topbar > button:first-child{grid-column:1;grid-row:2}
+      .game-topbar > div{grid-column:2;grid-row:2;gap:.25rem!important}
+      .game-topbar .poker-btn{font-size:.65rem;padding:.45rem .6rem}
+      .poker-layout{gap:.8rem}
+      .poker-table{min-height:390px;border-width:8px;border-radius:28px;padding:.9rem .45rem}
+      .poker-cards{gap:.35rem;min-height:72px}
+      .poker-card{width:45px!important;height:65px!important}
+      .card-center-suit{font-size:1.15rem!important}
+      .roulette-arena,.dice-arena{border-width:8px;border-radius:24px;padding:.8rem .55rem}
+      .wheel-stage{padding:.25rem}
+      #rouletteCanvas{width:min(78vw,330px)!important;height:auto!important}
+      .roulette-arena > .poker-panel,.dice-arena .poker-panel{padding:.8rem .6rem}
+      .roulette-sector-grid{gap:.4rem}
+      .sector-choice-btn{font-size:.72rem;padding:.55rem .35rem}
+      .dice-track-wrapper{padding:.7rem .35rem}
+      .hands-ranking-panel{grid-template-columns:1fr}
+      .poker-row .poker-btn{flex:1 1 145px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .casino-game-card::before,.casino-game-icon,.poker-card,.dice-turn-banner{animation:none!important}
+      *{scroll-behavior:auto!important;transition:none!important}
+    }
   </style>
 </head>
 <body>
+
+  <!-- AVISO SI EL NAVEGADOR BLOQUEA LA ROTACIÓN AUTOMÁTICA EN CELULAR -->
+  <div id="rotatePromptOverlay" class="rotate-prompt-overlay" role="dialog" aria-live="polite">
+    <div class="rotate-phone-icon">📱</div>
+    <h3 style="color:#ffd700; font-family:'Cinzel', serif;">MODO HORIZONTAL DE PÓKER</h3>
+    <p style="color:#ffffff; max-width:340px; font-size:0.95rem;">
+      Gira tu celular en <b>horizontal</b> para jugar el póker con vista panorámica completa.
+    </p>
+    <button type="button" class="btn-pill" onclick="enableLandscapeFallback()">🔄 FORZAR VISTA HORIZONTAL</button>
+    <button type="button" class="poker-btn secondary" onclick="dismissRotatePrompt()">Continuar así</button>
+  </div>
 
   <header>
     <div class="logo" onclick="showSection('home')">
@@ -1660,32 +1889,52 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:1rem;">
           <h2 style="margin:0;">🎰 GULIANA CASINO VIP 🎰</h2>
-          <button class="poker-btn gold" onclick="openAdminModal()">⚙️ ADMINISTRADOR (RECARGAS)</button>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button id="btnToggleCasinoAudio" class="poker-btn secondary" onclick="toggleCasinoAmbience()">🔊 MÚSICA CASINO: ON</button>
+            <button class="poker-btn gold" onclick="openAdminModal()">⚙️ ADMINISTRADOR (RECARGAS)</button>
+          </div>
         </div>
         <p style="text-align:center; color:#e5d3e8; margin-bottom:1.2rem;">
           Usa tus <b>Monedas Virtuales</b> en Póker, Ruleta o el Dado de 14 Casillas, y canjéalas en la Tienda o Eventos.
         </p>
 
-        <!-- REGISTRO / LOGIN UNIFICADO -->
-        <div id="casinoAuthBox" class="poker-panel" style="max-width:650px; margin: 0 auto 1.5rem auto;">
-          <h3 style="text-align:center; color:#00f3ff; margin-bottom:0.4rem;">Regístrate o Inicia Sesión</h3>
-          <p class="poker-muted">Crea tu usuario con <b>Nombre y Contraseña</b>. Los nuevos reciben <b>50 monedas</b> de bienvenida y <b>cada nombre solo se puede registrar una vez</b>. Si el nombre ya existe, solo podrás iniciar sesión con su contraseña.</p>
+        <!-- REGISTRO / LOGIN UNIFICADO CON FOTO DE PERFIL -->
+        <div id="casinoAuthBox" class="poker-panel" style="max-width:680px; margin: 0 auto 1.5rem auto;">
+          <h3 style="text-align:center; color:#00f3ff; margin-bottom:0.4rem;">Crea tu Perfil o Inicia Sesión</h3>
+          <p class="poker-muted">Crea tu usuario con <b>Nombre, Contraseña y Foto</b> (opcional). Los nuevos reciben <b>50 monedas</b> de bienvenida y <b>cada nombre solo se puede registrar una vez</b>.</p>
           <div class="poker-row" style="margin-top:0.8rem;">
             <input id="pokerName" class="poker-input" maxlength="20" placeholder="Tu nombre o apodo">
             <input id="pokerPin" class="poker-input" type="password" maxlength="24" placeholder="Tu contraseña (mín. 4)">
           </div>
-          <div class="poker-row" style="margin-top:0.5rem;">
+          <div class="poker-row" style="margin-top:0.45rem;">
+            <label for="registerPhotoInput" class="profile-photo-label">📷 Elegir Foto de Perfil</label>
+            <input id="registerPhotoInput" type="file" accept="image/*" style="display:none;" onchange="previewRegisterPhoto(this)">
+            <span id="registerPhotoPreviewName" style="font-size:0.78rem; color:#ffd700;">Sin foto (opcional)</span>
+          </div>
+          <div class="poker-row" style="margin-top:0.65rem;">
             <button id="btnPokerAuth" class="poker-btn" onclick="pokerRegisterOrLogin()">🔓 INGRESAR AL CASINO</button>
           </div>
           <p id="pokerRegisterMsg" class="poker-status" role="status">Ingresa tu nombre y contraseña para jugar.</p>
         </div>
 
-        <!-- BARRA DE USUARIO ACTIVO -->
-        <div id="casinoUserBar" class="poker-panel poker-hidden" style="max-width:850px; margin: 0 auto 1.5rem auto; border-color:#ffd700;">
-          <div class="poker-row" style="justify-content: space-between;">
-            <span style="color:#f3d5ff; font-size:1rem;">Jugador: <b id="hubPlayerName" style="color:#00f3ff;"></b></span>
+        <!-- BARRA DE USUARIO ACTIVO CON FOTO -->
+        <div id="casinoUserBar" class="poker-panel poker-hidden" style="max-width:900px; margin: 0 auto 1.5rem auto; border-color:#ffd700;">
+          <div class="profile-card-box" style="justify-content: space-between;">
+            <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
+              <div class="profile-avatar-frame" id="hubUserAvatarFrame">👤</div>
+              <div>
+                <div style="color:#f3d5ff; font-size:1.02rem;">Jugador: <b id="hubPlayerName" style="color:#00f3ff;"></b></div>
+                <div class="profile-photo-controls">
+                  <label for="updateProfilePhotoInput" class="profile-photo-label">📷 Cambiar Foto</label>
+                  <input id="updateProfilePhotoInput" type="file" accept="image/*" style="display:none;" onchange="updateLoggedInUserPhoto(this)">
+                  <span id="photoUploadFeedback" style="font-size:0.74rem; color:#00ff88;"></span>
+                </div>
+              </div>
+            </div>
+
             <span class="poker-chip">🪙 Saldo: <span id="hubBalance">0</span> monedas</span>
-            <div>
+
+            <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
               <button class="poker-btn secondary" style="padding:0.4rem 0.8rem; font-size:0.75rem;" onclick="syncMyBalanceFromDB()">🔄 Actualizar Saldo</button>
               <a id="hubWhatsappRecarga" class="poker-btn" href="https://wa.me/51930841255" target="_blank" style="padding:0.4rem 0.8rem; font-size:0.75rem; background:#25d366; border-color:#25d366; text-decoration:none;">💬 Pedir Recarga</a>
               <button class="poker-btn danger" style="padding:0.4rem 0.8rem; font-size:0.75rem;" onclick="pokerLogout()">Salir</button>
@@ -1706,7 +1955,7 @@
           <div class="casino-game-card" onclick="openCasinoGame('poker')">
             <div class="casino-game-icon">🃏</div>
             <h3>1. PÓKER TEXAS</h3>
-            <p>Mesa clásica Texas Hold'em contra el crupier o multijugador. Apuesta tus monedas y gana el pozo completo.</p>
+            <p>Mesa clásica Texas Hold'em contra el crupier o multijugador. En celular gira en horizontal automáticamente.</p>
             <button class="btn-pill" style="width:100%;">JUGAR PÓKER ♠</button>
           </div>
 
@@ -1738,13 +1987,14 @@
       </div>
     </section>
 
-    <!-- JUEGO 1: PÓKER (PANTALLA CASI COMPLETA) -->
+    <!-- JUEGO 1: PÓKER (PANTALLA CASI COMPLETA + HORIZONTAL EN CELULAR) -->
     <section id="poker" class="section fullscreen-game">
       <div class="game-topbar">
-        <button class="poker-btn secondary" onclick="showSection('casino')">⬅ VOLVER A CASINO</button>
-        <h2 style="font-family:'Cinzel', serif; color:#00f3ff; margin:0; font-size:1.4rem;">♠ MESA DE PÓKER TEXAS HOLD'EM ♣</h2>
-        <div style="display:flex; align-items:center; gap:0.6rem;">
+        <button class="poker-btn secondary" onclick="exitPokerToCasino()">⬅ VOLVER A CASINO</button>
+        <h2 style="font-family:'Cinzel', serif; color:#00f3ff; margin:0; font-size:1.3rem;">♠ MESA DE PÓKER TEXAS HOLD'EM ♣</h2>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
           <span class="poker-chip">🪙 <span id="pokerBalance">0</span> monedas</span>
+          <button class="poker-btn secondary" style="padding:0.4rem 0.7rem; font-size:0.72rem;" onclick="toggleCasinoAmbience()">🔊</button>
           <button class="poker-btn gold" style="padding:0.4rem 0.8rem; font-size:0.75rem;" onclick="openAdminModal()">⚙️ ADMIN</button>
         </div>
       </div>
@@ -1789,22 +2039,34 @@
         <!-- MESA DE PÓKER -->
         <div>
           <div class="poker-table">
-            <div>
-              <div id="pokerRivalLabel" style="color:#ffffff; font-weight:800; font-size:0.85rem; text-align:center; letter-spacing:1px;">🤖 RIVAL (CRUPIER PC)</div>
-              <div id="pokerCpuCards" class="poker-cards">
-                <div class="poker-card back"></div>
-                <div class="poker-card back"></div>
+            <div class="poker-seats-top">
+              <div class="poker-seat-badge">
+                <span>👤 TÚ</span>
+                <span class="seat-sub"><span id="pokerSeatBalance">0</span> MONEDAS</span>
+              </div>
+
+              <div>
+                <div id="pokerRivalLabel" style="color:#ffffff; font-weight:800; font-size:0.82rem; text-align:center; letter-spacing:1px;">🤖 CRUPIER PC</div>
+                <div id="pokerCpuCards" class="poker-cards">
+                  <div class="poker-card back"></div>
+                  <div class="poker-card back"></div>
+                </div>
+              </div>
+
+              <div class="poker-seat-badge" style="justify-self:end;">
+                <span>🎰 MESA</span>
+                <span class="seat-sub">HOLD'EM</span>
               </div>
             </div>
             
             <div class="pot-area">
               <span class="phase-badge" id="pokerPhaseBadge">MESA LISTA</span>
-              <div style="color:#ffe9ae; font-size:0.95rem;">Pozo acumulado: <b id="pokerPot" style="color:#ffd700; font-size:1.15rem;">0</b> monedas</div>
+              <div class="total-pot-banner">Total Pot: <b id="pokerPot">0</b> monedas</div>
               <div class="table-chips" id="tableChipsContainer" style="display:none;">
                 <div class="chips-visual-stack" id="chipsVisualStack"></div>
                 <span id="tableChipsText">0 monedas en mesa</span>
               </div>
-              <div id="pokerCommunity" class="poker-cards" style="min-height:88px; margin-top:6px;"></div>
+              <div id="pokerCommunity" class="poker-cards" style="min-height:84px; margin-top:4px;"></div>
             </div>
 
             <div>
@@ -1812,7 +2074,7 @@
                 <div class="poker-card back"></div>
                 <div class="poker-card back"></div>
               </div>
-              <div style="color:#ffffff; font-weight:800; font-size:0.85rem; text-align:center; letter-spacing:1px;">
+              <div style="color:#ffffff; font-weight:800; font-size:0.84rem; text-align:center; letter-spacing:1px;">
                 👤 TU MANO (Apostado: <span id="pokerInHand" style="color:#00f3ff;">0</span> monedas)
               </div>
             </div>
@@ -2134,13 +2396,86 @@
       loadPokerLeaderboard();
       initRouletteWheel();
       renderDiceBoard();
+      window.addEventListener('orientationchange', handlePokerOrientationChange);
+      window.addEventListener('resize', handlePokerOrientationChange);
     });
 
     var navigationHistory = ['home'];
 
+    function isMobileDevice() {
+      return window.matchMedia('(max-width: 900px)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    }
+
+    async function applyPokerLandscapeMode() {
+      if (!isMobileDevice()) return;
+      try {
+        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          await document.documentElement.requestFullscreen().catch(() => {});
+        }
+        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+          await screen.orientation.lock('landscape').catch(() => {});
+        }
+      } catch (e) {}
+      handlePokerOrientationChange();
+    }
+
+    function handlePokerOrientationChange() {
+      const isPokerActive = document.getElementById('poker')?.classList.contains('active');
+      const promptEl = document.getElementById('rotatePromptOverlay');
+      if (!isPokerActive || !isMobileDevice()) {
+        document.body.classList.remove('poker-force-landscape-mobile');
+        if (promptEl) promptEl.classList.remove('active');
+        return;
+      }
+
+      const isLandscape = window.innerWidth > window.innerHeight ||
+        (screen.orientation && String(screen.orientation.type || '').startsWith('landscape'));
+
+      if (isLandscape) {
+        document.body.classList.remove('poker-force-landscape-mobile');
+        if (promptEl) promptEl.classList.remove('active');
+      } else {
+        const forced = document.body.dataset.forceLandscape === '1';
+        if (forced) {
+          document.body.classList.add('poker-force-landscape-mobile');
+          if (promptEl) promptEl.classList.remove('active');
+        } else {
+          document.body.classList.remove('poker-force-landscape-mobile');
+          if (promptEl) promptEl.classList.add('active');
+        }
+      }
+    }
+
+    function enableLandscapeFallback() {
+      document.body.dataset.forceLandscape = '1';
+      handlePokerOrientationChange();
+    }
+
+    function dismissRotatePrompt() {
+      document.body.dataset.forceLandscape = '0';
+      document.body.classList.remove('poker-force-landscape-mobile');
+      document.getElementById('rotatePromptOverlay')?.classList.remove('active');
+    }
+
+    async function exitPokerToCasino() {
+      document.body.dataset.forceLandscape = '0';
+      document.body.classList.remove('poker-force-landscape-mobile');
+      document.getElementById('rotatePromptOverlay')?.classList.remove('active');
+      try {
+        if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+          screen.orientation.unlock();
+        }
+      } catch (e) {}
+      showSection('casino');
+    }
+
     function goBackMobile() {
       const currentActive = document.querySelector('.section.active');
       const currentId = currentActive ? currentActive.id : 'home';
+      if (currentId === 'poker') {
+        exitPokerToCasino();
+        return;
+      }
       if (currentId !== 'home') {
         showSection('home', false);
         return;
@@ -2165,18 +2500,33 @@
       const btnKey = (sectionId === 'poker' || sectionId === 'ruleta' || sectionId === 'dados') ? 'casino' : sectionId;
       const activeBtn = document.getElementById('btn-' + btnKey);
       if (activeBtn) activeBtn.classList.add('active');
-      
+
+      const isCasinoArea = (sectionId === 'casino' || sectionId === 'poker' || sectionId === 'ruleta' || sectionId === 'dados');
+      if (isCasinoArea) {
+        startCasinoAmbience();
+      } else {
+        stopCasinoAmbience();
+      }
+
+      if (sectionId === 'poker') {
+        applyPokerLandscapeMode();
+        populateTransferPlayersSelect();
+      } else {
+        document.body.classList.remove('poker-force-landscape-mobile');
+        document.getElementById('rotatePromptOverlay')?.classList.remove('active');
+      }
+
       if (sectionId === 'casino') loadPokerLeaderboard();
-      if (sectionId === 'poker') populateTransferPlayersSelect();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function openCasinoGame(gameSectionId) {
       if (!pokerProfile) {
-        alert('Primero regístrate o inicia sesión con tu nombre y contraseña arriba para jugar con tus monedas.');
+        alert('Primero crea tu perfil o inicia sesión con tu nombre y contraseña arriba para jugar con tus monedas.');
         document.getElementById('pokerName').focus();
         return;
       }
+      startCasinoAmbience();
       showSection(gameSectionId);
     }
 
@@ -2500,12 +2850,105 @@
     }
   </script>
 
-  <!-- MOTOR UNIFICADO: MONEDAS, TRANSFERENCIAS, ADMIN, PÓKER, RULETA Y DADOS -->
+  <!-- MOTOR UNIFICADO: MÚSICA DE CASINO, FICHAS, CARTAS, FOTOS DE PERFIL, PÓKER, RULETA Y DADOS -->
   <script>
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
+    // --- MÚSICA AMBIENTAL Y EFECTOS DE CASINO (FICHAS + CARTAS + LOUNGE) ---
+    let casinoAmbienceInterval = null;
+    let casinoAmbienceStep = 0;
+    let casinoAudioEnabled = true;
+    let isInsideCasinoArea = false;
+
+    function updateCasinoAudioButtons() {
+      const label = casinoAudioEnabled ? '🔊 MÚSICA CASINO: ON' : '🔇 MÚSICA CASINO: OFF';
+      const btnHub = document.getElementById('btnToggleCasinoAudio');
+      if (btnHub) btnHub.textContent = label;
+    }
+
+    function playCasinoChimeNote(freq, duration = 0.28, type = 'triangle', volume = 0.055) {
+      if (!casinoAudioEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playSubtleChipClink() {
+      if (!casinoAudioEnabled) return;
+      [2150, 2820].forEach((f, idx) => {
+        setTimeout(() => playCasinoChimeNote(f, 0.065, 'sine', 0.032), idx * 42);
+      });
+    }
+
+    function playSubtleCardRiffle() {
+      if (!casinoAudioEnabled) return;
+      playCardDealSound(2);
+    }
+
+    function startCasinoAmbience() {
+      isInsideCasinoArea = true;
+      updateCasinoAudioButtons();
+      if (!casinoAudioEnabled) return;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      if (casinoAmbienceInterval) return;
+
+      // Progresión melódica suave estilo lounge/casino (Am7 -> Fmaj7 -> Cmaj7 -> G6)
+      const melodyPattern = [
+        220.00, 261.63, 329.63, 392.00,
+        174.61, 220.00, 261.63, 349.23,
+        261.63, 329.63, 392.00, 493.88,
+        196.00, 246.94, 293.66, 392.00
+      ];
+
+      casinoAmbienceInterval = setInterval(() => {
+        if (!casinoAudioEnabled || !isInsideCasinoArea) return;
+        const note = melodyPattern[casinoAmbienceStep % melodyPattern.length];
+        playCasinoChimeNote(note, 0.42, 'triangle', 0.045);
+        if (casinoAmbienceStep % 4 === 1) {
+          playSubtleChipClink();
+        }
+        if (casinoAmbienceStep % 8 === 5) {
+          playSubtleCardRiffle();
+        }
+        casinoAmbienceStep++;
+      }, 650);
+    }
+
+    function stopCasinoAmbience() {
+      isInsideCasinoArea = false;
+      if (casinoAmbienceInterval) {
+        clearInterval(casinoAmbienceInterval);
+        casinoAmbienceInterval = null;
+      }
+    }
+
+    function toggleCasinoAmbience() {
+      casinoAudioEnabled = !casinoAudioEnabled;
+      updateCasinoAudioButtons();
+      if (casinoAudioEnabled && isInsideCasinoArea) {
+        startCasinoAmbience();
+        playChipSound();
+      } else if (!casinoAudioEnabled && casinoAmbienceInterval) {
+        clearInterval(casinoAmbienceInterval);
+        casinoAmbienceInterval = null;
+      }
+    }
+
     function playCardDealSound(count = 4) {
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       for (let i = 0; i < count; i++) {
         setTimeout(() => {
           const bufferSize = audioCtx.sampleRate * 0.055;
@@ -2529,7 +2972,7 @@
     }
 
     function playChipSound() {
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       [2200, 2950].forEach((freq, idx) => {
         setTimeout(() => {
           const osc = audioCtx.createOscillator();
@@ -2545,7 +2988,7 @@
     }
 
     function playWinSound() {
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((freq, idx) => {
         setTimeout(() => {
           const osc = audioCtx.createOscillator();
@@ -2561,7 +3004,7 @@
     }
 
     function playLoseSound() {
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       [330, 277.18, 220].forEach((freq, idx) => {
         setTimeout(() => {
           const osc = audioCtx.createOscillator();
@@ -2576,11 +3019,115 @@
       });
     }
 
-    // --- SESIÓN Y SALDO UNIFICADO DE MONEDAS ---
+    // --- SESIÓN, FOTOS DE PERFIL Y SALDO UNIFICADO DE MONEDAS ---
     const POKER_SESSION_KEY = 'gulianaPokerActiveUser';
+    const PROFILE_PHOTOS_KEY = 'gulianaUserProfilePhotos';
     let pokerProfile = null;
+    let pendingRegisterPhotoDataUrl = '';
     let allAdminPlayersCache = [];
     let allRegisteredPlayersCache = [];
+
+    function getLocalPhotosMap() {
+      try {
+        return JSON.parse(localStorage.getItem(PROFILE_PHOTOS_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveLocalPhotoForUser(userName, dataUrl) {
+      if (!userName || !dataUrl) return;
+      const map = getLocalPhotosMap();
+      map[String(userName).toLowerCase()] = dataUrl;
+      try {
+        localStorage.setItem(PROFILE_PHOTOS_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function getUserPhoto(userName) {
+      if (!userName) return '';
+      const map = getLocalPhotosMap();
+      return map[String(userName).toLowerCase()] || '';
+    }
+
+    async function readImageAsCompressedDataUrl(file, maxSize = 240) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function previewRegisterPhoto(input) {
+      const nameSpan = document.getElementById('registerPhotoPreviewName');
+      if (!input.files || !input.files[0]) {
+        pendingRegisterPhotoDataUrl = '';
+        if (nameSpan) nameSpan.textContent = 'Sin foto (opcional)';
+        return;
+      }
+      try {
+        pendingRegisterPhotoDataUrl = await readImageAsCompressedDataUrl(input.files[0]);
+        if (nameSpan) nameSpan.textContent = '✅ Foto lista: ' + input.files[0].name;
+      } catch (e) {
+        pendingRegisterPhotoDataUrl = '';
+        if (nameSpan) nameSpan.textContent = 'No se pudo cargar la foto';
+      }
+    }
+
+    function renderLoggedInUserAvatar() {
+      const frame = document.getElementById('hubUserAvatarFrame');
+      if (!frame || !pokerProfile) return;
+      const photoUrl = pokerProfile.foto_url || getUserPhoto(pokerProfile.nombre);
+      if (photoUrl) {
+        frame.innerHTML = `<img src="${photoUrl}" alt="${lobbySafeText(pokerProfile.nombre)}">`;
+      } else {
+        frame.textContent = '👤';
+      }
+    }
+
+    async function updateLoggedInUserPhoto(input) {
+      const feedback = document.getElementById('photoUploadFeedback');
+      if (!pokerProfile || !input.files || !input.files[0]) return;
+      try {
+        const dataUrl = await readImageAsCompressedDataUrl(input.files[0]);
+        saveLocalPhotoForUser(pokerProfile.nombre, dataUrl);
+        pokerProfile.foto_url = dataUrl;
+        renderLoggedInUserAvatar();
+        loadPokerLeaderboard();
+
+        if (supabaseClient && supabaseClient.storage) {
+          const fileName = `perfiles/${Date.now()}_${pokerProfile.nombre.replace(/[^a-zA-Z0-9]/g, '_')}.jpg`;
+          const blob = await (await fetch(dataUrl)).blob();
+          const { error: upErr } = await supabaseClient.storage.from('multimedia').upload(fileName, blob);
+          if (!upErr) {
+            const { data: pubData } = supabaseClient.storage.from('multimedia').getPublicUrl(fileName);
+            if (pubData && pubData.publicUrl) {
+              saveLocalPhotoForUser(pokerProfile.nombre, pubData.publicUrl);
+              pokerProfile.foto_url = pubData.publicUrl;
+              await supabaseClient.from('poker_jugadores').update({ foto_url: pubData.publicUrl }).eq('id', pokerProfile.id);
+              renderLoggedInUserAvatar();
+            }
+          }
+        }
+        if (feedback) feedback.textContent = '✅ Foto actualizada';
+      } catch (e) {
+        if (feedback) feedback.textContent = '✅ Foto guardada en tu perfil';
+      }
+    }
 
     async function pokerLoadSession() {
       const savedName = localStorage.getItem(POKER_SESSION_KEY);
@@ -2593,7 +3140,7 @@
         .single();
 
       if (data) {
-        pokerProfile = data;
+        pokerProfile = { ...data, foto_url: getUserPhoto(data.nombre) };
         applyLoggedInUI();
       }
     }
@@ -2604,6 +3151,7 @@
       document.getElementById('casinoUserBar').classList.remove('poker-hidden');
       document.getElementById('hubPlayerName').textContent = pokerProfile.nombre;
       document.getElementById('headerUserLabel').textContent = pokerProfile.nombre;
+      renderLoggedInUserAvatar();
       document.getElementById('hubWhatsappRecarga').href = 'https://wa.me/51930841255?text=' + encodeURIComponent('Hola Admin, soy "' + pokerProfile.nombre + '" de Guliana Social. Deseo recargar monedas.');
       updateBalanceUI();
       populateTransferPlayersSelect();
@@ -2653,7 +3201,10 @@
             await supabaseClient.from('poker_jugadores').update({ pin: hashedPin }).eq('id', existingUser.id);
             existingUser.pin = hashedPin;
           }
-          pokerProfile = existingUser;
+          if (pendingRegisterPhotoDataUrl) {
+            saveLocalPhotoForUser(existingUser.nombre, pendingRegisterPhotoDataUrl);
+          }
+          pokerProfile = { ...existingUser, foto_url: getUserPhoto(existingUser.nombre) };
         } else {
           const localRegisteredNames = JSON.parse(localStorage.getItem('gulianaRegisteredNames') || '[]');
           if (localRegisteredNames.includes(name.toLowerCase())) {
@@ -2671,7 +3222,10 @@
           if (insertError) throw insertError;
           localRegisteredNames.push(name.toLowerCase());
           localStorage.setItem('gulianaRegisteredNames', JSON.stringify(localRegisteredNames));
-          pokerProfile = newUser;
+          if (pendingRegisterPhotoDataUrl) {
+            saveLocalPhotoForUser(newUser.nombre, pendingRegisterPhotoDataUrl);
+          }
+          pokerProfile = { ...newUser, foto_url: getUserPhoto(newUser.nombre) };
         }
 
         localStorage.setItem(POKER_SESSION_KEY, pokerProfile.nombre);
@@ -2716,7 +3270,7 @@
 
     function updateBalanceUI() {
       const bal = pokerProfile ? pokerProfile.fichas : 0;
-      const ids = ['headerCoinBalance', 'mobileCoinBalance', 'hubBalance', 'pokerBalance', 'rouletteBalance', 'diceBalance'];
+      const ids = ['headerCoinBalance', 'mobileCoinBalance', 'hubBalance', 'pokerBalance', 'pokerSeatBalance', 'rouletteBalance', 'diceBalance'];
       ids.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = bal;
@@ -3014,17 +3568,24 @@
         return;
       }
 
-      container.innerHTML = data.map((p, idx) => `
+      container.innerHTML = data.map((p, idx) => {
+        const photoUrl = getUserPhoto(p.nombre);
+        const avatarHtml = photoUrl
+          ? `<img class="player-mini-avatar" src="${photoUrl}" alt="${lobbySafeText(p.nombre)}">`
+          : `<span style="font-size:1.2rem;">👤</span>`;
+        return `
         <div class="player-card-item ${p.fichas <= 0 ? 'zero-chips' : ''}">
-          <div>
+          <div style="display:flex; align-items:center; gap:0.45rem; min-width:0;">
             <span style="color:#ffd700; font-weight:900;">#${idx + 1}</span>
-            <strong style="color:#ffffff; margin-left:4px;">${lobbySafeText(p.nombre)}</strong>
+            ${avatarHtml}
+            <strong style="color:#ffffff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${lobbySafeText(p.nombre)}</strong>
           </div>
-          <span style="font-weight:900; color:${p.fichas > 0 ? '#00f3ff' : '#ff4d6d'};">
+          <span style="font-weight:900; color:${p.fichas > 0 ? '#00f3ff' : '#ff4d6d'}; white-space:nowrap;">
             🪙 ${p.fichas}
           </span>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function openAdminModal() {
@@ -3182,6 +3743,13 @@
       return deck;
     }
 
+    function getSuitColorClass(suit) {
+      if (suit === '♣') return 'suit-club';
+      if (suit === '♥') return 'suit-heart';
+      if (suit === '♦') return 'suit-diamond';
+      return 'suit-spade';
+    }
+
     function renderCards(elementId, cards, faceUp = true, winningCardIds = new Set()) {
       const container = document.getElementById(elementId);
       if (!faceUp) {
@@ -3190,7 +3758,8 @@
       }
       container.innerHTML = cards.map((c, idx) => {
         const isWinner = winningCardIds.has(c.id);
-        return `<div class="poker-card ${c.red ? 'red' : ''} ${isWinner ? 'winner-glow' : ''}" style="animation-delay:${idx * 0.22}s">
+        const suitClass = getSuitColorClass(c.suit);
+        return `<div class="poker-card ${suitClass} ${isWinner ? 'winner-glow' : ''}" style="animation-delay:${idx * 0.22}s">
                   <span class="card-corner">${c.label}${c.suit}</span>
                   <span class="card-center-suit">${c.suit}</span>
                   <span class="card-corner-bottom">${c.label}${c.suit}</span>
@@ -3851,10 +4420,3 @@
 
 </body>
 </html>
-```[cite: 3]
-
-<ElicitationsGroup message="Si quieres seguir ajustando algún detalle de este código:">
-  <Elicitation label="Sincronizar cartas entre 2 jugadores" query="Haz que las cartas, el turno y el pozo del póker también se sincronicen en tiempo real entre los dos jugadores reales."/>
-  <Elicitation label="Pasar monedas en Ruleta y Dados" query="Agrega también el cuadro para pasar monedas de jugador a jugador en Ruleta y Dados."/>
-  <Elicitation label="Me sale error al eliminar perfil" query="Al pulsar Eliminar en el panel de administrador me sale un error de Supabase, te digo cuál es."/>
-</ElicitationsGroup>
